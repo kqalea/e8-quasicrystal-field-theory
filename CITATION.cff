@@ -13,7 +13,7 @@ authors:
     given-names: "Yen-Fu"
     email: "dev@jecision.com"
     affiliation: "Jecision Co., Ltd."
-    orcid: ""
+    orcid: "https://orcid.org/0009-0007-5349-6846"
 version: 1.0.0
 date-released: "2026-12-02"
 license: MIT
@@ -39,5 +39,6 @@ preferred-citation:
       given-names: "Yen-Fu"
       email: "dev@jecision.com"
       affiliation: "Jecision Co., Ltd."
+      orcid: "https://orcid.org/0009-0007-5349-6846"
   year: 2026
   notes: "Manuscript under review; see paper/paper_2.pdf"
