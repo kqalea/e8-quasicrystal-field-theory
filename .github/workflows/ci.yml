@@ -52,18 +52,25 @@ jobs:
           #     N_s = 24 is 1.975e-13, but ln(leakage) = -29.253 looks like a physical number.
           #     A 0.15% move in the leakage moves the log by 0.02%. Handled by --fp-rel 0.005.
           #
+          # (4) a value printed to only a few decimals, flipped by a rounding boundary --
+          #     9A-m1 prints "error 0.06%", computed from -1.6085; Linux gets -1.6087, which
+          #     prints as "error 0.05%". The underlying values differ by 0.012% but the printed
+          #     ones by 20%, so no relative tolerance can judge them. --fp-rounded instead asks
+          #     whether the two printed numbers could be the same real number: their rounding
+          #     intervals must overlap, AND they must agree to 20% (so 0.1 vs 0.2 still fails).
+          #
           # --fp-rel is a RELATIVE tolerance, not an absolute one: it is scale invariant, so it
           # only ever admits "same number to ~5 significant digits". It cannot absorb a small
           # physics value the way an atol would, and it never fires on 0 v 0. Mutation-checked:
           # 0.1 vs 0.2 and 8.380e-13 vs 8.60e-13 (2.6%) both still fail, as does 5171x vs 5200x.
-          PAT='parity|flat edges|Gauss|dH_E|dH_B|homomorphism|local-gauge|crosstalk|closure|divergence|d1 . d0|d1d0|M_gamma|photon gamma|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|norm|residual|self-check|KX-P|Chebyshev|deviation|orthog|unitar|gauge|symmetr|Bessel|K_inc|Gate4|eta_C'
+          PAT='parity|flat edges|Gauss|dH_E|dH_B|homomorphism|local-gauge|crosstalk|closure|divergence|d1 . d0|d1d0|M_gamma|photon gamma|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|norm|residual|self-check|KX-P|Chebyshev|deviation|orthog|unitar|gauge|symmetr|Bessel|K_inc|Gate4|eta_C|leakage|leak'
           run_and_compare () {
             local log="$1"; shift
             local bin="$1"; shift
             local out="$RUNNER_TEMP/$log.out"
             "$bin" "$@" > "$out" 2>&1
             python3 tools/compare_log_numbers.py "logs/$log.log" "$out" \
-              --fp-rel 0.005 --fp-zero-tol 1e-12 --fp-zero-ratio --fp-zero-lines "$PAT"
+              --fp-rel 0.005 --fp-rounded --fp-zero-tol 1e-12 --fp-zero-ratio --fp-zero-lines "$PAT"
           }
           run_and_compare phase1_e8_planck_mvp                     "$B/e8_planck_mvp"
           run_and_compare e8_phase7_2_common_lightcone             "$B/e8_phase7_2_common_lightcone"

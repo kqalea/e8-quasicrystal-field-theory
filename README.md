@@ -98,7 +98,8 @@ zeros that move in their last digit, (2) ratios whose denominator is itself a ma
 (the `1.6` table prints it as `0.00000%`), and (3) logarithms of a machine zero, where
 `ln(1.975e-13) = -29.253` looks like a physical number. CI therefore combines a
 `1e-12` rule on rows whose column header names something that should be zero, a narrow
-rule for the `0.00000%` ratios, and a `0.5%` **relative** tolerance. Relative, not
+rule for the `0.00000%` ratios, a `0.5%` **relative** tolerance, and a rounding-interval
+test for values printed to only a few decimals (`error 0.06%` vs `error 0.05%`). Relative, not
 absolute: it is scale invariant and cannot absorb a small physics value. Changing `A_2`
 from `7.431e-12` to `7.500e-12` still fails. See `REPRODUCE.md` for the full table.
 

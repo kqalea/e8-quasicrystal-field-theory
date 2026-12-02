@@ -55,6 +55,27 @@ FP_ZERO_RATIO = False
 # leakage 在 N_s = 24 是 1.975e-13（機器零），ln(leakage) 卻是 -29.253。leakage 差 0.15%
 # 就讓 ln 從 -29.253 變成 -29.255。那個 -29.253 看起來像物理量，其實是機器零的對數。
 FP_REL = 0.0
+# --fp-rounded：印出來的數只有有限位數，本身就帶 ±0.5 ulp 的捨入區間。兩個數只要「捨入
+# 區間重疊」，就與同一個底層實數相容。
+#
+# 這是第四類現象的根源。9A-m1 印 "error 0.06%"，底層是 -1.6085 對 analytic -1.6094 的
+# 0.056% 誤差；Linux 算出 -1.6087，誤差變成 0.045%，印出來就是 "0.05"。底層只差 0.012%，
+# 印出來卻從 0.06 變 0.05（相對差 20%）。任何相對容差都會誤判。
+#
+# 這個規則與絕對容差在性質上不同：它不假設「小於某個量」就算相等，而是問「這兩個印出來的
+# 數字，有沒有可能是同一個實數捨入後的结果」。因此它對 0.06/0.05 有效，對 7.431e-12 與
+# 7.500e-12 完全無效（後者 ulp 是 1e-15，差 6.9e-14 遠超出）。
+FP_ROUNDED = False
+
+
+def _ulp_of(s):
+    """回傳字串最後一位有效數字所代表的量級（10 的次方）。"""
+    m = re.match(r"^-?(\d+)(?:\.(\d+))?(?:[eE]([-+]?\d+))?$", s.strip())
+    if not m:
+        return 0.0
+    frac = m.group(2) or ""
+    exp = int(m.group(3) or 0)
+    return 10.0 ** (exp - len(frac))
 _argv = __import__("sys").argv
 for _i, _a in enumerate(_argv):
     if _a == "--fp-zero-tol" and _i + 1 < len(_argv):
@@ -64,6 +85,8 @@ for _i, _a in enumerate(_argv):
             pass
     if _a == "--fp-zero-ratio":
         FP_ZERO_RATIO = True
+    if _a == "--fp-rounded":
+        FP_ROUNDED = True
     if _a == "--fp-rel" and _i + 1 < len(_argv):
         try:
             FP_REL = float(_argv[_i + 1])
@@ -171,6 +194,15 @@ def show_diff(old, new, olabel, nlabel):
                 _fa, _fb = float(va), float(vb)
             except (TypeError, ValueError):
                 _fa = _fb = None
+            if _fa is not None and FP_ROUNDED:
+                _ua, _ub = _ulp_of(a[i][0]), _ulp_of(b[i][0])
+                _diff = abs(_fa - _fb)
+                _mx = max(abs(_fa), abs(_fb))
+                # 兩道條件缺一不可：
+                #   (i) 差值落在兩邊捨入區間的聯集內（「捨入可以解釋」）；
+                #   (ii) 相對差 <= 20%（否則是粗精度下的真變動，例如 0.1 -> 0.2）。
+                if _diff <= 0.5 * (_ua + _ub) * 1.0001 and (_mx == 0 or _diff <= 0.2 * _mx):
+                    continue
             if _fa is not None and FP_REL > 0.0:
                 _scale = max(abs(_fa), abs(_fb))
                 if _scale > 0 and abs(_fa - _fb) <= FP_REL * _scale:

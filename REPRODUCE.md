@@ -108,6 +108,7 @@ distinct mechanisms show up in CI:
 | 1 | machine-precision residuals | `2.44e-15` vs `2.90e-15`; `6.64e-14` vs `6.51e-14` | both below `1e-12` **and** the column header names a quantity that should be zero |
 | 2 | ratio with a machine-zero denominator | `1.6` prints that denominator as `0.00000%`; a `3e-17` ULP difference becomes `0.047%` in the `6.8e9` ratio | row contains `0.00000%`, token is a multiplier, both values `> 1e6`, agreement to `1%` |
 | 3 | logarithm / square root **of** a machine zero | `9A-m1` leakage at `N_s = 24` is `1.975e-13`, but `ln(leakage) = -29.253` | relative tolerance `0.5%` |
+| 4 | a value printed to few decimals, flipped at a rounding boundary | `9A-m1` prints `error 0.06%` from `-1.6085`; Linux gets `-1.6087` and prints `error 0.05%` | rounding intervals must overlap **and** the values must agree to 20% |
 
 Mechanism 3 is why CI also passes `--fp-rel 0.005`. That is a **relative** tolerance, and the
 distinction matters: an absolute tolerance changes meaning with magnitude and can swallow a
@@ -124,6 +125,7 @@ What is still strict, and mutation-checked on the shipped logs:
 | `7.431e-12 -> 7.500e-12` (`A_2`, 0.9%) | **fails** |
 | `8.380e-13 -> 8.60e-13` (`A_2`, 2.6%) | **fails** |
 | `5171x -> 5200x` | **fails** |
+| `0.06 -> 0.05` (rounding boundary) | passes (mechanism 4) |
 | `0.1 -> 0.2` | **fails** |
 
 So the CI is a cross-platform smoke test at the 0.5% level plus exact checks on everything
