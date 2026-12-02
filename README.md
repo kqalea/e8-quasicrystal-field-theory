@@ -26,7 +26,8 @@ That is the physical claim this code base tests, and the 1024-direction audit in
 
 ```
 src/        nine engines, zero external crates
-tools/      two probes and two verification scripts
+tools/      two geometry probes, the number comparator, the CJK scanner,
+            the Lean gate, and the paper number tracer
 logs/       twenty complete run logs plus verification.txt
 formal/     Lean 4 subset cited by Appendix A (110 theorems)
 paper/      manuscript source, PDF, and the five figure PDFs
