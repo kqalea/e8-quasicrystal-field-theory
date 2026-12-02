@@ -1,0 +1,36 @@
+{
+  "title": "Lattice Field Theory on Three-Dimensional E8 -> H3 Icosahedral Quasicrystals: Zero-Dependency Rust DEC/Regge Suite, Audited Logs, and Auxiliary Lean 4 Proofs",
+  "description": "Archival release of the self-contained, zero-external-dependency Rust suite of nine discrete-exterior-calculus (DEC) and Regge lattice field theory engines on three-dimensional E8 -> H3 icosahedral quasicrystals, complete unmodified English execution logs, pure-LaTeX figure scripts, the accompanying manuscript PDF (paper/paper_2.pdf), and auxiliary Lean 4 formalizations (110 theorems across five modules; Lean v4.36.0 / Mathlib v4.36.0; zero sorry, zero native_decide).<br><br>SCOPE AND NON-CLAIMS: All gauge groups (U(1), SU(2), SU(3), SU(2)_L x U(1)_Y) and Higgs potentials are explicitly assigned to links and vertices (hosted, not dynamically derived from E8; D_6^perp cap Lambda_E8 = D_2). No a -> 0 continuum extrapolation or Osterwalder-Schrader reflection positivity is claimed, and the auxiliary Lean 4 modules formalize known algebraic identities and single-step lemmas without a formal refinement link to the Rust binaries.<br><br>KEY BENCHMARKS: strictly positive DEC Hodge stars and dual-complex Euler chi = 1 on both polytopal and all four global-permutation simplicial complexes; a 1,024-direction spherical-harmonic spectrum in which scalar A_4(E8) vanishes at the 1e-11 to 1e-9 quadrature floor while cubic Z^3 is dominated by l = 4 at O(k^2.004); a unified four-spin infrared light cone within 0.81%-1.36%; and pure-gauge 3+1D Monte Carlo at matched sigma*a^2 giving c_tilde_4(E8) = +0.0017 +- 0.0021 SEM (0.78 sigma) vs. c_tilde_4(Z^3) = -0.1431 +- 0.0044 SEM (32.4 sigma).<br><br>Code is MIT; manuscript, figures and logs are CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Chen, Yen-Fu",
+      "affiliation": "Jecision Co., Ltd.",
+      "orcid": "0009-0007-5349-6846"
+    }
+  ],
+  "keywords": [
+    "lattice field theory",
+    "quasicrystals",
+    "E8 lattice",
+    "discrete exterior calculus",
+    "Regge calculus",
+    "domain-wall fermions",
+    "lattice gauge theory",
+    "rotational symmetry",
+    "Rust",
+    "Lean 4"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "publication_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/kqalea/e8-quasicrystal-field-theory",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "communities": []
+}
