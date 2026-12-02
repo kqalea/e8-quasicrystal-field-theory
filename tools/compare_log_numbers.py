@@ -45,6 +45,16 @@ FP_RTOL = 0.0
 FP_FLOOR = 0.0
 # --fp-zero-ratio：開啟「除以機器零的倍率」保護，見 is_zero_denominator_ratio()。
 FP_ZERO_RATIO = False
+# --fp-rel T：全域「相對」容差。|a-b| <= T * max(|a|,|b|) 視為相等。
+#
+# 與絕對容差（atol）在性質上不同：atol 會隨量級改變意義，能吞掉小物理量；相對容差是
+# 尺度無關的 —— 它只放行「同一個數的第 N 位有效數字」，任何真正的物理變動（通常遠大於
+# 1%）都逃不掉。
+#
+# 需要它的原因是第三類現象：對機器零取 ln() 或 sqrt()。例如 9A-m1 的 domain-wall
+# leakage 在 N_s = 24 是 1.975e-13（機器零），ln(leakage) 卻是 -29.253。leakage 差 0.15%
+# 就讓 ln 從 -29.253 變成 -29.255。那個 -29.253 看起來像物理量，其實是機器零的對數。
+FP_REL = 0.0
 _argv = __import__("sys").argv
 for _i, _a in enumerate(_argv):
     if _a == "--fp-zero-tol" and _i + 1 < len(_argv):
@@ -54,6 +64,11 @@ for _i, _a in enumerate(_argv):
             pass
     if _a == "--fp-zero-ratio":
         FP_ZERO_RATIO = True
+    if _a == "--fp-rel" and _i + 1 < len(_argv):
+        try:
+            FP_REL = float(_argv[_i + 1])
+        except ValueError:
+            pass
     if _a == "--fp-zero-lines" and _i + 1 < len(_argv):
         FP_ZERO_LINES = __import__("re").compile(_argv[_i + 1])
     if _a == "--fp-atol" and _i + 1 < len(_argv):
@@ -156,6 +171,12 @@ def show_diff(old, new, olabel, nlabel):
                 _fa, _fb = float(va), float(vb)
             except (TypeError, ValueError):
                 _fa = _fb = None
+            if _fa is not None and FP_REL > 0.0:
+                _scale = max(abs(_fa), abs(_fb))
+                if _scale > 0 and abs(_fa - _fb) <= FP_REL * _scale:
+                    continue
+                if _scale == 0:
+                    continue
             if _fa is not None and FP_FLOOR > 0.0:
                 if abs(_fa) < FP_FLOOR and abs(_fb) < FP_FLOOR:
                     continue

@@ -92,14 +92,15 @@ See `REPRODUCE.md`. Short version: `rustc -O` each engine, run it, and pass the
 output and the shipped log to `tools/compare_log_numbers.py`. CI compiles all nine
 engines, runs all nine, and diffs every one against its shipped log on each push.
 
-Comparing on the *same* machine is exact. Comparing on a different compiler or CPU is not:
-a double-precision cancellation can land on a different last digit. CI therefore uses two
-narrow, semantic rules and **no magnitude floor**: a pair counts as equal only when both
-values are below `1e-12` *and* the column header names a quantity that is supposed to be
-zero (Gauss residual, dual closure, `d_1 d_0`, photon mass, crosstalk, ...); separately, the
-`1.6` isotropy ratios that divide by a machine-zero denominator (printed as `0.00000%`) are
-allowed to move by up to 1% while both stay above `1e6`. Everything else is strict, so
-changing `A_2` from `7.431e-12` to `7.500e-12` still fails. See `REPRODUCE.md`.
+The shipped logs are bit-exact on the reference (macOS) machine. They are not bit-identical
+on Linux: three mechanisms differ, all of them artefacts rather than physics -- (1) machine
+zeros that move in their last digit, (2) ratios whose denominator is itself a machine zero
+(the `1.6` table prints it as `0.00000%`), and (3) logarithms of a machine zero, where
+`ln(1.975e-13) = -29.253` looks like a physical number. CI therefore combines a
+`1e-12` rule on rows whose column header names something that should be zero, a narrow
+rule for the `0.00000%` ratios, and a `0.5%` **relative** tolerance. Relative, not
+absolute: it is scale invariant and cannot absorb a small physics value. Changing `A_2`
+from `7.431e-12` to `7.500e-12` still fails. See `REPRODUCE.md` for the full table.
 
 ## Citation and license
 

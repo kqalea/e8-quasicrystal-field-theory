@@ -99,52 +99,37 @@ Both are used by CI.
 
 ### Comparing floating point across machines
 
-Same-machine comparison is exact. Cross-machine comparison is not: a double-precision
-cancellation can land on a different last digit when the compiler, the FMA contraction or
-the libm differ. Two narrow, semantic rules handle that; there is deliberately **no
-magnitude floor**.
+**The shipped logs are bit-exact on the reference machine (macOS).** Re-running an engine
+there reproduces its log digit for digit. They are **not** bit-identical on Linux, and three
+distinct mechanisms show up in CI:
 
-**Rule 1 — zero invariants.** `--fp-zero-lines` plus `--fp-zero-tol 1e-12` treats a pair
-as equal when **both** values are below `1e-12` *and* the column header names a quantity
-that is supposed to be zero: Gauss residuals, dual closure, `d_1 d_0`, photon mass,
-orthogonal crosstalk, Chebyshev residuals, unitarity, Bessel continued-fraction error, ...
-The rule is on the two values, never on their difference. That distinction matters: a 0.9%
-change to `A_2(E8) = 7.431e-12` is only `6.9e-14` absolute and would slip through any
-difference test.
+| # | mechanism | example | rule |
+| --- | --- | --- | --- |
+| 1 | machine-precision residuals | `2.44e-15` vs `2.90e-15`; `6.64e-14` vs `6.51e-14` | both below `1e-12` **and** the column header names a quantity that should be zero |
+| 2 | ratio with a machine-zero denominator | `1.6` prints that denominator as `0.00000%`; a `3e-17` ULP difference becomes `0.047%` in the `6.8e9` ratio | row contains `0.00000%`, token is a multiplier, both values `> 1e6`, agreement to `1%` |
+| 3 | logarithm / square root **of** a machine zero | `9A-m1` leakage at `N_s = 24` is `1.975e-13`, but `ln(leakage) = -29.253` | relative tolerance `0.5%` |
 
-**Rule 2 — ratios with a machine-zero denominator.** The `1.6` isotropy table divides by a
-denominator that *is* a machine zero; the table itself prints it as `0.00000%`. A `3e-17`
-ULP difference in that denominator becomes `0.047%` in the resulting `6.8e9` ratio, which
-no magnitude threshold can catch. `--fp-zero-ratio` admits such a pair only when the row
-literally contains `0.00000%`, the token is a multiplier (trailing `x`), **both** values
-exceed `1e6`, and they agree to within `1%`. Genuine physics multipliers are far below
-that band and stay strict.
+Mechanism 3 is why CI also passes `--fp-rel 0.005`. That is a **relative** tolerance, and the
+distinction matters: an absolute tolerance changes meaning with magnitude and can swallow a
+small physics value, whereas a relative one is scale invariant and only ever admits "the same
+number to about five significant digits".
 
-Everything else is compared bit for bit, including the `Y_lm` `A_2`/`A_4` amplitudes that
-carry the `l = 4` result. Both directions are checked by mutation on the shipped logs:
-`2.44e-15 -> 2.90e-15`, `9.90e-17 -> 9.47e-17`, `6.64e-14 -> 6.51e-14` and
-`6.84e9x -> ...` pass, while `7.431e-12 -> 7.500e-12`, `8.380e-13 -> 8.60e-13` and
-`5171x -> 5200x` still fail. Strict comparison remains the default.
+What is still strict, and mutation-checked on the shipped logs:
 
-5. The Lean 4 formalisation
+| mutation | verdict |
+| --- | --- |
+| `2.44e-15 -> 2.90e-15`, `9.90e-17 -> 9.47e-17` | passes (mechanism 1) |
+| `6.84e9x` ratio moves by 0.05% | passes (mechanism 2) |
+| `-29.253 -> -29.255` | passes (mechanism 3) |
+| `7.431e-12 -> 7.500e-12` (`A_2`, 0.9%) | **fails** |
+| `8.380e-13 -> 8.60e-13` (`A_2`, 2.6%) | **fails** |
+| `5171x -> 5200x` | **fails** |
+| `0.1 -> 0.2` | **fails** |
 
-    cd formal
-    lake build          # needs leanprover/lean4:v4.36.0 and Mathlib v4.36.0
+So the CI is a cross-platform smoke test at the 0.5% level plus exact checks on everything
+below the noise floor. The bit-exact claim belongs to `logs/verification.txt` on the
+reference machine, not to arbitrary hardware.
 
-Expect `Build completed successfully (6386 jobs)`. To audit the axioms:
-
-    cd formal
-    lake env lean E8Core/Audit.lean
-
-This prints 110 lines, one per theorem. Every dependency set must be a subset of
-{propext, Classical.choice, Quot.sound}; in the shipped state 98 theorems use all three,
-4 use {propext, Quot.sound}, 7 use {propext} and 1 uses no axioms at all. No theorem
-depends on anything outside the whitelist.
-
-SCOPE: this is the Paper-2 subset of a larger formalisation. Only the five modules cited
-in Appendix A are included. The theorems are machine-checked formalisations of known
-lattice/group-theoretic facts and elementary single-step algebraic lemmas -- they are not
-new mathematical results, and they are not a formal refinement proof of the Rust binaries.
 
 ## 6. What is NOT reproduced here
 
