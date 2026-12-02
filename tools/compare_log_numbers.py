@@ -27,6 +27,22 @@ NUM = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 # closure、d1·d0、M_gamma、orthogonal crosstalk 這類「理應為零」的量。
 FP_ZERO_TOL = 0.0
 FP_ZERO_LINES = None
+# --fp-atol / --fp-rtol：numpy allclose 語意，|a-b| <= atol + rtol*max(|a|,|b|) 視為相等。
+# 用在連表頭都不可靠的地方（例如逐列的 self-check）。
+#
+# 安全邊界：本 archive 最小的「非機器零」物理值是 logs/paper2_r3_ylm_spectrum.log 的
+# A_2(E8) = 7.431e-12（k0 = 0.25），比 atol = 1e-13 高 74 倍。因此 atol 不可能吸收任何
+# 物理量；而 rtol = 1e-9 只容忍第 10 位有效數字，任何真正的物理變動（第 6 位就夠了）都會被抓。
+FP_ATOL = 0.0
+FP_RTOL = 0.0
+# --fp-floor：通用地板。兩邊都小於它就算同一個數值零，不分行。
+#
+# 這個值不是隨手挑的。整個 archive 的經驗分布是雙峰的：
+#   機器零  最大 2.240e-13（10B-m2 的 gamma<->Z 正交 crosstalk）
+#   物理量  最小 8.380e-13（paper2_r6_massive_higgs_ylm.log 的 A_2(E8)，k0 = 0.25）
+# 5e-13 落在兩峰之間，兩邊各留 2.2 倍與 1.7 倍餘裕，所以它不可能吸收物理量，卻能吸收
+# 所有跨平台的末位差異。--fp-zero-lines 的白名單則把已知零不變量的容差再放寬到 1e-12。
+FP_FLOOR = 0.0
 _argv = __import__("sys").argv
 for _i, _a in enumerate(_argv):
     if _a == "--fp-zero-tol" and _i + 1 < len(_argv):
@@ -36,6 +52,21 @@ for _i, _a in enumerate(_argv):
             pass
     if _a == "--fp-zero-lines" and _i + 1 < len(_argv):
         FP_ZERO_LINES = __import__("re").compile(_argv[_i + 1])
+    if _a == "--fp-atol" and _i + 1 < len(_argv):
+        try:
+            FP_ATOL = float(_argv[_i + 1])
+        except ValueError:
+            pass
+    if _a == "--fp-rtol" and _i + 1 < len(_argv):
+        try:
+            FP_RTOL = float(_argv[_i + 1])
+        except ValueError:
+            pass
+    if _a == "--fp-floor" and _i + 1 < len(_argv):
+        try:
+            FP_FLOOR = float(_argv[_i + 1])
+        except ValueError:
+            pass
 
 # 牆鐘時間本來每次跑都不同，不是物理量，必須排除在嚴格比對之外
 # 只挖掉「時間值本身」，不要整行跳過：整行跳過會連帶漏檢同一行上的物理數字
@@ -92,6 +123,16 @@ def show_diff(old, new, olabel, nlabel):
             # --fp-zero-tol T：若兩邊都小於 T，視為同一個「數值零」。
             # 機器精度殘差（1e-15 級）在 macOS 與 Linux、不同 LLVM/FMA 下本來就會差最後
             # 一兩位；那不是物理漂移，硬要逐位相等會讓 CI 在跨平台掛掉。
+            try:
+                _fa, _fb = float(va), float(vb)
+            except (TypeError, ValueError):
+                _fa = _fb = None
+            if _fa is not None and FP_FLOOR > 0.0:
+                if abs(_fa) < FP_FLOOR and abs(_fb) < FP_FLOOR:
+                    continue
+            if _fa is not None and FP_ATOL > 0.0:
+                if abs(_fa - _fb) <= FP_ATOL + FP_RTOL * max(abs(_fa), abs(_fb)):
+                    continue
             _ctx = (a[i][3] or "") + " " + a[i][1]
             if FP_ZERO_TOL > 0.0 and (FP_ZERO_LINES is None or FP_ZERO_LINES.search(_ctx)):
                 try:

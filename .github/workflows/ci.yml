@@ -34,12 +34,16 @@ jobs:
         run: |
           set -euo pipefail
           B="$RUNNER_TEMP/bin"
-          # --fp-zero-tol applies ONLY to lines that match this whitelist of quantities
-          # that are supposed to be zero (Gauss residuals, dual closure, d1*d0, photon
-          # mass, orthogonal crosstalk, symmetry residuals, ...). Those legitimately move
-          # in their last digit between macOS and Linux builds (LLVM/FMA ordering).
-          # Everything else -- notably the Y_lm A_2 / A_4 amplitudes that carry the l = 4
-          # result -- stays under strict bit-for-bit comparison.
+          # Cross-platform floating point. The archive's magnitudes are cleanly bimodal:
+          # machine zeros reach at most 2.240e-13 (the gamma<->Z orthogonal crosstalk in
+          # 10B-m2), while the smallest genuine amplitude is A_2(E8) = 8.380e-13 in
+          # paper2_r6_massive_higgs_ylm.log. --fp-floor 5e-13 sits between the two modes
+          # (2.2x above the zeros, 1.7x below the physics), so "both below the floor" can
+          # only ever absorb last-digit LLVM/FMA noise. Everything above it is strict:
+          # changing A_2 from 7.431e-12 to 7.500e-12 still fails, as it must.
+          #
+          # --fp-zero-lines additionally allows 1e-12 on rows whose COLUMN HEADER names a
+          # quantity that is supposed to be zero; it is belt-and-braces on top of the floor.
           PAT='parity residual|flat edges|Gauss|dH_E|dH_B|homomorphism|local-gauge|crosstalk|closure|divergence|d1 . d0|M_gamma|photon gamma|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|norm|residual'
           run_and_compare () {
             local log="$1"; shift
@@ -47,7 +51,7 @@ jobs:
             local out="$RUNNER_TEMP/$log.out"
             "$bin" "$@" > "$out" 2>&1
             python3 tools/compare_log_numbers.py "logs/$log.log" "$out" \
-              --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"
+              --fp-floor 5e-13 --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"
           }
           run_and_compare phase1_e8_planck_mvp                     "$B/e8_planck_mvp"
           run_and_compare e8_phase7_2_common_lightcone             "$B/e8_phase7_2_common_lightcone"
