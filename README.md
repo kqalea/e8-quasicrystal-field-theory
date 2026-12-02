@@ -1,5 +1,8 @@
 # e8-quasicrystal-field-theory
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734895.svg)](https://doi.org/10.5281/zenodo.24734895)
+[![CI](https://github.com/kqalea/e8-quasicrystal-field-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/kqalea/e8-quasicrystal-field-theory/actions/workflows/ci.yml)
+
 Nine dependency-free Rust engines that build an exact 3D **E8 -> H3 icosahedral
 quasicrystal** DEC complex and run lattice field theory on it, together with the complete
 unmodified run logs, the number-preservation tooling, and a Lean 4 formalisation of the
@@ -92,6 +95,8 @@ three engines on every push, in under 20 seconds.
 
 Code is MIT; the manuscript and figures are CC BY 4.0. See `CITATION.cff` and the two
 `LICENSE` files.
+
+**Archived version of record:** [10.5281/zenodo.24734895](https://doi.org/10.5281/zenodo.24734895) (Zenodo, `v1.0.0`).
 
 ## What this repository is not
 
