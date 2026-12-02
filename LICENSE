@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-NOTE ON SCOPE
-
-The MIT license above covers the SOURCE CODE: the nine Rust simulation engines in
-src/, the probes and verification scripts in tools/, and the Lean 4 formalisation
-in formal/.
-
-The MANUSCRIPT (paper/paper_2.tex, paper/paper_2.pdf) and the FIGURES
-(paper/figs/) are licensed under Creative Commons Attribution 4.0 International;
-see LICENSE-CC-BY-4.0.txt. Paper 2 has been submitted for publication, and the
-published version may carry different terms.

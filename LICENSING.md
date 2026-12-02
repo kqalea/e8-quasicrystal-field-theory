@@ -27,3 +27,13 @@ infrastructure rather than results.
 
 In short: the code should be usable and forkable without friction, while the written argument
 and the numbers it rests on should carry attribution.
+
+## Scope note
+
+The MIT license covers the **source code**: the nine Rust simulation engines in , the
+probes and verification scripts in , and the Lean 4 formalisation in .
+
+The **manuscript** (, ) and the **figures**
+() are licensed under Creative Commons Attribution 4.0 International; see
+. Paper 2 has been submitted for publication, and the published version
+may carry different terms.
