@@ -64,7 +64,7 @@ for the 21,014 physics numbers and the sha256 of every log.
 | log-log slope of the anisotropy | `2.004` vs `3.999` | `paper2_r3_ylm_spectrum` |
 | `c~4(E8)`, 20-seed mean | `+0.00167 +/- 0.00214` (SEM), `0.78 sigma` | `paper2_r5_20seeds_windows` |
 | `c~4(Z^3)`, 20-seed mean | `-0.14314 +/- 0.00442` (SEM), `32.4 sigma` | `paper2_r5_20seeds_windows` |
-| per-window consistent `R95`, worst window | `1.43x` | `paper2_r7_window_offorigin` |
+| per-window consistent `R95`, worst window | `1.46x` | `paper2_r7_window_offorigin` |
 | ten off-origin centres, ensemble mean | `+0.00453 +/- 0.01327` (`0.34 sigma`) | `paper2_r7_window_offorigin` |
 | Hodge weights with `n_nonpos` | `0` for all of `star0, star1, star2` | `paper2_r4_geometry_audit` |
 | Lean theorems audited | `110 / 110`, all inside the axiom whitelist | `formal/E8Core/Audit.lean` |
@@ -77,8 +77,8 @@ for the 21,014 physics numbers and the sha256 of every log.
    conclusion is unaffected, but quote the 20-seed mean when a single number is wanted.
 
 2. **Not every window is equally tight.** The per-window consistent `R95` ranges from
-   `4.6x` (all sub-bins) down to `1.43x` (dropping the innermost radial bin). The
-   conservative number is `1.43x`; the larger figures are baseline-window values, not
+   `4.76x` (all sub-bins) down to `1.46x` (dropping the innermost radial bin). The
+   conservative number is `1.46x`; the larger figures are baseline-window values, not
    upper bounds.
 
 ## Reproducing

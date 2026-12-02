@@ -23,10 +23,10 @@ paper2_r4_geometry_audit.log                  |    84 |     299 | 419a7f088b74d9
 paper2_r5_20seeds_windows.log                 |   273 |    1607 | cdff4aa9e9ed2aa2
 paper2_r6_global_pull.log                     |   720 |    2760 | ec64b69b2ca91921
 paper2_r6_massive_higgs_ylm.log               |   336 |    1365 | c8dc5804d6d79d25
-paper2_r7_window_offorigin.log                |    89 |     401 | 280ab7641abb38d0
+paper2_r7_window_offorigin.log                |    90 |     407 | cae0cd0992e74023
 phase1_e8_planck_mvp.log                      |   173 |     700 | 53d67d56efbe8179
 -----------------------------------------------------------------------------
-TOTAL                                         |       |   21014 |
+TOTAL                                         |       |   21020 |
 
 Engine compile status: all nine compile with rustc -O, zero external crates, zero
 errors. Three of them (9B-m3 v2, 10A-m1, 10B-m2) are re-run and re-compared against

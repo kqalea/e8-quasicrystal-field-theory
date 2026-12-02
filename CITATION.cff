@@ -9,21 +9,25 @@ abstract: >-
   preservation comparator, and a Lean 4 formalisation of 110 lattice/group-theoretic
   theorems.
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
+  - family-names: "Chen"
+    given-names: "Yen-Fu"
+    email: "dev@jecision.com"
+    affiliation: "Jecision Co., Ltd."
+    orcid: ""
 version: 1.0.0
 date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/kqalea/e8-quasicrystal-field-theory"
+url: "https://github.com/kqalea/e8-quasicrystal-field-theory"
 keywords:
   - lattice field theory
   - quasicrystal
   - E8 lattice
   - icosahedral
-  - DEC
   - discrete exterior calculus
   - rotational isotropy
   - real-time Hamiltonian
+  - quark confinement
 preferred-citation:
   type: article
   title: >-
@@ -31,7 +35,9 @@ preferred-citation:
     Real-Time Gauge-Higgs-Fermion Dynamics, l = 4 Isotropy Audits, and
     Non-Periodic Regulator Trade-offs
   authors:
-    - family-names: "TODO"
-      given-names: "TODO"
+    - family-names: "Chen"
+      given-names: "Yen-Fu"
+      email: "dev@jecision.com"
+      affiliation: "Jecision Co., Ltd."
   year: 2026
   notes: "Manuscript under review; see paper/paper_2.pdf"

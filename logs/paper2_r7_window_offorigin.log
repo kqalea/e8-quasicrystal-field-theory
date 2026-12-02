@@ -3,8 +3,9 @@
 ==========================================================================================
 
 ########## PART 1 (M-A) -- per-window consistent R95 ##########
-# R95(w) pairs Z^3 and E8 in the SAME volume and the SAME radial window, so the numerator
-# and denominator are never drawn from different fits.
+# R95(w) pairs Z^3 and E8 in the SAME volume and the SAME radial window.
+# The numerator and denominator use the DIMENSIONLESS c~4 = c4/sqrt(sigma_lin)
+# (paper Eq. 8), not the raw c4, so this log and the manuscript agree digit for digit.
 
 ===========================================================================================
 E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unbiased (r, K_4) rotational-symmetry showdown
@@ -12,7 +13,7 @@ E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unb
 
 [self-check 0] Bessel continued-fraction err = 2.22e-16 | U(1) heatbath 0.75411 vs 0.75367 (0.06%) | SU(2) heatbath 0.56774 vs 0.56792 (0.03%) [PASS]
 
-[base geometry self-check] time 0.03 s (R_box = 6.8, R_int = 4.8, R_core = 3.1, N_τ = 4, free-space boundary)
+[base geometry self-check] time 0.04 s (R_box = 6.8, R_int = 4.8, R_core = 3.1, N_τ = 4, free-space boundary)
   [finite temperature] Euclidean time is compact S¹_τ, so T·a = 1/N_τ = 0.2500; hence σ_lin is the finite-temperature string tension σ(T) from the Polyakov-loop correlator,
              not the T = 0 string tension (T3 measured the N_τ 4→6 drift, see logs/e8_phase10a_m2_paper2_t3_finitesize.log)
   E8 -> H3 | V =  525 | E = 2220 | complete facets F = 2572 | a_eff = 1.00808 | divergence 2.2e-15
@@ -38,15 +39,15 @@ E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unb
       drop innermost bin : c4 =  -0.069659 +/- 0.008470 | c~4 =  -0.13335 +/- 0.01621 | |c4|/err =  8.22
       drop outermost bin : c4 =  -0.076137 +/- 0.007071 | c~4 =  -0.14575 +/- 0.01354 | |c4|/err = 10.77
   --- per-window R95 (paired within the same window) ---
-    all sub-bins | V=525/461 : num +0.059682 | den  0.012288 | R95 =   4.86x
-    all sub-bins | V=1065/1021 : num +0.062195 | den  0.009031 | R95 =   6.89x
-    drop innermost | V=525/461 : num +0.057015 | den  0.038347 | R95 =   1.49x
-    drop innermost | V=1065/1021 : num +0.053057 | den  0.037154 | R95 =   1.43x
-    drop outermost | V=525/461 : num +0.059736 | den  0.012866 | R95 =   4.64x
-    drop outermost | V=1065/1021 : num +0.062279 | den  0.008951 | R95 =   6.96x
+    all sub-bins | V=525/461 : num +0.112202 | den  0.023580 | R95 =   4.76x
+    all sub-bins | V=1065/1021 : num +0.119064 | den  0.018363 | R95 =   6.48x
+    drop innermost | V=525/461 : num +0.107186 | den  0.073587 | R95 =   1.46x
+    drop innermost | V=1065/1021 : num +0.101571 | den  0.075550 | R95 =   1.34x
+    drop outermost | V=525/461 : num +0.112303 | den  0.024689 | R95 =   4.55x
+    drop outermost | V=1065/1021 : num +0.119224 | den  0.018202 | R95 =   6.55x
   --- min over the three windows ---
-    V=525/461 : min_w R95(w) = 1.49x  (worst window: drop innermost)
-    V=1065/1021 : min_w R95(w) = 1.43x  (worst window: drop innermost)
+    V=525/461 : min_w R95(w) = 1.46x  (worst window: drop innermost)
+    V=1065/1021 : min_w R95(w) = 1.34x  (worst window: drop innermost)
   => R7 window scan done
 
 
@@ -79,7 +80,7 @@ E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unb
   8   | (-1.11,-0.43,-1.19) | 5.005 |   512 |    0.2802 |   +0.00845 |    0.01259 |     0.67
   9   | (0.23, 1.37, 1.01) | 5.076 |   536 |    0.2883 |   -0.00558 |    0.01121 |     0.50
   ------------------------------------------------------------------------------------------
-  10-centre mean: c~4 = +0.004531 +/- 0.013270 (sample SD) | mean JK 0.011714 | SD/JK 1.13x
+  10-centre mean: c~4 = +0.004531 +/- 0.013270 (sample SD) | SEM 0.004196 (= 1.08 sigma from zero) | mean JK 0.011714 | SD/JK 1.13x
   => all ten off-origin centres give |c~4|/err < 2: NO
   --- non-spherical CUBIC cut window (|x|,|y|,|z| <= L) ---
   L_int = 3.983 | interior vertices (before DEC cut) = 563

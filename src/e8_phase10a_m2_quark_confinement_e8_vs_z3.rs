@@ -2167,8 +2167,9 @@ fn main() {
         let sd = { let mu = mean; (cts.iter().map(|&x| (x - mu).powi(2)).sum::<f64>() / (n10 - 1.0)).sqrt() };
         let mjk = ctes.iter().sum::<f64>() / n10;
         println!("  ------------------------------------------------------------------------------------------");
-        println!("  10-centre mean: c~4 = {:>+9.6} +/- {:.6} (sample SD) | mean JK {:.6} | SD/JK {:.2}x",
-            mean, sd, mjk, sd / mjk.max(1e-30));
+        let sem = sd / (n10).sqrt();
+        println!("  10-centre mean: c~4 = {:>+9.6} +/- {:.6} (sample SD) | SEM {:.6} (= {:.2} sigma from zero) | mean JK {:.6} | SD/JK {:.2}x",
+            mean, sd, sem, (mean / sem.max(1e-30)).abs(), mjk, sd / mjk.max(1e-30));
         println!("  => all ten off-origin centres give |c~4|/err < 2: {}",
             if cts.iter().zip(ctes.iter()).all(|(c, e)| (c / e.max(1e-30)).abs() < 2.0) { "yes" } else { "NO" });
         // 非球形立方切窗
@@ -2224,17 +2225,19 @@ fn main() {
             let m = run_su2_mc(&dec, n_tau, beta, 100, 700, r_core, 0x7A7A_0000 + if is_e8 { 1 } else { 2 } + if big { 10 } else { 0 });
             let sl = m.sigma_lin;
             let sq = sl.sqrt();
+            // 存「無因次」c~4 = c4/sqrt(sigma_lin)，這才是論文 Eq. (8) 定義的量
             let w = [
-                (m.rot_k4.c4, m.rot_k4.c4_err),
-                (m.rot_k4.win_drop_in.0, m.rot_k4.win_drop_in.1),
-                (m.rot_k4.win_drop_out.0, m.rot_k4.win_drop_out.1),
+                (m.rot_k4.c4 / sq, m.rot_k4.c4_err / sq),
+                (m.rot_k4.win_drop_in.0 / sq, m.rot_k4.win_drop_in.1 / sq),
+                (m.rot_k4.win_drop_out.0 / sq, m.rot_k4.win_drop_out.1 / sq),
             ];
             println!("  {} | V = {:>4} | sigma_lin = {:.4} |", lab, dec.n_v, sl);
             for (wn, (c4, e4)) in ["all sub-bins      ", "drop innermost bin", "drop outermost bin"].iter().zip(w.iter()) {
-                let ct = c4 / sq;
-                let cte = e4 / sq;
+                // w 存的是無因次 c~4；顯示時乘回 sqrt(sigma) 才是 raw c4
+                let ct = c4;
+                let cte = e4;
                 println!("      {} : c4 = {:>+10.6} +/- {:.6} | c~4 = {:>+9.5} +/- {:.5} | |c4|/err = {:>5.2}",
-                    wn, c4, e4, ct, cte, (c4 / e4.max(1e-30)).abs());
+                    wn, c4 * sq, e4 * sq, ct, cte, (ct / cte.max(1e-30)).abs());
             }
             got.push(w);
         }
