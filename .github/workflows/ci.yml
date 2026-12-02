@@ -34,24 +34,33 @@ jobs:
         run: |
           set -euo pipefail
           B="$RUNNER_TEMP/bin"
-          # Cross-platform floating point. The archive's magnitudes are cleanly bimodal:
-          # machine zeros reach at most 2.240e-13 (the gamma<->Z orthogonal crosstalk in
-          # 10B-m2), while the smallest genuine amplitude is A_2(E8) = 8.380e-13 in
-          # paper2_r6_massive_higgs_ylm.log. --fp-floor 5e-13 sits between the two modes
-          # (2.2x above the zeros, 1.7x below the physics), so "both below the floor" can
-          # only ever absorb last-digit LLVM/FMA noise. Everything above it is strict:
-          # changing A_2 from 7.431e-12 to 7.500e-12 still fails, as it must.
+          # Cross-platform floating point: two narrow, semantic rules, no magnitude floor.
           #
-          # --fp-zero-lines additionally allows 1e-12 on rows whose COLUMN HEADER names a
-          # quantity that is supposed to be zero; it is belt-and-braces on top of the floor.
-          PAT='parity residual|flat edges|Gauss|dH_E|dH_B|homomorphism|local-gauge|crosstalk|closure|divergence|d1 . d0|M_gamma|photon gamma|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|norm|residual'
+          # (1) --fp-zero-lines + --fp-zero-tol: a pair counts as equal when BOTH values are
+          #     below 1e-12 AND the column header names a quantity that is supposed to be zero
+          #     (Gauss residual, dual closure, d1*d0, photon mass, crosstalk, Chebyshev
+          #     residual, unitarity, Bessel error, ...). The rule is on the two values, never
+          #     on their difference: a 0.9% change to A_2(E8) = 7.431e-12 is only 6.9e-14
+          #     absolute and would slip through any difference test.
+          #
+          # (2) --fp-zero-ratio: the 1.6 isotropy table divides by a denominator that IS a
+          #     machine zero (the table prints it as 0.00000%), so a 3e-17 ULP difference in
+          #     that denominator becomes 0.047% in the resulting 6.8e9 ratio. No magnitude
+          #     floor can catch that. The rule fires only when the row literally contains
+          #     "0.00000%", the token is a multiplier (trailing 'x'), BOTH values exceed 1e6,
+          #     and they agree to 1%. Genuine physics multipliers (5171x and friends) are far
+          #     below that band and stay strict.
+          #
+          # Everything else -- including the Y_lm A_2/A_4 amplitudes that carry the l = 4
+          # result -- is compared bit for bit.
+          PAT='parity|flat edges|Gauss|dH_E|dH_B|homomorphism|local-gauge|crosstalk|closure|divergence|d1 . d0|d1d0|M_gamma|photon gamma|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|norm|residual|self-check|KX-P|Chebyshev|deviation|orthog|unitar|gauge|symmetr|Bessel|K_inc|Gate4|eta_C'
           run_and_compare () {
             local log="$1"; shift
             local bin="$1"; shift
             local out="$RUNNER_TEMP/$log.out"
             "$bin" "$@" > "$out" 2>&1
             python3 tools/compare_log_numbers.py "logs/$log.log" "$out" \
-              --fp-floor 5e-13 --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"
+              --fp-zero-tol 1e-12 --fp-zero-ratio --fp-zero-lines "$PAT"
           }
           run_and_compare phase1_e8_planck_mvp                     "$B/e8_planck_mvp"
           run_and_compare e8_phase7_2_common_lightcone             "$B/e8_phase7_2_common_lightcone"

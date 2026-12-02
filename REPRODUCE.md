@@ -99,35 +99,34 @@ Both are used by CI.
 
 ### Comparing floating point across machines
 
-Comparing logs on the same machine is exact. Comparing them on a *different* machine is
-not: a double-precision cancellation can land on a different last digit when the compiler,
-the FMA contraction, or the libm differ. On this archive that shows up only in
-self-diagnostic residuals, for example 10A-m1's Gauss residual printing `2.44e-15` on
-macOS and `2.90e-15` on the Linux CI runner.
+Same-machine comparison is exact. Cross-machine comparison is not: a double-precision
+cancellation can land on a different last digit when the compiler, the FMA contraction or
+the libm differ. Two narrow, semantic rules handle that; there is deliberately **no
+magnitude floor**.
 
-The comparator therefore has `--fp-floor T`: a pair counts as equal when **both** values
-are below `T`. Note the rule is on the two values, not on their difference. A difference
-test is unsound here, because a 0.9% change to `A_2(E8) = 7.431e-12` is only `6.9e-14`
-absolute and would slip through a `1e-13` absolute tolerance.
+**Rule 1 — zero invariants.** `--fp-zero-lines` plus `--fp-zero-tol 1e-12` treats a pair
+as equal when **both** values are below `1e-12` *and* the column header names a quantity
+that is supposed to be zero: Gauss residuals, dual closure, `d_1 d_0`, photon mass,
+orthogonal crosstalk, Chebyshev residuals, unitarity, Bessel continued-fraction error, ...
+The rule is on the two values, never on their difference. That distinction matters: a 0.9%
+change to `A_2(E8) = 7.431e-12` is only `6.9e-14` absolute and would slip through any
+difference test.
 
-`T = 5e-13` is read off the data rather than guessed. The archive's magnitudes are
-cleanly bimodal:
+**Rule 2 — ratios with a machine-zero denominator.** The `1.6` isotropy table divides by a
+denominator that *is* a machine zero; the table itself prints it as `0.00000%`. A `3e-17`
+ULP difference in that denominator becomes `0.047%` in the resulting `6.8e9` ratio, which
+no magnitude threshold can catch. `--fp-zero-ratio` admits such a pair only when the row
+literally contains `0.00000%`, the token is a multiplier (trailing `x`), **both** values
+exceed `1e6`, and they agree to within `1%`. Genuine physics multipliers are far below
+that band and stay strict.
 
-| | value | where |
-| --- | --- | --- |
-| largest machine zero | `2.240e-13` | `gamma<->Z` orthogonal crosstalk, `10B-m2` |
-| smallest genuine amplitude | `8.380e-13` | `A_2(E8)` at `k_0 = 0.25`, `r6_massive_higgs_ylm` |
+Everything else is compared bit for bit, including the `Y_lm` `A_2`/`A_4` amplitudes that
+carry the `l = 4` result. Both directions are checked by mutation on the shipped logs:
+`2.44e-15 -> 2.90e-15`, `9.90e-17 -> 9.47e-17`, `6.64e-14 -> 6.51e-14` and
+`6.84e9x -> ...` pass, while `7.431e-12 -> 7.500e-12`, `8.380e-13 -> 8.60e-13` and
+`5171x -> 5200x` still fail. Strict comparison remains the default.
 
-`5e-13` sits between the two modes with 2.2x margin above the zeros and 1.7x below the
-physics. `--fp-zero-lines` additionally allows `1e-12` on rows whose *column header*
-names a quantity that is supposed to be zero (Gauss residual, dual closure, `d_1 d_0`,
-photon mass, crosstalk, ...); it is belt-and-braces on top of the floor.
-
-Both directions were checked by mutation on the shipped logs: `2.44e-15 -> 2.90e-15` and
-`6.64e-14 -> 6.51e-14` pass, while `7.431e-12 -> 7.500e-12` and `8.380e-13 -> 8.60e-13`
-still fail. Strict comparison remains the default (`--fp-floor 0`).
-
-## 5. The Lean 4 formalisation
+5. The Lean 4 formalisation
 
     cd formal
     lake build          # needs leanprover/lean4:v4.36.0 and Mathlib v4.36.0

@@ -43,6 +43,8 @@ FP_RTOL = 0.0
 # 5e-13 落在兩峰之間，兩邊各留 2.2 倍與 1.7 倍餘裕，所以它不可能吸收物理量，卻能吸收
 # 所有跨平台的末位差異。--fp-zero-lines 的白名單則把已知零不變量的容差再放寬到 1e-12。
 FP_FLOOR = 0.0
+# --fp-zero-ratio：開啟「除以機器零的倍率」保護，見 is_zero_denominator_ratio()。
+FP_ZERO_RATIO = False
 _argv = __import__("sys").argv
 for _i, _a in enumerate(_argv):
     if _a == "--fp-zero-tol" and _i + 1 < len(_argv):
@@ -50,6 +52,8 @@ for _i, _a in enumerate(_argv):
             FP_ZERO_TOL = float(_argv[_i + 1])
         except ValueError:
             pass
+    if _a == "--fp-zero-ratio":
+        FP_ZERO_RATIO = True
     if _a == "--fp-zero-lines" and _i + 1 < len(_argv):
         FP_ZERO_LINES = __import__("re").compile(_argv[_i + 1])
     if _a == "--fp-atol" and _i + 1 < len(_argv):
@@ -88,7 +92,8 @@ def numbers_of(text):
     """
     out = []
     ctx = ""
-    for line in text.split("\n"):
+    for full in text.split("\n"):
+        line = full
         # 追蹤「最近一行含字母的敘述行」當作欄位脈絡。表頭才帶有語意名稱，資料列
         # （例如 "0.25 | 0.00002% | ..."）本身沒有，所以白名單必須比對脈絡而不是資料列。
         # 表頭行：不以數字開頭，且含 3 個以上連續字母。資料列（"0.25 | ... | 2723.1x"）
@@ -97,8 +102,32 @@ def numbers_of(text):
             ctx = line
         clean = TIMING_SEG.sub(" ", line)
         for m in NUM.finditer(clean):
-            out.append((m.group(0), line.strip()[:70], False, ctx))
+            # 完整行一定要留著：關鍵字若落在第 70 字元之後，截斷會讓白名單永遠抓不到。
+            # 只在「印錯誤訊息」時才截短（見 show_diff 的 x[1][:70]）。
+            # 第 5 欄記「這個數字後面緊接一個 x」，也就是它是個倍率比值。
+            ratio = clean[m.end():m.end() + 1] == "x"
+            out.append((m.group(0), line.strip(), False, ctx, ratio))
     return out
+
+
+def is_zero_denominator_ratio(rec):
+    """專治「有限數 ÷ 機器零」的倍率爆炸。
+
+    表格會把分母印成 0.00000%（它真的是機器零），但比值本身可以到 6.8e9。分母在
+    macOS 與 Linux 上差 3e-17（不到 1 ULP），取倒數後被放大成 0.047% 的差。這種
+    數字不是物理量，也不是「小數值」，任何量級地板都擋不住，只能靠語意判斷。
+
+    同時滿足四條才放行：
+      (1) 這一行含字面 "0.00000%"，即分母在表格上已印成機器零；
+      (2) 這個數字緊接著 'x'，它是個倍率；
+      (3) 兩邊都 >= 1e6（真實的物理倍率 21.6x / 129x / 265x / 5171x 遠低於此）；
+      (4) 兩邊相對差 < 1%（仍是同一個數量級）。
+    """
+    if not rec[4]:
+        return False
+    if "0.00000%" not in rec[1]:
+        return False
+    return True
 
 
 def split_timing(seq):
@@ -133,6 +162,13 @@ def show_diff(old, new, olabel, nlabel):
             if _fa is not None and FP_ATOL > 0.0:
                 if abs(_fa - _fb) <= FP_ATOL + FP_RTOL * max(abs(_fa), abs(_fb)):
                     continue
+            # 「有限數 ÷ 機器零」的倍率爆炸：分母差 1 ULP，比值就差 0.05%。
+            # 靠語意判斷，不看量級；預設關閉，CI 用 --fp-zero-ratio 打開。
+            if FP_ZERO_RATIO and _fa is not None:
+                if (is_zero_denominator_ratio(a[i]) and is_zero_denominator_ratio(b[i])
+                        and abs(_fa) >= 1e6 and abs(_fb) >= 1e6
+                        and abs(_fa - _fb) / max(abs(_fa), abs(_fb)) < 0.01):
+                    continue
             _ctx = (a[i][3] or "") + " " + a[i][1]
             if FP_ZERO_TOL > 0.0 and (FP_ZERO_LINES is None or FP_ZERO_LINES.search(_ctx)):
                 try:
@@ -144,10 +180,10 @@ def show_diff(old, new, olabel, nlabel):
             lo = max(0, i - 3)
             print("    舊上下文:")
             for j in range(lo, min(len(a), i + 4)):
-                print("       [%4d] %-14s | %s" % (j + 1, a[j][0], a[j][1]))
+                print("       [%4d] %-14s | %s" % (j + 1, a[j][0], a[j][1][:70]))
             print("    新上下文:")
             for j in range(lo, min(len(b), i + 4)):
-                print("       [%4d] %-14s | %s" % (j + 1, b[j][0], b[j][1]))
+                print("       [%4d] %-14s | %s" % (j + 1, b[j][0], b[j][1][:70]))
             return False
     if len(a) != len(b):
         i = n
@@ -155,11 +191,11 @@ def show_diff(old, new, olabel, nlabel):
         if len(a) > n:
             print("    舊多出來的:")
             for j in range(n, min(len(a), n + 5)):
-                print("       [%4d] %-14s | %s" % (j + 1, a[j][0], a[j][1]))
+                print("       [%4d] %-14s | %s" % (j + 1, a[j][0], a[j][1][:70]))
         if len(b) > n:
             print("    新多出來的:")
             for j in range(n, min(len(b), n + 5)):
-                print("       [%4d] %-14s | %s" % (j + 1, b[j][0], b[j][1]))
+                print("       [%4d] %-14s | %s" % (j + 1, b[j][0], b[j][1][:70]))
         return False
     print("  ✓ 數值序列完全一致（%d 個 token）" % len(a))
     return True
