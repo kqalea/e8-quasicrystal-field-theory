@@ -56,10 +56,17 @@ def numbers_of(text):
     回傳的第三欄固定是 False（保留欄位以維持 split_timing 的相容性）。
     """
     out = []
+    ctx = ""
     for line in text.split("\n"):
+        # 追蹤「最近一行含字母的敘述行」當作欄位脈絡。表頭才帶有語意名稱，資料列
+        # （例如 "0.25 | 0.00002% | ..."）本身沒有，所以白名單必須比對脈絡而不是資料列。
+        # 表頭行：不以數字開頭，且含 3 個以上連續字母。資料列（"0.25 | ... | 2723.1x"）
+        # 以數字開頭，不算脈絡；否則 "2723.1x" 的 x 會被誤認成字母行。
+        if not re.match(r"^\s*[\d.+-]", line) and re.search(r"[A-Za-z]{3,}", line):
+            ctx = line
         clean = TIMING_SEG.sub(" ", line)
         for m in NUM.finditer(clean):
-            out.append((m.group(0), line.strip()[:70], False))
+            out.append((m.group(0), line.strip()[:70], False, ctx))
     return out
 
 
@@ -85,7 +92,8 @@ def show_diff(old, new, olabel, nlabel):
             # --fp-zero-tol T：若兩邊都小於 T，視為同一個「數值零」。
             # 機器精度殘差（1e-15 級）在 macOS 與 Linux、不同 LLVM/FMA 下本來就會差最後
             # 一兩位；那不是物理漂移，硬要逐位相等會讓 CI 在跨平台掛掉。
-            if FP_ZERO_TOL > 0.0 and (FP_ZERO_LINES is None or FP_ZERO_LINES.search(a[i][1])):
+            _ctx = (a[i][3] or "") + " " + a[i][1]
+            if FP_ZERO_TOL > 0.0 and (FP_ZERO_LINES is None or FP_ZERO_LINES.search(_ctx)):
                 try:
                     if abs(float(va)) < FP_ZERO_TOL and abs(float(vb)) < FP_ZERO_TOL:
                         continue

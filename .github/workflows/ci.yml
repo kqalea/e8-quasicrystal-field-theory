@@ -40,7 +40,7 @@ jobs:
           # in their last digit between macOS and Linux builds (LLVM/FMA ordering).
           # Everything else -- notably the Y_lm A_2 / A_4 amplitudes that carry the l = 4
           # result -- stays under strict bit-for-bit comparison.
-          PAT='Gauss|closure|divergence|d1 . d0|M_gamma|photon gamma|crosstalk|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|H-E\^T|H-H|min \*1|lambda_max'
+          PAT='parity residual|flat edges|Gauss|dH_E|dH_B|homomorphism|local-gauge|crosstalk|closure|divergence|d1 . d0|M_gamma|photon gamma|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|norm|residual'
           run_and_compare () {
             local log="$1"; shift
             local bin="$1"; shift
