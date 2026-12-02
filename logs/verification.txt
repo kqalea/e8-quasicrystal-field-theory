@@ -14,7 +14,7 @@ e8_phase10a_m2_paper2_t3_seedscatter.log      |   195 |    1168 | 992e8e52a25def
 e8_phase10b_m2_electroweak_higgs_e8.log       |    52 |     200 | edb60bd4cd72e744
 e8_phase7_2_common_lightcone.log              |    79 |     416 | fa2aa4a14461c46f
 e8_phase9a_m1_domain_wall_chiral_fermions.log |   313 |    1144 | f965e996c040999a
-e8_phase9a_m2_paper2_t1.log                   |   171 |     659 | 3826cfa82378b7d5
+e8_phase9a_m2_paper2_t1.log                   |   175 |     683 | 59b505c2c4cb7600
 e8_phase9b_m3_lattice_aps_index.log           |    31 |      86 | ae8c3ee850ecab06
 e8_phase9b_m3_quasicrystal_aps_index.log      |    72 |     245 | c7c97a8f2070e0d3
 paper2_r2_offorigin_pulling.log               |   659 |    2550 | 9a2dd028c25eab56
@@ -26,7 +26,7 @@ paper2_r6_massive_higgs_ylm.log               |   336 |    1365 | c8dc5804d6d79d
 paper2_r7_window_offorigin.log                |    90 |     407 | cae0cd0992e74023
 phase1_e8_planck_mvp.log                      |   173 |     700 | 53d67d56efbe8179
 -----------------------------------------------------------------------------
-TOTAL                                         |       |   21020 |
+TOTAL                                         |       |   21044 |
 
 Engine compile status: all nine compile with rustc -O, zero external crates, zero
 errors. Three of them (9B-m3 v2, 10A-m1, 10B-m2) are re-run and re-compared against

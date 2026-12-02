@@ -18,15 +18,24 @@ import glob
 # 數值 token：整數與小數，保留正負號與科學記號
 NUM = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 
-# --fp-zero-tol T：把「兩邊都小於 T」的數值視為同一個機器零。
-# 預設 0（嚴格逐位），CI 會傳 1e-12 以吸收跨平台浮點末位差異。
+# --fp-zero-tol T  +  --fp-zero-lines REGEX
+# 只在「該行符合 REGEX」（也就是理應為零的不變量）時，把兩邊都小於 T 的數值視為同一個
+# 機器零。預設 T=0（嚴格逐位）。
+#
+# 為什麼要限定行：全域的量級門檻會一併放行 1e-12~1e-13 量級的真物理值（例如 Y_lm 的
+# A_2/A_4），而那些正是支撐「l = 4 消失」的數字本身。所以容差只給 Gauss residual、
+# closure、d1·d0、M_gamma、orthogonal crosstalk 這類「理應為零」的量。
 FP_ZERO_TOL = 0.0
-for _i, _a in enumerate(__import__("sys").argv):
-    if _a == "--fp-zero-tol" and _i + 1 < len(__import__("sys").argv):
+FP_ZERO_LINES = None
+_argv = __import__("sys").argv
+for _i, _a in enumerate(_argv):
+    if _a == "--fp-zero-tol" and _i + 1 < len(_argv):
         try:
-            FP_ZERO_TOL = float(__import__("sys").argv[_i + 1])
+            FP_ZERO_TOL = float(_argv[_i + 1])
         except ValueError:
             pass
+    if _a == "--fp-zero-lines" and _i + 1 < len(_argv):
+        FP_ZERO_LINES = __import__("re").compile(_argv[_i + 1])
 
 # 牆鐘時間本來每次跑都不同，不是物理量，必須排除在嚴格比對之外
 # 只挖掉「時間值本身」，不要整行跳過：整行跳過會連帶漏檢同一行上的物理數字
@@ -76,7 +85,7 @@ def show_diff(old, new, olabel, nlabel):
             # --fp-zero-tol T：若兩邊都小於 T，視為同一個「數值零」。
             # 機器精度殘差（1e-15 級）在 macOS 與 Linux、不同 LLVM/FMA 下本來就會差最後
             # 一兩位；那不是物理漂移，硬要逐位相等會讓 CI 在跨平台掛掉。
-            if FP_ZERO_TOL > 0.0:
+            if FP_ZERO_TOL > 0.0 and (FP_ZERO_LINES is None or FP_ZERO_LINES.search(a[i][1])):
                 try:
                     if abs(float(va)) < FP_ZERO_TOL and abs(float(vb)) < FP_ZERO_TOL:
                         continue

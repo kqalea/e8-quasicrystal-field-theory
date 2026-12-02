@@ -15,41 +15,59 @@ jobs:
           rustc --version
           python3 --version
 
-      - name: Compile all nine engines (must be zero-dependency, zero errors)
+      - name: Compile all nine engines (zero external crates, zero errors, zero warnings)
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/bin"
           for f in src/*.rs; do
             name=$(basename "$f" .rs)
             echo "::group::rustc $name"
-            rustc -O "$f" -o "$RUNNER_TEMP/bin/$name"
+            rustc -O "$f" -o "$RUNNER_TEMP/bin/$name" 2>&1 | tee "$RUNNER_TEMP/$name.build"
+            if grep -q "^warning" "$RUNNER_TEMP/$name.build"; then
+              echo "::error::$name produced compiler warnings"
+              exit 1
+            fi
             echo "::endgroup::"
           done
 
-      - name: Run the three fast engines and compare against the shipped logs
+      - name: Run all nine engines and compare every one against its shipped log
         run: |
           set -euo pipefail
           B="$RUNNER_TEMP/bin"
-          "$B/e8_phase9b_m3_lattice_aps_index"        > "$RUNNER_TEMP/m3v2.log"
-          "$B/e8_phase10a_m1_nonabelian_ym_dynamics"  > "$RUNNER_TEMP/m1.log"
-          "$B/e8_phase10b_m2_electroweak_higgs_e8"    > "$RUNNER_TEMP/m2.log"
-          # --fp-zero-tol 1e-12: machine-precision residuals (~1e-15) legitimately differ in the last
-          # digit between macOS and Linux builds (LLVM/FMA ordering). Treat any pair where BOTH
-          # values are below 1e-12 as the same numerical zero; everything else stays strict.
-          for pair in "e8_phase9b_m3_lattice_aps_index:m3v2" "e8_phase10a_m1_nonabelian_ym_dynamics:m1" "e8_phase10b_m2_electroweak_higgs_e8:m2"; do
-            log="${pair%%:*}"; tag="${pair##*:}"
-            python3 tools/compare_log_numbers.py "logs/$log.log" "$RUNNER_TEMP/$tag.log" --fp-zero-tol 1e-12
-          done
+          # --fp-zero-tol applies ONLY to lines that match this whitelist of quantities
+          # that are supposed to be zero (Gauss residuals, dual closure, d1*d0, photon
+          # mass, orthogonal crosstalk, symmetry residuals, ...). Those legitimately move
+          # in their last digit between macOS and Linux builds (LLVM/FMA ordering).
+          # Everything else -- notably the Y_lm A_2 / A_4 amplitudes that carry the l = 4
+          # result -- stays under strict bit-for-bit comparison.
+          PAT='Gauss|closure|divergence|d1 . d0|M_gamma|photon gamma|crosstalk|antisym|deficit|drift|Hermitian|circulant|U\^dag|det\(U\)|coplanar|equivariance|H-E\^T|H-H|min \*1|lambda_max'
+          run_and_compare () {
+            local log="$1"; shift
+            local bin="$1"; shift
+            local out="$RUNNER_TEMP/$log.out"
+            "$bin" "$@" > "$out" 2>&1
+            python3 tools/compare_log_numbers.py "logs/$log.log" "$out" \
+              --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"
+          }
+          run_and_compare phase1_e8_planck_mvp                     "$B/e8_planck_mvp"
+          run_and_compare e8_phase7_2_common_lightcone             "$B/e8_phase7_2_common_lightcone"
+          run_and_compare e8_phase9a_m1_domain_wall_chiral_fermions "$B/e8_phase9a_m1_domain_wall_chiral_fermions"
+          run_and_compare e8_phase9a_m2_paper2_t1                  "$B/e8_phase9a_m2_four_messenger_lightcone"
+          run_and_compare e8_phase9b_m3_quasicrystal_aps_index     "$B/e8_phase9b_m3_quasicrystal_aps_index"
+          run_and_compare e8_phase9b_m3_lattice_aps_index          "$B/e8_phase9b_m3_lattice_aps_index"
+          run_and_compare e8_phase10a_m1_nonabelian_ym_dynamics    "$B/e8_phase10a_m1_nonabelian_ym_dynamics"
+          run_and_compare e8_phase10a_m2_paper2_t3                 "$B/e8_phase10a_m2_quark_confinement_e8_vs_z3"
+          run_and_compare e8_phase10b_m2_electroweak_higgs_e8       "$B/e8_phase10b_m2_electroweak_higgs_e8"
 
       - name: Check that no engine output line is left untranslated
         run: python3 tools/scan_cjk.py
 
   lean:
     runs-on: ubuntu-latest
-    # The first run has to fetch and build Mathlib, which takes hours. The full Lean
-    # verification already runs locally via tools/verify_lean.sh and its result is
-    # recorded in logs/verification.txt, so this job is deliberately non-blocking until
-    # the Mathlib cache warms up. Remove the next line once it goes green on its own.
+    # The first run has to fetch Mathlib. The full Lean verification also runs locally via
+    # tools/verify_lean.sh and its result is recorded in logs/verification.txt, so this job
+    # stays non-blocking if the cache is cold. Remove continue-on-error once it is reliably
+    # green.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4

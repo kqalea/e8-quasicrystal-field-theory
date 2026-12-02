@@ -494,9 +494,9 @@ strictly within the \emph{identical} window $w$ and taking $\min_w R_{95}(w)$:
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-Ensemble / Phase & Lattice ($V, N_\tau$) & $\beta$ & $\siglin$ ($\sigfour$) & $\ctilde \pm \mathrm{err}$ & $|\ctilde|/\mathrm{err}$ & $E_8$ 95\% Upper & Cons.~95\% Ratio $R_{95}$ \\
+Ensemble / Phase & Lattice ($V, N_\tau$) & $\beta$ & $\siglin$ ($E_8$ / $\mathbb{Z}^3$) & $\ctilde \pm \mathrm{err}$ & $|\ctilde|/\mathrm{err}$ & $E_8$ 95\% Upper & Cons.~95\% Ratio $R_{95}$ \\
 \midrule
-$U(1)$ Coulomb ($V_{525/461}$) & $E_8$ / $\mathbb{Z}^3$ ($4$) & $1.60$ & $0.0210 / 0.0157$ & $+0.0422$ / $-0.2016$ & $1.92 / 5.09\sigma$ & $0.0854$ & $>1.4\times$ ($1.46\times$) \\
+$U(1)$ Coulomb ($V_{525/461}$) & $E_8$ / $\mathbb{Z}^3$ ($4$) & $1.60$ & $0.0210 / 0.0157$ & $+0.0422$ / $-0.2016$ & $1.92 / 5.09\sigma$ & $0.0854$ & $>1.4\times$ ($1.45\times$) \\
 $U(1)$ Large Vol. ($V_{1065/1021}$) & $E_8$ / $\mathbb{Z}^3$ ($4$) & $1.60$ & $0.0204 / 0.0171$ & $-0.0128$ / $-0.1972$ & $0.72 / 5.05\sigma$ & $0.0477$ & $>2.5\times$ ($2.53\times$) \\
 \midrule
 \textbf{$SU(2)$ 20-Seed Matched (Primary)} & $E_8$ / $\mathbb{Z}^3$ ($525/461, 4$) & $2.35/2.20$ & $0.2846 / 0.2913$ & $+0.0017$ / $-0.1431$ & $0.78 / 32.4\sigma$ & $0.0059$ (SEM) & $\mathbf{>22\times}$ (SEM) / $>4.9\times$ (1-sd) \\
@@ -594,7 +594,7 @@ We have built and audited a self-contained computational lattice field theory su
 \end{enumerate}
 
 \paragraph{Reproducibility Statement.}
-All nine engines compile directly with \texttt{rustc -O} using only the Rust standard library (zero external crates), executing in $1\text{--}45~\mathrm{s}$ per engine on a single workstation, with English numerical outputs verified bit-for-bit across all $9{,}322$ physical tokens emitted by the nine engines (counting the four $10\mathrm{A}$-$m2$ finite-size configurations separately); the complete twenty-log archive carries $21{,}020$ such tokens. Source code, complete unmodified logs (\path{e8_phase9a_m2_paper2_t1.log}, \path{e8_phase10a_m2_paper2_t3.log}, \path{e8_phase10a_m2_paper2_r1.log}, \path{paper2_r2_offorigin_pulling.log}, \path{paper2_r3_ylm_spectrum.log}, \path{paper2_r4_geometry_audit.log}, \path{paper2_r5_20seeds_windows.log}, \path{paper2_r6_global_pull.log}, \path{paper2_r6_massive_higgs_ylm.log}, \path{paper2_r7_window_offorigin.log}, and baseline logs), pure-\LaTeX{} figure scripts, and the auxiliary Lean~4 project (\texttt{formal/}) are archived publicly at \texttt{https://github.com/kqalea/e8-quasicrystal-field-theory} (Zenodo archival DOI: \texttt{10.5281/zenodo.24734895}).
+All nine engines compile directly with \texttt{rustc -O} using only the Rust standard library (zero external crates), executing in $1\text{--}45~\mathrm{s}$ per engine on a single workstation, with English numerical outputs verified bit-for-bit across all $9{,}346$ physical tokens emitted by the nine engines (counting the four $10\mathrm{A}$-$m2$ finite-size configurations separately); the complete twenty-log archive carries $21{,}044$ such tokens. Source code, complete unmodified logs (\path{e8_phase9a_m2_paper2_t1.log}, \path{e8_phase10a_m2_paper2_t3.log}, \path{e8_phase10a_m2_paper2_r1.log}, \path{paper2_r2_offorigin_pulling.log}, \path{paper2_r3_ylm_spectrum.log}, \path{paper2_r4_geometry_audit.log}, \path{paper2_r5_20seeds_windows.log}, \path{paper2_r6_global_pull.log}, \path{paper2_r6_massive_higgs_ylm.log}, \path{paper2_r7_window_offorigin.log}, and baseline logs), pure-\LaTeX{} figure scripts, and the auxiliary Lean~4 project (\texttt{formal/}) are archived publicly at \texttt{https://github.com/kqalea/e8-quasicrystal-field-theory} (Zenodo archival DOI: \texttt{10.5281/zenodo.24734895}).
 
 % ============================================================================
 \appendix
@@ -602,7 +602,7 @@ All nine engines compile directly with \texttt{rustc -O} using only the Rust sta
 \label{app:lean4}
 % ============================================================================
 
-As an auxiliary symbolic check on the standard mathematical structures used in Sections~\ref{sec:geometry}--\ref{sec:confinement_k4}, we formalized 110 theorems across five modules in \textbf{Lean~4} (\texttt{v4.36.0} with \texttt{Mathlib v4.36.0}; \texttt{lake build} completes $6{,}592$ jobs with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{\{propext, Classical.choice, Quot.sound\}}). We emphasize that these theorems are machine-checked formalizations of known textbook lattice/group-theoretic results and elementary single-step algebraic lemmas, not new mathematical discoveries and not a formal refinement proof of the compiled Rust binaries:
+As an auxiliary symbolic check on the standard mathematical structures used in Sections~\ref{sec:geometry}--\ref{sec:confinement_k4}, we formalized 110 theorems across five modules in \textbf{Lean~4} (\texttt{v4.36.0} with \texttt{Mathlib v4.36.0}; \texttt{lake build} completes $6{,}386$ jobs for these five modules with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{\{propext, Classical.choice, Quot.sound\}}). We emphasize that these theorems are machine-checked formalizations of known textbook lattice/group-theoretic results and elementary single-step algebraic lemmas, not new mathematical discoveries and not a formal refinement proof of the compiled Rust binaries:
 
 \begin{table}[h]
 \centering
@@ -613,7 +613,7 @@ As an auxiliary symbolic check on the standard mathematical structures used in S
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcl@{}}
 \toprule
-Lean~4 Module (\texttt{lean4/E8Core/}) & Theorems & Formalized Textbook / Elementary Algebraic Identities \\
+Lean~4 Module (\texttt{formal/E8Core/}) & Theorems & Formalized Textbook / Elementary Algebraic Identities \\
 \midrule
 \path{Rings/GoldenInt.lean} & $6$ & Exact $\Zphi$ commutative ring ($\phi^2 = \phi + 1$, $\phi^4 = 3\phi + 2$) \\
 \path{Link2_E8LatticeD6.lean} & $35$ & Standard $E_8$ even unimodularity ($\det G = 1$, leading minors $> 0$), \\

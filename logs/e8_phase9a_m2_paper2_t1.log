@@ -7,6 +7,8 @@ E8 Planck lattice: Phase 9A module 2 — four messengers on one common light con
   E8->H3 | sites 1727 | edges 7290 | 2-cell 8404 | 3-cell 7988 | degenerate edges 0
       Voronoi closure 3.3e-15 | G_j antisymmetry 1.6e-15 | d1d0 0.0e0 | Voronoi points with >4 vertices 1780
       Gate1 Euler V-E+F-T = 1 (= 1? yes)
+      [polytopal] V = 1727 | E_poly = 7290 | F_poly = 8404 | T_poly = 2840  =>  V-E+F-T = 1 (= 1? yes)
+      [simplicial] V = 1727 | E_tet = 10434 | F_tet = 16696 | T_tet = 7988  =>  V-E+F-T = 1 (= 1? yes)
       Gate2 non-manifold faces = 0 | Gate3 worst volume deficit = 0.00e0
       Gate4 flat edges 8274/10434 accuracy = 1.78e-15 (interior edges should be < 1e-13)
       polyhedra (valence>4 and passing the empty-sphere test) = 1780 | all four Gates pass => 3-complex valid
@@ -15,6 +17,8 @@ E8 Planck lattice: Phase 9A module 2 — four messengers on one common light con
   Z^3    | sites 1743 | edges 4698 | 2-cell 4212 | 3-cell 7536 | degenerate edges 0
       Voronoi closure 0.0e0 | G_j antisymmetry 0.0e0 | d1d0 0.0e0 | Voronoi points with >4 vertices 1256
       Gate1 Euler V-E+F-T = 1 (= 1? yes)
+      [polytopal] V = 1743 | E_poly = 4698 | F_poly = 4212 | T_poly = 1256  =>  V-E+F-T = 1 (= 1? yes)
+      [simplicial] V = 1743 | E_tet = 10166 | F_tet = 15960 | T_tet = 7536  =>  V-E+F-T = 1 (= 1? yes)
       Gate2 non-manifold faces = 0 | Gate3 worst volume deficit = 0.00e0
       Gate4 flat edges 7502/10166 accuracy = 1.78e-15 (interior edges should be < 1e-13)
       polyhedra (valence>4 and passing the empty-sphere test) = 1256 | all four Gates pass => 3-complex valid
@@ -168,4 +172,4 @@ E8 Planck lattice: Phase 9A module 2 — four messengers on one common light con
     Baseline must reproduce bit-for-bit 0.999948 / 1.001646 / 0.992091 / 0.998727, max dev 0.9632%
 
 
-[time] 33.11 s
+[time] 34.27 s

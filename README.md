@@ -59,17 +59,18 @@ There is no `Cargo.toml`, because there is nothing to resolve.
 ## Headline numbers
 
 All of these are reproducible from the shipped logs; see `logs/verification.txt`
-for the 21,014 physics numbers and the sha256 of every log.
+for the 21,044 physics numbers and the sha256 of every log.
 
 | quantity | value | log |
 | --- | --- | --- |
-| `l = 4` suppression, cubic vs quasicrystal | `5.85 x 10^6` (lower bound) | `paper2_r3_ylm_spectrum` |
+| `l = 4` suppression, `A_4(Z^3)/A_4(E8)` | `5.85 x 10^6` (a LOWER BOUND: `A_4(E8)` sits at the `1e-11`--`1e-9` quadrature-leakage floor, i.e. consistent with zero) | `paper2_r3_ylm_spectrum` |
+| total dispersion-anisotropy suppression, `sigma_tot(Z^3)/sigma_tot(E8)` | `402x`--`5,171x`, geometric mean `1.22 x 10^3 x` (this is the headline in the paper) | `paper2_r3_ylm_spectrum` |
 | dominant `l`, `Z^3` vs `E8` | `4` vs `6` at all four `k_0` | `paper2_r3_ylm_spectrum` |
 | log-log slope of the anisotropy | `2.004` vs `3.999` | `paper2_r3_ylm_spectrum` |
 | `c~4(E8)`, 20-seed mean | `+0.00167 +/- 0.00214` (SEM), `0.78 sigma` | `paper2_r5_20seeds_windows` |
 | `c~4(Z^3)`, 20-seed mean | `-0.14314 +/- 0.00442` (SEM), `32.4 sigma` | `paper2_r5_20seeds_windows` |
-| per-window consistent `R95`, worst window | `1.46x` | `paper2_r7_window_offorigin` |
-| ten off-origin centres, ensemble mean | `+0.00453 +/- 0.01327` (`0.34 sigma`) | `paper2_r7_window_offorigin` |
+| per-window consistent `R95`, worst window | `1.46x` (V=525/461), `1.34x` (V=1,065/1,021), `1.11x` (baseline-seed excursion) -> paper quotes `>1.1x`--`1.4x` | `paper2_r7_window_offorigin` |
+| ten off-origin centres, ensemble mean | `+0.0045 +/- 0.0042` SEM (`1.08 sigma`; sample SD `0.0133`) | `paper2_r7_window_offorigin` |
 | Hodge weights with `n_nonpos` | `0` for all of `star0, star1, star2` | `paper2_r4_geometry_audit` |
 | Lean theorems audited | `110 / 110`, all inside the axiom whitelist | `formal/E8Core/Audit.lean` |
 
@@ -81,15 +82,15 @@ for the 21,014 physics numbers and the sha256 of every log.
    conclusion is unaffected, but quote the 20-seed mean when a single number is wanted.
 
 2. **Not every window is equally tight.** The per-window consistent `R95` ranges from
-   `4.76x` (all sub-bins) down to `1.46x` (dropping the innermost radial bin). The
-   conservative number is `1.46x`; the larger figures are baseline-window values, not
-   upper bounds.
+   `6.55x` (all sub-bins, large volume) down to `1.34x` (dropping the innermost radial
+   bin, large volume). The conservative envelope over both volumes and all three windows
+   is `>1.1x`--`1.4x`; the larger figures are baseline-window values, not upper bounds.
 
 ## Reproducing
 
 See `REPRODUCE.md`. Short version: `rustc -O` each engine, run it, and pass the
-output and the shipped log to `tools/compare_log_numbers.py`. CI does exactly this for
-three engines on every push, in under 20 seconds.
+output and the shipped log to `tools/compare_log_numbers.py`. CI compiles all nine
+engines, runs all nine, and diffs every one against its shipped log on each push.
 
 ## Citation and license
 
