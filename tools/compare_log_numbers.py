@@ -66,6 +66,30 @@ FP_REL = 0.0
 # 數字，有沒有可能是同一個實數捨入後的结果」。因此它對 0.06/0.05 有效，對 7.431e-12 與
 # 7.500e-12 完全無效（後者 ulp 是 1e-15，差 6.9e-14 遠超出）。
 FP_ROUNDED = False
+# --fp-skip-col REGEX：某一「欄」的內容在原理上就不可重現時，整欄不比對。
+#
+# 這是簡併子空間的問題，不是浮點問題。9A-m1 的 (3a) 表列出三個 |E| 完全相同的態
+# （簡併），所以它們的本徵向量只在「差一個 3 維空間內的正交變換」的意義下唯一。
+# 那一欄的 PR（參與率）因此取決於對角化程式挑到哪一組基底，任何實作都可能給出
+# 0.511 / 0.544 / 0.507 或 0.563 / 0.509 / 0.545 —— 兩者都對。
+#
+# 同一列的 |E|、⟨k²⟩、ratio 仍然是嚴格比對的；只有被點名的那一欄會跳過。
+# 論文完全沒有用到 PR，所以這不影響任何已發表的數字。
+FP_SKIP_COL = None
+
+
+def _skip_this_column(rec):
+    """判斷這個 token 是否落在 --fp-skip-col 指定的欄位。"""
+    if FP_SKIP_COL is None or rec[5] < 0:
+        return False
+    hdr = rec[3] or ""
+    if "|" not in hdr:
+        return False
+    # 表頭可能含 LaTeX 風格的 |E|、|B| 之類，那個 "|" 會把欄位切岔。先把 |X| 收成 X。
+    names = [c.strip() for c in re.sub(r"\|([^|\s]{1,8})\|", r"\1", hdr).split("|")]
+    if rec[5] >= len(names):
+        return False
+    return bool(FP_SKIP_COL.search(names[rec[5]]))
 
 
 def _ulp_of(s):
@@ -87,6 +111,8 @@ for _i, _a in enumerate(_argv):
         FP_ZERO_RATIO = True
     if _a == "--fp-rounded":
         FP_ROUNDED = True
+    if _a == "--fp-skip-col" and _i + 1 < len(_argv):
+        FP_SKIP_COL = __import__("re").compile(_argv[_i + 1])
     if _a == "--fp-rel" and _i + 1 < len(_argv):
         try:
             FP_REL = float(_argv[_i + 1])
@@ -144,7 +170,9 @@ def numbers_of(text):
             # 只在「印錯誤訊息」時才截短（見 show_diff 的 x[1][:70]）。
             # 第 5 欄記「這個數字後面緊接一個 x」，也就是它是個倍率比值。
             ratio = clean[m.end():m.end() + 1] == "x"
-            out.append((m.group(0), line.strip(), False, ctx, ratio))
+            # 這個 token 落在第幾個 "|" 分隔欄（沒有 "|" 的行則為 -1）
+            col = clean.count("|", 0, m.end()) if "|" in clean else -1
+            out.append((m.group(0), line.strip(), False, ctx, ratio, col))
     return out
 
 
@@ -190,6 +218,8 @@ def show_diff(old, new, olabel, nlabel):
             # --fp-zero-tol T：若兩邊都小於 T，視為同一個「數值零」。
             # 機器精度殘差（1e-15 級）在 macOS 與 Linux、不同 LLVM/FMA 下本來就會差最後
             # 一兩位；那不是物理漂移，硬要逐位相等會讓 CI 在跨平台掛掉。
+            if _skip_this_column(a[i]):
+                continue
             try:
                 _fa, _fb = float(va), float(vb)
             except (TypeError, ValueError):

@@ -99,7 +99,11 @@ zeros that move in their last digit, (2) ratios whose denominator is itself a ma
 `ln(1.975e-13) = -29.253` looks like a physical number. CI therefore combines a
 `1e-12` rule on rows whose column header names something that should be zero, a narrow
 rule for the `0.00000%` ratios, a `0.5%` **relative** tolerance, and a rounding-interval
-test for values printed to only a few decimals (`error 0.06%` vs `error 0.05%`). Relative, not
+test for values printed to only a few decimals (`error 0.06%` vs `error 0.05%`). A fifth
+case is not a precision issue at all: one column of one `9A-m1` table spans a degenerate
+subspace, so each eigenvector -- and hence its participation ratio -- is basis dependent by
+construction; that single column is excluded and labelled as such, while every other entry
+on the same row is still compared strictly. Relative, not
 absolute: it is scale invariant and cannot absorb a small physics value. Changing `A_2`
 from `7.431e-12` to `7.500e-12` still fails. See `REPRODUCE.md` for the full table.
 
