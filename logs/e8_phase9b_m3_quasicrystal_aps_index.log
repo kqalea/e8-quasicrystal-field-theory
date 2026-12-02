@@ -1,0 +1,72 @@
+=============================================================================
+E8 Planck lattice: Phase 9B module 3 (v2) - true 2D E8 (A4->H2) quasicrystal patch APS eta index
+=============================================================================
+
+[base geometry self-check] r_box = 10.5, r_int = 7.2, w_perp = 1.05 (exact 2D Voronoi-DEC)
+  Z^2 control | total 349 | interior 161 | a_eff 1.00000 | artif. 0 | closure 0.0e0 | edge-sym 0.0e0 | orthog 0.0e0
+  E8 (A4->H2)| total 341 | interior 161 | a_eff 1.00039 | artif. 0 | closure 1.3e-16 | edge-sym 2.2e-15 | orthog 1.6e-15
+
+[control: 2D Z^2 (through the same Voronoi-DEC)] center = (0.00, 0.00) | interior sites = 161 | a_eff = 1.00000 | R_wall = 4.5 | R_B = 3.2
+  -------------------------------------------------------------------------
+   Q | Φ_lat/2π | max|H-Hᵀ| | η_C(DW) | η_C(free) | min|E|_DW | Ind_APS
+  -------------------------------------------------------------------------
+   0 |   0.0000 |     0.0e0 |       0 |         0 |    0.0849 |    -0.0
+   1 |   1.0011 |     0.0e0 |      -2 |         0 |    0.0849 |    +1.0
+   2 |   2.0023 |     0.0e0 |      -4 |         0 |    0.0848 |    +2.0
+   3 |   3.0034 |     0.0e0 |      -6 |         0 |    0.0847 |    +3.0
+   4 |   4.0045 |     0.0e0 |      -8 |         0 |    0.0847 |    +4.0
+  -------------------------------------------------------------------------
+
+[main case A: 2D E8 (A4->H2) quasicrystal patch (origin-centered)] center = (0.00, 0.00) | interior sites = 161 | a_eff = 1.00039 | R_wall = 4.5 | R_B = 3.2
+  -------------------------------------------------------------------------
+   Q | Φ_lat/2π | max|H-Hᵀ| | η_C(DW) | η_C(free) | min|E|_DW | Ind_APS
+  -------------------------------------------------------------------------
+   0 |   0.0000 |   2.0e-15 |       0 |         0 |    0.1031 |    -0.0
+   1 |   0.9997 |   2.0e-15 |      -2 |         0 |    0.1026 |    +1.0
+   2 |   1.9994 |   1.9e-15 |      -4 |         0 |    0.1021 |    +2.0
+   3 |   2.9990 |   1.8e-15 |      -6 |         0 |    0.1015 |    +3.0
+   4 |   3.9987 |   1.7e-15 |      -8 |         0 |    0.1010 |    +4.0
+  -------------------------------------------------------------------------
+
+[main case B: 2D E8 (A4->H2) quasicrystal patch (Copernican off-origin)] center = (0.37, 0.53) | interior sites = 161 | a_eff = 1.00039 | R_wall = 4.5 | R_B = 3.2
+  -------------------------------------------------------------------------
+   Q | Φ_lat/2π | max|H-Hᵀ| | η_C(DW) | η_C(free) | min|E|_DW | Ind_APS
+  -------------------------------------------------------------------------
+   0 |   0.0000 |   2.0e-15 |       0 |         0 |    0.0939 |    -0.0
+   1 |   1.0007 |   2.0e-15 |      -2 |         0 |    0.0937 |    +1.0
+   2 |   2.0014 |   1.9e-15 |      -4 |         0 |    0.0935 |    +2.0
+   3 |   3.0022 |   1.9e-15 |      -6 |         0 |    0.0932 |    +3.0
+   4 |   4.0029 |   1.8e-15 |      -8 |         0 |    0.0929 |    +4.0
+  -------------------------------------------------------------------------
+
+[spectral-flow cross-check] E8 quasicrystal (Copernican center), fixed Q = 3, M_out = +1.0, scanning m_in: +1.0 -> -1.0
+  ----------------------------------------------------
+    m_in | eta_C(m_in) | net zero-crossing count (Ind)
+  ----------------------------------------------------
+   +1.00 |         0 |   -0.0
+   +0.80 |         0 |   -0.0
+   +0.60 |         0 |   -0.0
+   +0.40 |         0 |   -0.0
+   +0.20 |         0 |   -0.0
+   +0.00 |         0 |   -0.0
+   -0.20 |         0 |   -0.0
+   -0.40 |        -4 |   +2.0  <-- zero-mode crossing!
+   -0.60 |        -6 |   +3.0  <-- zero-mode crossing!
+   -0.80 |        -6 |   +3.0
+   -1.00 |        -6 |   +3.0
+  ----------------------------------------------------
+
+[local U(1) gauge-invariance self-check] E8 quasicrystal (Q = 3, random site phases chi_i in [-pi, pi])
+  eta_C(original) = -6 | eta_C(transformed) = -6 | max spectral dev. max|dE| = 3.819e-14 (threshold < 1e-12) => PASS
+
+=============================================================================
+[Phase 9B module 3 (v2) final verdict] total time 4.16 s
+  1) Z^2 unstructured DEC control (Q = 0..4)   : PASS
+  2) E8 (A4->H2) quasicrystal, origin (Q = 0..4): PASS
+  3) E8 (A4->H2) Copernican off-origin (Q = 0..4): PASS
+  4) E8 quasicrystal Q = 3 spectral-flow check: PASS
+  5) random local U(1) gauge, full spectrum    : PASS
+  => overall verdict: PASS - exact Ind_APS(Q) == Q holds on a genuinely aperiodic E8 quasicrystal with boundary domain walls!
+  Note (honest boundary): this strictly establishes the discrete topological index definition on aperiodic E8 patches and the Q=3 construction;
+                  Q=3 is nonetheless a phenomenological topology-sector input, not a prediction: the SM itself treats the generation number as input, and Q=3 merely yields the minimal CKM CP violation, (Q-1)(Q-2)/2 = 1, rather than following from E8 dynamics.
+=============================================================================

@@ -1,0 +1,288 @@
+=========================================================================
+E8 Planck lattice: Phase 9A module 2 — four messengers on one common light cone (s = 0, 1/2, 1, 2)
+=========================================================================
+
+[base] one and the same Primal–Dual complex (primal 2-cell = co-circular Delaunay polygon = Voronoi edge)
+  E8->H3: 1727 sites | Z^3: 1743 sites (equal density)
+  E8->H3 | sites 1727 | edges 7290 | 2-cell 8404 | 3-cell 7988 | degenerate edges 0
+      Voronoi closure 3.3e-15 | G_j antisymmetry 1.6e-15 | d1d0 0.0e0 | Voronoi points with >4 vertices 1780
+      Gate1 Euler V-E+F-T = 1 (= 1? yes)
+      Gate2 non-manifold faces = 0 | Gate3 worst volume deficit = 0.00e0
+      Gate4 flat edges 8274/10434 accuracy = 1.78e-15 (interior edges should be < 1e-13)
+      polyhedra (valence>4 and passing the empty-sphere test) = 1780 | all four Gates pass => 3-complex valid
+      artificial cut faces n_art = 0 (must be 0) | interior/total sites 1727/3287 | closure (with boundary) 1.6e0 | area symmetry 3.4e-15
+      deep-interior sites n_deep = 1125
+  Z^3    | sites 1743 | edges 4698 | 2-cell 4212 | 3-cell 7536 | degenerate edges 0
+      Voronoi closure 0.0e0 | G_j antisymmetry 0.0e0 | d1d0 0.0e0 | Voronoi points with >4 vertices 1256
+      Gate1 Euler V-E+F-T = 1 (= 1? yes)
+      Gate2 non-manifold faces = 0 | Gate3 worst volume deficit = 0.00e0
+      Gate4 flat edges 7502/10166 accuracy = 1.78e-15 (interior edges should be < 1e-13)
+      polyhedra (valence>4 and passing the empty-sphere test) = 1256 | all four Gates pass => 3-complex valid
+      artificial cut faces n_art = 0 (must be 0) | interior/total sites 1743/3239 | closure (with boundary) 1.7e0 | area symmetry 0.0e0
+      deep-interior sites n_deep = 1213
+
+[Audit 9A-4a] phase speeds of the s = 0 scalar and the s = 1 Maxwell field (Rayleigh quotient)
+    --------------------------------------------
+    k0   | direction | Z^3 v0 | v0 exact | E8 v0
+    --------------------------------------------
+    0.45 | X axis    | 0.9916 | 0.9916 | 0.9944
+    0.45 | face diag | 0.9958 | 0.9958 | 0.9944
+    0.45 | body diag | 0.9972 | 0.9972 | 0.9944
+    0.45 | golden    | 0.9949 | 0.9949 | 0.9944
+    0.45 | generic   | 0.9966 | 0.9966 | 0.9944
+    0.70 | X axis    | 0.9797 | 0.9797 | 0.9864
+    0.70 | face diag | 0.9898 | 0.9898 | 0.9864
+    0.70 | body diag | 0.9932 | 0.9932 | 0.9864
+    0.70 | golden    | 0.9878 | 0.9878 | 0.9864
+    0.70 | generic   | 0.9918 | 0.9918 | 0.9864
+    --------------------------------------------
+    Z^3 scalar calibration max error = 0.0000% (analytic ω² = 2Σ(1−cos k_j))
+
+    [readout] s = 0 scalar: Z^3 calibration 0.0000% (all five directions exact), E8->H3 fully isotropic over the five directions
+           v0 = 0.9944 (k0=0.45) / 0.9864 (k0=0.70) => scalar messenger is open.
+
+[s = 1 Maxwell] E-channel wavenumber dependence (X axis, deep-interior statistics)
+    -------------------------------------------------------------
+    k0   | Z^3 v1 | E8 v1 | scalar v0(Z^3) | v1/v0 | exact v1
+    -------------------------------------------------------------
+    0.25 | 0.9974 | 0.9909 |      0.9974 | 1.0000 | 0.9974
+    0.45 | 0.9916 | 0.9881 |      0.9916 | 1.0000 | 0.9916
+    0.70 | 0.9797 | 0.9823 |      0.9797 | 1.0000 | 0.9797
+    -------------------------------------------------------------
+    => Z^3 s = 1 hits the analytic dispersion exactly at all three wavenumbers (calibration 0.0000%)
+       v1/v0 = 1.0000 (all three wavenumbers) => s = 1 Maxwell PASS.
+  [self-check] E8->H3 |L1·(d0φ)| max = 3.109e-15 (|d0φ| max 1.184) => pure-gauge state in the kernel: yes
+  [self-check] Z^3    |L1·(d0φ)| max = 6.661e-16 (|d0φ| max 0.993) => pure-gauge state in the kernel: yes
+
+[Audit 9A-4b] s = 1/2 domain-wall Weyl phase speed (full 4+1D Chebyshev time domain, same engine as module 1)
+    ------------------------------------------------------------------------
+    k0   | direction | Z^3 v(1/2) | exact | err% | E8 v(1/2) | E8<-g5> | E8<|s|>
+    ------------------------------------------------------------------------
+    0.45 | X axis    |   0.966686 | 0.9666 | 0.010 |  0.976853 | +0.9962 | 0.9323
+    0.45 | face diag |   0.983221 | 0.9832 | 0.001 |  0.976809 | +0.9962 | 0.9324
+    0.45 | body diag |   0.988774 | 0.9888 | 0.001 |  0.976867 | +0.9962 | 0.9323
+    0.45 | golden    |   0.979929 | 0.9799 | 0.002 |  0.976783 | +0.9961 | 0.9324
+    0.45 | generic   |   0.986535 | 0.9865 | 0.001 |  0.976857 | +0.9962 | 0.9323
+    0.70 | X axis    |   0.920426 | 0.9203 | 0.013 |  0.941691 | +0.9815 | 1.1121
+    0.70 | face diag |   0.959638 | 0.9597 | 0.003 |  0.941501 | +0.9812 | 1.1126
+    0.70 | body diag |   0.972940 | 0.9730 | 0.006 |  0.941748 | +0.9817 | 1.1119
+    0.70 | golden    |   0.951948 | 0.9519 | 0.002 |  0.941387 | +0.9810 | 1.1129
+    0.70 | generic   |   0.967656 | 0.9677 | 0.003 |  0.941707 | +0.9816 | 1.1120
+    ------------------------------------------------------------------------
+    Z^3 Weyl calibration max error = 0.0125% | E8 <-g5> global-scan minimum = 0.980969 | <|s|> = [0.9323, 1.1129]
+
+[Audit 9A-4c] s = 2 gravitational-wave phase speed (conforming P1->Regge, TT Rayleigh quotient, safe core r <= 3.5)
+    [core] tet_inner = 565 / 1727 vertices | r<=3.5 core = 193 vertices
+    [self-check 1] V_bary/V_Voronoi: old region (p.is_deep) = 0.948178 <- smoking gun (expected ~0.85)
+            new core (r<=3.5, 193 vertices) = 0.996528 (barycentric and circumcentric dual volumes may legitimately differ)
+    [core-radius scan] E8 v2 (X axis, h+, k0=0.45)
+      r_core = 1.5 |   31 vertices | v2 = 0.968571 | V_bary/V_Vor = 1.0830
+      r_core = 2.0 |   31 vertices | v2 = 0.968571 | V_bary/V_Vor = 1.0830
+      r_core = 2.5 |   61 vertices | v2 = 0.985083 | V_bary/V_Vor = 1.0398
+      r_core = 3.0 |  133 vertices | v2 = 0.985027 | V_bary/V_Vor = 1.0102
+      r_core = 3.5 |  193 vertices | v2 = 0.995935 | V_bary/V_Vor = 0.9965
+      r_core = 4.0 |  223 vertices | v2 = 0.985131 | V_bary/V_Vor = 1.0689
+    [self-check 2] |K_inc(h_lin)| core max = 8.502e-15 (|h_lin| max 3.137) => linear patch cancels: yes
+    ------------------------------------------------------------------
+    k0   | direction | E8 h+   | E8 hx   | Z3 h+   | Z3 hx   | E8 split%
+    ------------------------------------------------------------------
+    0.45 | X axis    |  0.9959 |  0.9913 |  0.9727 |  0.9916 |    0.467
+    0.45 | face diag |  0.9927 |  0.9957 |  0.9738 |  1.0017 |    0.302
+    0.45 | body diag |  0.9938 |  0.9938 |  0.9867 |  0.9867 |    0.001
+    0.45 | golden    |  0.9945 |  0.9945 |  0.9736 |  0.9997 |    0.001
+    0.45 | generic   |  0.9926 |  0.9952 |  0.9797 |  0.9938 |    0.262
+    0.70 | X axis    |  0.9901 |  0.9833 |  0.9611 |  0.9797 |    0.682
+    0.70 | face diag |  0.9851 |  0.9895 |  0.9682 |  0.9953 |    0.449
+    0.70 | body diag |  0.9873 |  0.9873 |  0.9828 |  0.9828 |    0.002
+    0.70 | golden    |  0.9875 |  0.9875 |  0.9668 |  0.9922 |    0.002
+    0.70 | generic   |  0.9855 |  0.9892 |  0.9751 |  0.9889 |    0.382
+    ------------------------------------------------------------------
+
+[Audit 9A-5] s = 1/2 torsion coupling: ΔH = +½ Ω_B γ5, time-domain Chebyshev measures the ω shift
+    ----------------------------------------------------------------
+    k0   | chirality | ω(0)     | ω(.025)   | Δω meas. | Δω exact
+    ----------------------------------------------------------------
+    0.45 |    1 | 0.439584 |  0.452082 | +0.012498 | +0.012500
+    0.45 |   -1 | 1.291129 |  1.290937 | -0.000192 | -0.012500
+    0.70 |    1 | 0.670586 |  0.683053 | +0.012467 | +0.012500
+    0.70 |   -1 | 1.310387 |  1.308065 | -0.002323 | -0.012500
+    ----------------------------------------------------------------
+    => positive chirality Δω = +0.012482 (exact +½Ω_B = +0.012500, error 0.142%)
+    => negative chirality Δω = -0.001258 (exact −½Ω_B = -0.012500) mirror sign flip: no
+    => half-splitting (Δω₊ − Δω₋)/2 = 0.006870 (should = ½Ω_B = 0.012500)
+    => achromatic: Δω difference between k0=0.45 and 0.70 = 3.125e-5 (relative 0.250%)
+    => null control Ω_B = 0: Δω = (+0.000e0, +0.000e0) => should be exactly 0
+    => s = 1/2 spin weight |Δω|/Ω_B = 0.499292 (spec 0.5, error 0.142%) => PASS
+
+    [helicity eigenvalues] eigenvalues of J = i(k̂×) on the polarization degrees of freedom (five-direction mean)
+    ------------------------------------------------------------
+    direction | k·(e1×e2) | s=1 λ± | s=2 λ± | Δω_1/Ω_B | Δω_2/Ω_B
+    ------------------------------------------------------------
+    X axis    |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    face diag |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    body diag |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    golden    |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    generic   |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    ------------------------------------------------------------
+    => s=1 |λ| mean = 1.0000 (spec 1), s=2 |λ| mean = 2.0000 (spec 2)
+    => s=1/2 weight already measured dynamically in the time domain: 0.499292
+    => mirror sign flip (positive wall ψ_L vs negative wall ψ_R): **verified** (Δω₋ = −0.012498, deviation 1.7e-6)
+    => three-way ratio (normalized to s=1) = 0.499292 : 1.000000 : 2.000000 (spec 0.5 : 1 : 2)
+    => max relative deviation from spec = 0.1417% (threshold < 2%) => PASS
+    => honest note: s=1/2 is a **time-domain dynamical** measurement in this file; s=1/s=2 are **kinematic-representation** helicity-eigenvalue measurements.
+       the **dynamical** ratio on the real lattice was measured by Phase 8.1 m4 (coordinate-independent 3D self-adjoint chiral operator) on a homologous E8 complex
+       as GW/EM = 2.01519 (error +0.76%). Hence the three-way system is 0.4993 : 1.0000 : 2.0152, all within < 1%.
+    [mirror] negative wall (m0 = −0.80) + negative-helicity γ5=−1 initial state:
+           ⟨|s|⟩ = 0.9306 | ω(0) = 0.439584 | ⟨γ5⟩ = -0.996184 | Δω = -0.012498
+           → should be −½Ω_B = -0.012500; deviation +1.67e-6 => mirror sign flip: yes
+    [oddness] Δω(+Ω_B) = +0.012498 | Δω(−Ω_B) = -0.012498 | sum = -4.17e-7 (should be 0)
+    => exact oddness of the operator in Ω_B: yes (|sum| < 5% * Ω_B = 1.25e-3)
+    => signed half-splitting (Δω₊ − Δω₋)/2 = 0.012498 (should = ½Ω_B = 0.012500)
+    => mirror (positive wall ψ_L vs negative wall ψ_R): **sign flip verified** ✓
+       (m0 → −m0, ψ → γ⁵ψ) is **not** a symmetry of H_DW — γ⁵ anticommutes with βγ⁵D_s and with βΔ_s,
+       hence γ⁵H(M,r_W,D_s)γ⁵ = H(−M,−r_W,−D_s) ≠ H(−M,+r_W,+D_s).
+       the real key is **helicity**: in the γ⁵=−1 sector H⁻ = −σ·k, positive energy requires negative helicity χ₋ ((σ·k̂)χ₋ = −χ₋);
+       using χ₊ falls into the negative-energy branch and the torsion shift spuriously keeps the same sign (this is exactly why v14 failed before).
+
+[Audit 9A-4 stage conclusion] infrared limit of the four messengers (linear extrapolation in k0² → 0, five-direction mean)
+    ------------------------------------------------------------------------
+    messenger    | v(0.45) | v(0.70) | v(0) extrap | diff from 1
+    ------------------------------------------------------------------------
+    s = 0 scalar | 0.994362 | 0.986432 |  0.999948 |  -0.0052%
+    s = 1/2 Weyl | 0.976834 | 0.941607 |  1.001646 |  +0.1646%
+    s = 1 Maxwell| 0.988142 | 0.982536 |  0.992091 |  -0.7909%
+    ------------------------------------------------------------------------
+    [s = 2]      | 0.993979 | 0.987237 |  0.998727 |  -0.1273%
+    ------------------------------------------------------------------------
+    max pairwise ratio deviation of the four = 0.9632% (threshold < 1.0%) => PASS
+
+[Audit 9A-4-T1] k -> 0 extrapolation: window and fit-order sensitivity
+    scheme                      |   s=0 scalar |   s=1/2 Weyl |  s=1 Maxwell |         s=2  | max dev
+    ----------------------------------------------------------------------------------------------------------
+    Baseline  2pt(0.45,0.70)    |     0.999948 |     1.001646 |     0.992091 |     0.998727 | 0.9632%
+    Window-Low 2pt(0.30,0.45)   |     0.999990 |     1.000289 |     0.992116 |     0.998750 | 0.8238%
+    Window-High 2pt(0.70,0.90)  |     0.999793 |     1.005473 |     0.991997 |     0.998644 | 1.3584%
+    Poly-2 (c0+c2 k^2, 4pt)     |     0.999935 |     1.001852 |     0.992083 |     0.998721 | 0.9847%
+    Poly-3 (c0+c2+c4, 4pt)      |     1.000000 |     1.000161 |     0.992122 |     0.998755 | 0.8103%
+    ----------------------------------------------------------------------------------------------------------
+    Baseline must reproduce bit-for-bit 0.999948 / 1.001646 / 0.992091 / 0.998727, max dev 0.9632%
+
+=========================================================================
+[Audit 9A-4d] spherical-harmonic anisotropy spectrum (1024 Fibonacci directions)
+=========================================================================
+    purpose: replace the five hand-picked directions of 9A-4a by a quasi-uniform sphere
+             sample and decompose the direction dependence into A_l (Paper 2 R3, M7)
+    ----------------------------------------------------------------------
+    settings | N = 1024 Fibonacci directions, equal area weight 4π/N, golden angle 137.5078°
+             | z_i = 1 − (2i+1)/N, azimuth φ_i = i·golden angle (i = 0 … N−1)
+             | k0 ∈ {0.25, 0.45, 0.70, 0.90};  f_i = v_i/v̄ − 1,  v̄ = mean v
+             | real f = Σ a_lm Y_lm;  A_l² = Σ_m|a_lm|²/(4π) = (2l+1)/N² · Σ_ij f_i f_j P_l(k̂_i·k̂_j)
+    ----------------------------------------------------------------------
+    quadrature self-check (analytic f, raw amplitudes not ×100):
+      f = P4(k̂·ẑ) : A_2 = 1.1178e-4 | A_4 = 0.33332391 | A_6 = 4.8298e-4 | A_8 = 7.3140e-4   (exact A_4 = 1/3, dev -0.0028%)
+      f = P6(k̂·ẑ) : A_2 = 1.1290e-4 | A_4 = 2.7753e-4 | A_6 = 0.27732646 | A_8 = 7.3772e-4   (exact A_6 = 1/√13, dev -0.0085%)
+      f = const 1 : A_2 = 1.1086e-4 | A_4 = 2.7292e-4 | A_6 = 4.7919e-4 | A_8 = 7.2563e-4   (must vanish)
+      => pair-projected Legendre quadrature: leakage of a pure l = 4 / l = 6 field into other l = 0.22% / 0.27% of its amplitude.
+         Components below ≈ 0.27% of the dominant A_l in a spectrum are therefore not significant (their slopes are noise).
+    ----------------------------------------------------------------------
+    s = 0 scalar: 1024 directions × 4 k0 × 2 lattices done in 0.22 s
+
+    ----------------------------------------------------------------------------------------------------------------
+    [s = 0 scalar] total anisotropy RMS   σ_tot = 100·sqrt(mean f_i²),   f_i = v_i/v̄ − 1
+    ----------------------------------------------------------------------------------------------------------------
+     k0   | Z³ σ_tot[%] | E8 σ_tot[%] |  Z³/E8   |   Z³ A_4   |   E8 A_4   | Z³ A_4/k0² | E8 A_4/k0²
+    ----------------------------------------------------------------------------------------------------------------
+     0.25 |   4.548e-2% |   8.795e-6% |  5171.27 |   4.548e-4 |  1.829e-11 |   7.277e-3 |  2.927e-10
+     0.45 |   1.475e-1% |   9.230e-5% |  1597.98 |   1.475e-3 |  1.920e-10 |   7.284e-3 |  9.480e-10
+     0.70 |   3.576e-1% |   5.401e-4% |   662.03 |   3.576e-3 |   1.123e-9 |   7.297e-3 |   2.293e-9
+     0.90 |   5.924e-1% |   1.475e-3% |   401.61 |   5.923e-3 |   3.068e-9 |   7.313e-3 |   3.787e-9
+    ----------------------------------------------------------------------------------------------------------------
+    log-log slope p (4-point least squares, ln X vs ln k0):
+      σ_tot : Z³ p =  2.004 | E8 p =  3.999
+      A_4   : Z³ p =  2.004 | E8 p =  3.999   (A_4 ∝ k² requires p = 2)
+      A_6   : Z³ p =  2.240 | E8 p =  3.999
+    l = 4 suppression  A_4(Z³)/A_4(E8):  k0=0.25 → 2.486e7× |  k0=0.45 → 7.683e6× |  k0=0.70 → 3.183e6× |  k0=0.90 → 1.931e6× |
+      geometric mean over the four k0 = 5.854e6×
+      Z³ A_4/k0² flatness: mean 7.293e-3, max deviation  0.277%
+      E8 A_4/k0² flatness: mean 1.830e-9, max deviation 106.945%
+
+    [s = 0 scalar] spherical-harmonic amplitudes A_l (dimensionless) and dominant harmonic
+    ------------------------------------------------------------------------------------------
+     k0   | lattice |    A_2     |    A_4     |    A_6     |    A_8     | dominant | ΣA_l²/σ_tot²
+    ------------------------------------------------------------------------------------------
+     0.25 | Z³      |   1.166e-7 |   4.548e-4 |   5.055e-7 |   7.639e-7 | l = 4   |  0.999988
+     0.25 | E8      |  7.431e-12 |  1.829e-11 |   8.795e-8 |  4.884e-11 | l = 6   |  0.999997
+     0.45 | Z³      |   3.782e-7 |   1.475e-3 |   1.684e-6 |   2.563e-6 | l = 4   |  0.999988
+     0.45 | E8      |  7.799e-11 |  1.920e-10 |   9.230e-7 |  5.126e-10 | l = 6   |  0.999997
+     0.70 | Z³      |   9.175e-7 |   3.576e-3 |   4.600e-6 |   7.335e-6 | l = 4   |  0.999988
+     0.70 | E8      |  4.564e-10 |   1.123e-9 |   5.401e-6 |   2.999e-9 | l = 6   |  0.999997
+     0.90 | Z³      |   1.521e-6 |   5.923e-3 |   9.139e-6 |   1.546e-5 | l = 4   |  0.999988
+     0.90 | E8      |   1.246e-9 |   3.068e-9 |   1.475e-5 |   8.191e-9 | l = 6   |  0.999997
+    ------------------------------------------------------------------------------------------
+    ΣA_l²/σ_tot² = fraction of the variance captured by even l = 2/4/6/8 (l = 1 and l ≥ 10 not projected).
+    Parseval check: max ΣA_l²/σ_tot² = 0.999997 (≤ 1 up to quadrature error; excess would signal a projection bug).
+    ----------------------------------------------------------------------
+    s = 1 Maxwell pilot: 16 dirs × 2 lattices in 0.011 s => estimated 0.35 s per k0 (threshold 2.00 s) => run full sweep
+    s = 1 Maxwell: 1024 directions × 4 k0 × 2 lattices done in 2.46 s
+
+    ----------------------------------------------------------------------------------------------------------------
+    [s = 1 Maxwell] total anisotropy RMS   σ_tot = 100·sqrt(mean f_i²),   f_i = v_i/v̄ − 1
+    ----------------------------------------------------------------------------------------------------------------
+     k0   | Z³ σ_tot[%] | E8 σ_tot[%] |  Z³/E8   |   Z³ A_4   |   E8 A_4   | Z³ A_4/k0² | E8 A_4/k0²
+    ----------------------------------------------------------------------------------------------------------------
+     0.25 |   4.548e-2% |   9.726e-5% |   467.63 |   4.548e-4 |   3.120e-7 |   7.277e-3 |   4.993e-6
+     0.45 |   1.475e-1% |   3.170e-4% |   465.36 |   1.475e-3 |   1.020e-6 |   7.284e-3 |   5.035e-6
+     0.70 |   3.577e-1% |   7.766e-4% |   460.58 |   3.577e-3 |   2.510e-6 |   7.300e-3 |   5.122e-6
+     0.90 |   5.927e-1% |   1.302e-3% |   455.07 |   5.927e-3 |   4.229e-6 |   7.317e-3 |   5.221e-6
+    ----------------------------------------------------------------------------------------------------------------
+    log-log slope p (4-point least squares, ln X vs ln k0):
+      σ_tot : Z³ p =  2.004 | E8 p =  2.024
+      A_4   : Z³ p =  2.004 | E8 p =  2.033   (A_4 ∝ k² requires p = 2)
+      A_6   : Z³ p =  2.298 | E8 p =  2.022
+    l = 4 suppression  A_4(Z³)/A_4(E8):  k0=0.25 → 1.458e3× |  k0=0.45 → 1.447e3× |  k0=0.70 → 1.425e3× |  k0=0.90 → 1.401e3× |
+      geometric mean over the four k0 = 1.433e3×
+      Z³ A_4/k0² flatness: mean 7.295e-3, max deviation  0.304%
+      E8 A_4/k0² flatness: mean 5.093e-6, max deviation  2.517%
+
+    [s = 1 Maxwell] spherical-harmonic amplitudes A_l (dimensionless) and dominant harmonic
+    ------------------------------------------------------------------------------------------
+     k0   | lattice |    A_2     |    A_4     |    A_6     |    A_8     | dominant | ΣA_l²/σ_tot²
+    ------------------------------------------------------------------------------------------
+     0.25 | Z³      |   1.187e-7 |   4.548e-4 |   5.061e-7 |   7.627e-7 | l = 4   |  0.999988
+     0.25 | E8      |   1.431e-7 |   3.120e-7 |   8.672e-7 |   2.243e-7 | l = 6   |  0.972642
+     0.45 | Z³      |   4.346e-7 |   1.475e-3 |   1.701e-6 |   2.506e-6 | l = 4   |  0.999988
+     0.45 | E8      |   4.675e-7 |   1.020e-6 |   2.824e-6 |   7.327e-7 | l = 6   |  0.972506
+     0.70 | Z³      |   1.536e-6 |   3.577e-3 |   4.805e-6 |   6.556e-6 | l = 4   |  0.999988
+     0.70 | E8      |   1.151e-6 |   2.510e-6 |   6.911e-6 |   1.804e-6 | l = 6   |  0.972260
+     0.90 | Z³      |   3.696e-6 |   5.927e-3 |   9.897e-6 |   1.245e-5 | l = 4   |  0.999987
+     0.90 | E8      |   1.939e-6 |   4.229e-6 |   1.158e-5 |   3.040e-6 | l = 6   |  0.972035
+    ------------------------------------------------------------------------------------------
+    ΣA_l²/σ_tot² = fraction of the variance captured by even l = 2/4/6/8 (l = 1 and l ≥ 10 not projected).
+    Parseval check: max ΣA_l²/σ_tot² = 0.999988 (≤ 1 up to quadrature error; excess would signal a projection bug).
+
+    =================================================================================================
+    [verdict] 1,024-direction spherical-harmonic anisotropy spectrum
+    =================================================================================================
+    [s = 0 scalar] 
+      Z³ : dominant l at the four k0 = 4/4/4/4 | A_4 ∝ k0^2.00 (k²: yes) | σ_tot slope p = 2.00
+      E8 : dominant l at the four k0 = 6/6/6/6 | l = 6 everywhere: yes | A_6 ∝ k0^4.00 | σ_tot slope p = 4.00
+      l = 4 suppression A_4(Z³)/A_4(E8) = 5.854e6× (geometric mean over the four k0)
+      => Z³ carries the expected cubic l = 4 component growing as k²;
+         E8 suppresses l = 4 by 5.85e6× and its leading harmonic is l = 6 at all four k0.
+      NOTE: E8 A_4 = 3.07e-9 at k0 = 0.90 is at/below the estimated quadrature cross-talk
+            floor 3.92e-8 (a pure l = 6 field leaks ≈ 0.27% of its amplitude into l = 4),
+            so the E8 l = 4 suppression factor is a LOWER BOUND.
+    [s = 1 Maxwell]
+      Z³ : dominant l at the four k0 = 4/4/4/4 | A_4 ∝ k0^2.00 (k²: yes) | σ_tot slope p = 2.00
+      E8 : dominant l at the four k0 = 6/6/6/6 | l = 6 everywhere: yes | A_6 ∝ k0^2.02 | σ_tot slope p = 2.02
+      l = 4 suppression A_4(Z³)/A_4(E8) = 1.433e3× (geometric mean over the four k0)
+      => Z³ carries the expected cubic l = 4 component growing as k²;
+         E8 suppresses l = 4 by 1.43e3× and its leading harmonic is l = 6 at all four k0.
+      NOTE: maxwell2_velocity selects one linear polarization through a reference vector
+            (branch at |k̂x| = 0.9); part of the s = 1 l = 2/4 power is therefore a
+            polarization-convention effect, not a symmetry-allowed medium anisotropy.
+
+    [cost] 1,024-direction probe total 2.70 s | scalar sweep 0.22 s (0.056 s per k0) | s = 1 sweep 2.46 s (0.615 s per k0)
+
+
+[time] 35.38 s

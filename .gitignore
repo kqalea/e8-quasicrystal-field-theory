@@ -1,0 +1,25 @@
+# Build artifacts
+*.o
+*.dSYM/
+/tmp_build/
+bin/
+
+# Lean 4 build products (multi-GB; never committed)
+formal/.lake/
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# LaTeX intermediate files (the PDFs ARE committed)
+*.aux
+*.out
+*.toc
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

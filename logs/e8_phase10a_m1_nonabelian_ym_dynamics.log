@@ -1,0 +1,67 @@
+==========================================================================================
+E8 Planck lattice: Phase 10A module 1 - non-Abelian SU(2)/SU(3) Yang-Mills fields on a 3D E8->H3 quasicrystal
+==========================================================================================
+
+[base geometry self-check] time 0.10 s (R_box = 9.4, R_int = 7.2)
+  E8 -> H3 | V = 1655 (deep interior 1005) | E =  6810 | F =  9664 | a_eff = 0.98504 | divergence 5.2e-15 | dual closure 3.2e-16
+  Z^3 ctrl | V = 1551 (deep interior 1045) | E =  4170 | F =  5052 | a_eff = 1.00000 | divergence 0.0e0 | dual closure 0.0e0
+
+[Audit 10A-1A] SU(2)/SU(3) group algebra and random local gauge invariance on the E8 quasicrystal
+  SU(3) group self-check: ||U^dag U - I|| = 4.47e-15 | |det(U)-1| = 1.94e-16 | [T1,T2] err 0.0e0 | [T4,T6] err 0.0e0
+  local gauge invariance (1005 deep-interior vertices, independent random transformations):
+    SU(2) max(|dH_E|/H_E, |dH_B|/H_B) = 0.00e0 (threshold < 1e-13)
+    SU(3) max(|dH_E|/H_E, |dH_B|/H_B) = 7.73e-16 (threshold < 1e-13)
+  => 10A-1A verdict: PASS
+
+[Audit 10A-1B] weak-field linearized gluon light cone (k0 = 0.45, 0.70), non-Abelian Gauss law, and 5-direction roundness
+  [weak-field light cone and non-Abelian Gauss law (along the golden non-axis, r_core = 2.0)]
+  ------------------------------------------------------------------------------------------
+  group/lattice   | v(0.45)  | v(0.70)  | v(0) extrap | fit R² | non-Abelian Gauss residual | energy drift
+  ------------------------------------------------------------------------------------------
+  E8  SU(2) weak  |  0.98746 |  0.98884 |   0.98649 | 0.99844 |         2.44e-15 | 3.53e-4
+  E8  SU(3) strong|  0.98746 |  0.98884 |   0.98649 | 0.99844 |         1.72e-15 | 3.53e-4
+  Z^3 SU(2) ctrl  |  1.00097 |  0.98867 |   1.00964 |   ---   |         2.46e-15 |   ---
+  ------------------------------------------------------------------------------------------
+  SU(2) vs SU(3) IR light-cone difference = 0.00e0 (threshold < 1e-4); E8 extrapolated v_gluon(0) = 0.98649 (reference c = 1.000)
+
+  [5-direction non-Abelian gluon light-cone roundness stress test (k0 = 0.70, two-polarization mean)]
+  ------------------------------------------------------------------
+  direction              |  E8 v_gluon |  Z^3 v_gluon | E8 pol.diff%
+  ------------------------------------------------------------------
+  X-axis  (1,0,0)        |     0.98157 |      0.98001 |    1.0328%
+  face-diag (1,1,0)      |     0.98621 |      0.99077 |    0.2678%
+  body-diag (1,1,1)      |     0.98019 |      0.99462 |    0.0000%
+  golden-axis (1,phi,0)  |     0.98884 |      0.98865 |    0.0000%
+  generic (.4,.7,.6)     |     0.98126 |      0.99311 |    0.3038%
+  ------------------------------------------------------------------
+  5-dir roundness CV: E8 = 0.3386% vs Z^3 = 0.5185% (E8 better by 1.5x) | time 2.48 s
+  => 10A-1B verdict: PASS
+
+[Audit 10A-1C] non-Abelian three-gluon head-on collision (E8->H3, golden axis, orthogonal polarizations p1 perp p2, r_core = 3.5)
+  [null control - commuting colour charge T1 + T1 @ A = 0.20]
+    SU(2) 3rd colour channel ||E^(3)|| = 0.00e0 (Gauss residual 7.54e-16)
+    SU(3) 3rd colour channel ||E^(3)|| = 0.00e0 (Gauss residual 9.82e-16)
+
+  [non-commuting gluon head-on collision: SU(2) W1+W2->W3 and SU(3) λ1+λ2->λ3 vs λ4+λ6->λ2]
+  ----------------------------------------------------------------------------------------------------
+   amplitude A | SU(2) ||E3|| | SU(3) A(λ1+λ2->λ3) | SU(3) B(λ4+λ6->λ2) | B/A ratio (theory 0.5) | max Gauss residual
+  ----------------------------------------------------------------------------------------------------
+     0.05 |   3.37591e-4 |         3.37591e-4 |         1.68796e-4 |           0.50000 |     1.26e-15
+     0.10 |   1.35026e-3 |         1.35026e-3 |         6.75146e-4 |           0.50001 |     1.23e-15
+     0.20 |   5.39943e-3 |         5.39943e-3 |         2.69994e-3 |           0.50004 |     8.56e-16
+     0.40 |   2.15717e-2 |         2.15717e-2 |         1.07895e-2 |           0.50017 |     8.02e-16
+  ----------------------------------------------------------------------------------------------------
+  three-gluon bilinear scaling exponent (A=0.05->0.10, theory 2.000): SU(2) p = 1.9999 | SU(3) p = 1.9999
+  SU(3) structure-constant ratio measured live: f_462 / f_123 = 0.50000 (theory 0.50000, error +0.001%)
+  max non-Abelian Gauss residual over the whole strong-field collision = 1.26e-15 | time 4.62 s
+  => 10A-1C verdict: PASS
+
+==========================================================================================
+[Phase 10A module 1 final verdict] total time 7.20 s
+  1) 10A-1A SU(2)/SU(3) group algebra and E8 local gauge invariance: PASS
+  2) 10A-1B non-Abelian Gauss law, gluon light cone and 5-dir roundness: PASS
+  3) 10A-1C three-gluon nonlinear collision and f_462/f_123: PASS
+  => overall verdict: PASS - non-Abelian SU(2)/SU(3) Yang-Mills fields on a 3D E8->H3 quasicrystal!
+  Note (honest boundary): this establishes that a non-periodic E8 DEC complex carries non-Abelian Yang-Mills dynamics and gluon self-collisions;
+                  the gauge group is assigned explicitly to links and is not dynamically derived from E8 breaking; quark confinement is in 10A-m2.
+==========================================================================================

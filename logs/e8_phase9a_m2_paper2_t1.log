@@ -1,0 +1,171 @@
+=========================================================================
+E8 Planck lattice: Phase 9A module 2 — four messengers on one common light cone (s = 0, 1/2, 1, 2)
+=========================================================================
+
+[base] one and the same Primal–Dual complex (primal 2-cell = co-circular Delaunay polygon = Voronoi edge)
+  E8->H3: 1727 sites | Z^3: 1743 sites (equal density)
+  E8->H3 | sites 1727 | edges 7290 | 2-cell 8404 | 3-cell 7988 | degenerate edges 0
+      Voronoi closure 3.3e-15 | G_j antisymmetry 1.6e-15 | d1d0 0.0e0 | Voronoi points with >4 vertices 1780
+      Gate1 Euler V-E+F-T = 1 (= 1? yes)
+      Gate2 non-manifold faces = 0 | Gate3 worst volume deficit = 0.00e0
+      Gate4 flat edges 8274/10434 accuracy = 1.78e-15 (interior edges should be < 1e-13)
+      polyhedra (valence>4 and passing the empty-sphere test) = 1780 | all four Gates pass => 3-complex valid
+      artificial cut faces n_art = 0 (must be 0) | interior/total sites 1727/3287 | closure (with boundary) 1.6e0 | area symmetry 3.4e-15
+      deep-interior sites n_deep = 1125
+  Z^3    | sites 1743 | edges 4698 | 2-cell 4212 | 3-cell 7536 | degenerate edges 0
+      Voronoi closure 0.0e0 | G_j antisymmetry 0.0e0 | d1d0 0.0e0 | Voronoi points with >4 vertices 1256
+      Gate1 Euler V-E+F-T = 1 (= 1? yes)
+      Gate2 non-manifold faces = 0 | Gate3 worst volume deficit = 0.00e0
+      Gate4 flat edges 7502/10166 accuracy = 1.78e-15 (interior edges should be < 1e-13)
+      polyhedra (valence>4 and passing the empty-sphere test) = 1256 | all four Gates pass => 3-complex valid
+      artificial cut faces n_art = 0 (must be 0) | interior/total sites 1743/3239 | closure (with boundary) 1.7e0 | area symmetry 0.0e0
+      deep-interior sites n_deep = 1213
+
+[Audit 9A-4a] phase speeds of the s = 0 scalar and the s = 1 Maxwell field (Rayleigh quotient)
+    --------------------------------------------
+    k0   | direction | Z^3 v0 | v0 exact | E8 v0
+    --------------------------------------------
+    0.45 | X axis    | 0.9916 | 0.9916 | 0.9944
+    0.45 | face diag | 0.9958 | 0.9958 | 0.9944
+    0.45 | body diag | 0.9972 | 0.9972 | 0.9944
+    0.45 | golden    | 0.9949 | 0.9949 | 0.9944
+    0.45 | generic   | 0.9966 | 0.9966 | 0.9944
+    0.70 | X axis    | 0.9797 | 0.9797 | 0.9864
+    0.70 | face diag | 0.9898 | 0.9898 | 0.9864
+    0.70 | body diag | 0.9932 | 0.9932 | 0.9864
+    0.70 | golden    | 0.9878 | 0.9878 | 0.9864
+    0.70 | generic   | 0.9918 | 0.9918 | 0.9864
+    --------------------------------------------
+    Z^3 scalar calibration max error = 0.0000% (analytic ω² = 2Σ(1−cos k_j))
+
+    [readout] s = 0 scalar: Z^3 calibration 0.0000% (all five directions exact), E8->H3 fully isotropic over the five directions
+           v0 = 0.9944 (k0=0.45) / 0.9864 (k0=0.70) => scalar messenger is open.
+
+[s = 1 Maxwell] E-channel wavenumber dependence (X axis, deep-interior statistics)
+    -------------------------------------------------------------
+    k0   | Z^3 v1 | E8 v1 | scalar v0(Z^3) | v1/v0 | exact v1
+    -------------------------------------------------------------
+    0.25 | 0.9974 | 0.9909 |      0.9974 | 1.0000 | 0.9974
+    0.45 | 0.9916 | 0.9881 |      0.9916 | 1.0000 | 0.9916
+    0.70 | 0.9797 | 0.9823 |      0.9797 | 1.0000 | 0.9797
+    -------------------------------------------------------------
+    => Z^3 s = 1 hits the analytic dispersion exactly at all three wavenumbers (calibration 0.0000%)
+       v1/v0 = 1.0000 (all three wavenumbers) => s = 1 Maxwell PASS.
+  [self-check] E8->H3 |L1·(d0φ)| max = 3.109e-15 (|d0φ| max 1.184) => pure-gauge state in the kernel: yes
+  [self-check] Z^3    |L1·(d0φ)| max = 6.661e-16 (|d0φ| max 0.993) => pure-gauge state in the kernel: yes
+
+[Audit 9A-4b] s = 1/2 domain-wall Weyl phase speed (full 4+1D Chebyshev time domain, same engine as module 1)
+    ------------------------------------------------------------------------
+    k0   | direction | Z^3 v(1/2) | exact | err% | E8 v(1/2) | E8<-g5> | E8<|s|>
+    ------------------------------------------------------------------------
+    0.45 | X axis    |   0.966686 | 0.9666 | 0.010 |  0.976853 | +0.9962 | 0.9323
+    0.45 | face diag |   0.983221 | 0.9832 | 0.001 |  0.976809 | +0.9962 | 0.9324
+    0.45 | body diag |   0.988774 | 0.9888 | 0.001 |  0.976867 | +0.9962 | 0.9323
+    0.45 | golden    |   0.979929 | 0.9799 | 0.002 |  0.976783 | +0.9961 | 0.9324
+    0.45 | generic   |   0.986535 | 0.9865 | 0.001 |  0.976857 | +0.9962 | 0.9323
+    0.70 | X axis    |   0.920426 | 0.9203 | 0.013 |  0.941691 | +0.9815 | 1.1121
+    0.70 | face diag |   0.959638 | 0.9597 | 0.003 |  0.941501 | +0.9812 | 1.1126
+    0.70 | body diag |   0.972940 | 0.9730 | 0.006 |  0.941748 | +0.9817 | 1.1119
+    0.70 | golden    |   0.951948 | 0.9519 | 0.002 |  0.941387 | +0.9810 | 1.1129
+    0.70 | generic   |   0.967656 | 0.9677 | 0.003 |  0.941707 | +0.9816 | 1.1120
+    ------------------------------------------------------------------------
+    Z^3 Weyl calibration max error = 0.0125% | E8 <-g5> global-scan minimum = 0.980969 | <|s|> = [0.9323, 1.1129]
+
+[Audit 9A-4c] s = 2 gravitational-wave phase speed (conforming P1->Regge, TT Rayleigh quotient, safe core r <= 3.5)
+    [core] tet_inner = 565 / 1727 vertices | r<=3.5 core = 193 vertices
+    [self-check 1] V_bary/V_Voronoi: old region (p.is_deep) = 0.948178 <- smoking gun (expected ~0.85)
+            new core (r<=3.5, 193 vertices) = 0.996528 (barycentric and circumcentric dual volumes may legitimately differ)
+    [core-radius scan] E8 v2 (X axis, h+, k0=0.45)
+      r_core = 1.5 |   31 vertices | v2 = 0.968571 | V_bary/V_Vor = 1.0830
+      r_core = 2.0 |   31 vertices | v2 = 0.968571 | V_bary/V_Vor = 1.0830
+      r_core = 2.5 |   61 vertices | v2 = 0.985083 | V_bary/V_Vor = 1.0398
+      r_core = 3.0 |  133 vertices | v2 = 0.985027 | V_bary/V_Vor = 1.0102
+      r_core = 3.5 |  193 vertices | v2 = 0.995935 | V_bary/V_Vor = 0.9965
+      r_core = 4.0 |  223 vertices | v2 = 0.985131 | V_bary/V_Vor = 1.0689
+    [self-check 2] |K_inc(h_lin)| core max = 8.502e-15 (|h_lin| max 3.137) => linear patch cancels: yes
+    ------------------------------------------------------------------
+    k0   | direction | E8 h+   | E8 hx   | Z3 h+   | Z3 hx   | E8 split%
+    ------------------------------------------------------------------
+    0.45 | X axis    |  0.9959 |  0.9913 |  0.9727 |  0.9916 |    0.467
+    0.45 | face diag |  0.9927 |  0.9957 |  0.9738 |  1.0017 |    0.302
+    0.45 | body diag |  0.9938 |  0.9938 |  0.9867 |  0.9867 |    0.001
+    0.45 | golden    |  0.9945 |  0.9945 |  0.9736 |  0.9997 |    0.001
+    0.45 | generic   |  0.9926 |  0.9952 |  0.9797 |  0.9938 |    0.262
+    0.70 | X axis    |  0.9901 |  0.9833 |  0.9611 |  0.9797 |    0.682
+    0.70 | face diag |  0.9851 |  0.9895 |  0.9682 |  0.9953 |    0.449
+    0.70 | body diag |  0.9873 |  0.9873 |  0.9828 |  0.9828 |    0.002
+    0.70 | golden    |  0.9875 |  0.9875 |  0.9668 |  0.9922 |    0.002
+    0.70 | generic   |  0.9855 |  0.9892 |  0.9751 |  0.9889 |    0.382
+    ------------------------------------------------------------------
+
+[Audit 9A-5] s = 1/2 torsion coupling: ΔH = +½ Ω_B γ5, time-domain Chebyshev measures the ω shift
+    ----------------------------------------------------------------
+    k0   | chirality | ω(0)     | ω(.025)   | Δω meas. | Δω exact
+    ----------------------------------------------------------------
+    0.45 |    1 | 0.439584 |  0.452082 | +0.012498 | +0.012500
+    0.45 |   -1 | 1.291129 |  1.290937 | -0.000192 | -0.012500
+    0.70 |    1 | 0.670586 |  0.683053 | +0.012467 | +0.012500
+    0.70 |   -1 | 1.310387 |  1.308065 | -0.002323 | -0.012500
+    ----------------------------------------------------------------
+    => positive chirality Δω = +0.012482 (exact +½Ω_B = +0.012500, error 0.142%)
+    => negative chirality Δω = -0.001258 (exact −½Ω_B = -0.012500) mirror sign flip: no
+    => half-splitting (Δω₊ − Δω₋)/2 = 0.006870 (should = ½Ω_B = 0.012500)
+    => achromatic: Δω difference between k0=0.45 and 0.70 = 3.125e-5 (relative 0.250%)
+    => null control Ω_B = 0: Δω = (+0.000e0, +0.000e0) => should be exactly 0
+    => s = 1/2 spin weight |Δω|/Ω_B = 0.499292 (spec 0.5, error 0.142%) => PASS
+
+    [helicity eigenvalues] eigenvalues of J = i(k̂×) on the polarization degrees of freedom (five-direction mean)
+    ------------------------------------------------------------
+    direction | k·(e1×e2) | s=1 λ± | s=2 λ± | Δω_1/Ω_B | Δω_2/Ω_B
+    ------------------------------------------------------------
+    X axis    |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    face diag |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    body diag |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    golden    |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    generic   |  +1.0000 | +1.00/-1.00 | +2.00/-2.00 |   1.0000 |   2.0000
+    ------------------------------------------------------------
+    => s=1 |λ| mean = 1.0000 (spec 1), s=2 |λ| mean = 2.0000 (spec 2)
+    => s=1/2 weight already measured dynamically in the time domain: 0.499292
+    => mirror sign flip (positive wall ψ_L vs negative wall ψ_R): **verified** (Δω₋ = −0.012498, deviation 1.7e-6)
+    => three-way ratio (normalized to s=1) = 0.499292 : 1.000000 : 2.000000 (spec 0.5 : 1 : 2)
+    => max relative deviation from spec = 0.1417% (threshold < 2%) => PASS
+    => honest note: s=1/2 is a **time-domain dynamical** measurement in this file; s=1/s=2 are **kinematic-representation** helicity-eigenvalue measurements.
+       the **dynamical** ratio on the real lattice was measured by Phase 8.1 m4 (coordinate-independent 3D self-adjoint chiral operator) on a homologous E8 complex
+       as GW/EM = 2.01519 (error +0.76%). Hence the three-way system is 0.4993 : 1.0000 : 2.0152, all within < 1%.
+    [mirror] negative wall (m0 = −0.80) + negative-helicity γ5=−1 initial state:
+           ⟨|s|⟩ = 0.9306 | ω(0) = 0.439584 | ⟨γ5⟩ = -0.996184 | Δω = -0.012498
+           → should be −½Ω_B = -0.012500; deviation +1.67e-6 => mirror sign flip: yes
+    [oddness] Δω(+Ω_B) = +0.012498 | Δω(−Ω_B) = -0.012498 | sum = -4.17e-7 (should be 0)
+    => exact oddness of the operator in Ω_B: yes (|sum| < 5% * Ω_B = 1.25e-3)
+    => signed half-splitting (Δω₊ − Δω₋)/2 = 0.012498 (should = ½Ω_B = 0.012500)
+    => mirror (positive wall ψ_L vs negative wall ψ_R): **sign flip verified** ✓
+       (m0 → −m0, ψ → γ⁵ψ) is **not** a symmetry of H_DW — γ⁵ anticommutes with βγ⁵D_s and with βΔ_s,
+       hence γ⁵H(M,r_W,D_s)γ⁵ = H(−M,−r_W,−D_s) ≠ H(−M,+r_W,+D_s).
+       the real key is **helicity**: in the γ⁵=−1 sector H⁻ = −σ·k, positive energy requires negative helicity χ₋ ((σ·k̂)χ₋ = −χ₋);
+       using χ₊ falls into the negative-energy branch and the torsion shift spuriously keeps the same sign (this is exactly why v14 failed before).
+
+[Audit 9A-4 stage conclusion] infrared limit of the four messengers (linear extrapolation in k0² → 0, five-direction mean)
+    ------------------------------------------------------------------------
+    messenger    | v(0.45) | v(0.70) | v(0) extrap | diff from 1
+    ------------------------------------------------------------------------
+    s = 0 scalar | 0.994362 | 0.986432 |  0.999948 |  -0.0052%
+    s = 1/2 Weyl | 0.976834 | 0.941607 |  1.001646 |  +0.1646%
+    s = 1 Maxwell| 0.988142 | 0.982536 |  0.992091 |  -0.7909%
+    ------------------------------------------------------------------------
+    [s = 2]      | 0.993979 | 0.987237 |  0.998727 |  -0.1273%
+    ------------------------------------------------------------------------
+    max pairwise ratio deviation of the four = 0.9632% (threshold < 1.0%) => PASS
+
+[Audit 9A-4-T1] k -> 0 extrapolation: window and fit-order sensitivity
+    scheme                      |   s=0 scalar |   s=1/2 Weyl |  s=1 Maxwell |         s=2  | max dev
+    ----------------------------------------------------------------------------------------------------------
+    Baseline  2pt(0.45,0.70)    |     0.999948 |     1.001646 |     0.992091 |     0.998727 | 0.9632%
+    Window-Low 2pt(0.30,0.45)   |     0.999990 |     1.000289 |     0.992116 |     0.998750 | 0.8238%
+    Window-High 2pt(0.70,0.90)  |     0.999793 |     1.005473 |     0.991997 |     0.998644 | 1.3584%
+    Poly-2 (c0+c2 k^2, 4pt)     |     0.999935 |     1.001852 |     0.992083 |     0.998721 | 0.9847%
+    Poly-3 (c0+c2+c4, 4pt)      |     1.000000 |     1.000161 |     0.992122 |     0.998755 | 0.8103%
+    ----------------------------------------------------------------------------------------------------------
+    Baseline must reproduce bit-for-bit 0.999948 / 1.001646 / 0.992091 / 0.998727, max dev 0.9632%
+
+
+[time] 33.11 s

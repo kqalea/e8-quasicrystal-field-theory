@@ -1,0 +1,86 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.6cm, height=6.6cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\scriptsize, draw=gray!40, fill=white, fill opacity=0.92,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) static potential $V(r)$},
+  xlabel={$r$}, ylabel={$V(r)$  (lattice units)},
+  xmin=1.30, xmax=3.45, ymin=0.05, ymax=1.90,
+  legend style={at={(0.98,0.28)}, anchor=east, font=\tiny,
+                draw=gray!40, fill=white, fill opacity=0.92, text opacity=1,
+                cells={anchor=west}},
+]
+\addplot[color=cZ3!55!black, mark=o, mark size=1.5pt, thick, dashed,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.48,0.147) +- (0,0.001) (1.74,0.153) +- (0,0.001) (2.09,0.166) +- (0,0.001)
+  (2.36,0.169) +- (0,0.002) (2.57,0.171) +- (0,0.002) (2.87,0.176) +- (0,0.002)
+  (3.30,0.180) +- (0,0.002) };
+\addlegendentry{$E_8$ $U(1)$ null}
+\addplot[color=cE8, mark=*, mark size=1.6pt, thick,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.48,0.930) +- (0,0.007) (1.74,0.991) +- (0,0.009) (2.09,1.137) +- (0,0.012)
+  (2.36,1.184) +- (0,0.015) (2.57,1.232) +- (0,0.019) (2.87,1.299) +- (0,0.022)
+  (3.30,1.380) +- (0,0.030) };
+\addlegendentry{$E_8$ $SU(2)$ $N_\tau{=}4$}
+\addplot[color=cE8!55, mark=triangle*, mark size=2.2pt, thick, dotted,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.48,0.822) +- (0,0.004) (1.74,0.888) +- (0,0.008) (2.09,1.053) +- (0,0.013)
+  (2.36,1.108) +- (0,0.016) (2.57,1.173) +- (0,0.032) (2.87,1.281) +- (0,0.037) };
+\addlegendentry{$E_8$ $SU(2)$ $N_\tau{=}6$}
+\addplot[color=orange!85!black, mark=square*, mark size=1.6pt, thick,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.48,1.318) +- (0,0.014) (1.74,1.402) +- (0,0.022) (2.09,1.633) +- (0,0.043)
+  (2.36,1.696) +- (0,0.052) (2.57,1.780) +- (0,0.080) };
+\addlegendentry{$E_8$ $SU(3)$}
+\addplot[color=cZ3, mark=diamond*, mark size=2.2pt, thick, dashdotted,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.41,1.074) +- (0,0.008) (1.73,1.196) +- (0,0.013) (2.00,1.229) +- (0,0.014)
+  (2.34,1.354) +- (0,0.021) (2.95,1.521) +- (0,0.033) (3.26,1.595) +- (0,0.042) };
+\addlegendentry{$\mathbb{Z}^3$ $SU(2)$}
+\nextgroupplot[
+  title={(b) signed dimensionless $\tilde c_4 \pm \mathrm{JK}$},
+  xlabel={$\tilde c_4 = c_4/\sqrt{\sigma_{\mathrm{lin}}}$},
+  symbolic y coords={Z3 V1021 b2.20, Z3 b2.20, Z3 b2.18, E8 Ntau6, E8 V1065, E8 Shift2, E8 Shift1, E8 b2.35},
+  ytick={Z3 V1021 b2.20, Z3 b2.20, Z3 b2.18, E8 Ntau6, E8 V1065, E8 Shift2, E8 Shift1, E8 b2.35},
+  yticklabels={$\mathbb{Z}^3\;V_{1021}\;\beta^*{=}2.20$, $\mathbb{Z}^3\;V_{461}\;\beta^*{=}2.20$, $\mathbb{Z}^3\;V_{461}\;\beta{=}2.18$, $E_8\;N_\tau{=}6$, $E_8\;V_{1065}$, $E_8\;\text{Off-orig.~S2}$, $E_8\;\text{Off-orig.~S1}$, $E_8\;\text{Origin }V_{525}$},
+  yticklabel style={font=\tiny},
+  enlarge y limits=0.10,
+  xmin=-0.245, xmax=0.045,
+  xtick={-0.20,-0.15,-0.10,-0.05,0.00},
+  xticklabels={$-0.20$,$-0.15$,$-0.10$,$-0.05$,$0$},
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize,
+                draw=gray!40, fill=white, fill opacity=0.92, text opacity=1,
+                cells={anchor=west}},
+]
+\addplot[gray!65, thick, dashed, forget plot] coordinates {(0,Z3 V1021 b2.20) (0,E8 b2.35)};
+\addplot[only marks, mark=*, mark size=2.2pt, color=cE8, thick,
+  error bars/.cd, x dir=both, x explicit] coordinates {
+  (-0.017529,E8 b2.35) +- (0.011894,0)
+  (-0.012570,E8 Shift1) +- (0.009620,0)
+  (-0.009990,E8 Shift2) +- (0.011210,0)
+  (-0.002695,E8 V1065) +- (0.012601,0)
+  (-0.000984,E8 Ntau6) +- (0.012780,0) };
+\addlegendentry{$E_8 \rightarrow H_3$ (consistent with $0$)}
+\addplot[only marks, mark=square*, mark size=2.2pt, color=cZ3, thick,
+  error bars/.cd, x dir=both, x explicit] coordinates {
+  (-0.123434,Z3 b2.18) +- (0.022602,0)
+  (-0.146023,Z3 b2.20) +- (0.018213,0)
+  (-0.188450,Z3 V1021 b2.20) +- (0.025060,0) };
+\addlegendentry{$\mathbb{Z}^3$ ($5.5\sigma$--$8.0\sigma$)}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

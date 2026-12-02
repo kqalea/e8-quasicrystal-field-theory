@@ -1,0 +1,60 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.6cm, height=6.4cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\scriptsize, draw=gray!40, fill=white, fill opacity=0.92,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) electroweak masses: bars measured, dots theory},
+  ybar, bar width=13pt,
+  ylabel={mass (lattice units)},
+  symbolic x coords={g,W,Z,H},
+  xtick=data,
+  xticklabels={$\gamma$,$W^\pm$,$Z^0$,$H$},
+  xticklabel style={font=\small},
+  enlarge x limits=0.32,
+  ymin=0, ymax=1.22,
+  ytick={0,0.2,0.4,0.6,0.8,1.0}, yticklabels={0,0.2,0.4,0.6,0.8,1.0},
+  legend style={draw=none, fill=none, text opacity=0},
+]
+\addplot[fill=cE8!70, draw=cE8!90!black] coordinates {
+  (g,0.000000) (W,0.457102) (Z,0.521329) (H,0.700039) };
+\addplot[only marks, mark=*, mark size=2.4pt, color=cZ3] coordinates {
+  (g,0.000000) (W,0.457100) (Z,0.521330) (H,0.700000) };
+\node[font=\scriptsize, anchor=north west, align=left] at (axis cs:g,1.19)
+  {$M_\gamma = 0.000000$ (exact)};
+\node[font=\scriptsize, anchor=north west, align=left] at (axis cs:g,1.09)
+  {$\rho = 0.999997$ (custodial)};
+\node[font=\scriptsize, anchor=north west, align=left] at (axis cs:g,0.99)
+  {$\sin^2\theta_W = 0.23122$ (input)};
+\nextgroupplot[
+  title={(b) non-periodic APS index},
+  xlabel={flux quantum $Q$}, ylabel={$\mathrm{Ind}_{\mathrm{APS}}(Q)$},
+  xmin=-0.3, xmax=4.3, ymin=-0.35, ymax=4.7,
+  legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize,
+                draw=gray!40, fill=white, fill opacity=0.92, text opacity=1,
+                cells={anchor=west}},
+]
+\addplot[gray!55, thick, dashed, forget plot] coordinates {(-0.3,-0.3) (4.3,4.3)};
+\addplot[only marks, mark=*, mark size=2.6pt, color=cE8] coordinates {
+  (0,0.0000) (1,1.0000) (2,2.0000) (3,3.0000) (4,4.0000) };
+\addlegendentry{$\mathrm{Ind}_{\mathrm{APS}}$ (exact integer)}
+\addplot[only marks, mark=square*, mark size=2.0pt, color=cZ3] coordinates {
+  (0,0.0000) (1,1.0001) (2,2.0003) (3,3.0004) (4,4.0006) };
+\addlegendentry{$\Phi_{\mathrm{lat}}/2\pi$ (measured flux)}
+\node[font=\scriptsize, anchor=south east] at (axis cs:4.2,-0.05) {dashed: $\mathrm{Ind}=Q$};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

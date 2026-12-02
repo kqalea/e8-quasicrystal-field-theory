@@ -1,0 +1,56 @@
+\documentclass[border={4pt 6pt 4pt 4pt}]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.4cm},
+  width=7.6cm, height=6.2cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\scriptsize, draw=gray!40, fill=white, fill opacity=0.92,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) 1,024-direction scalar RMS $\sigma_{\mathrm{tot}}(k_0)$},
+  xmode=log, ymode=log,
+  xlabel={momentum $k_0$}, ylabel={total anisotropy RMS $\sigma_{\mathrm{tot}}$ [\%]},
+  xmin=0.20, xmax=1.08, ymin=4e-6, ymax=6.0,
+  xtick={0.25,0.45,0.70,0.90}, xticklabels={0.25,0.45,0.70,0.90},
+  legend pos=north west,
+]
+\addplot[color=cZ3, mark=square*, mark size=2.2pt, thick] coordinates {
+  (0.25,4.548e-2) (0.45,1.475e-1) (0.70,3.576e-1) (0.90,5.924e-1) };
+\addlegendentry{$\mathbb{Z}^3$: $\ell{=}4$ dominates, $p{=}2.004$}
+\addplot[color=cE8, mark=*, mark size=2.2pt, thick] coordinates {
+  (0.25,8.795e-6) (0.45,9.230e-5) (0.70,5.401e-4) (0.90,1.475e-3) };
+\addlegendentry{$E_8 \rightarrow H_3$: $\ell{=}6$ dominates, $p{=}3.999$}
+\addplot[color=cZ3!50, dashed, forget plot] coordinates {(0.25,4.548e-2) (0.90,0.5894)};
+\addplot[color=cE8!50, dashed, forget plot] coordinates {(0.25,8.795e-6) (0.90,1.477e-3)};
+\node[font=\scriptsize, color=cZ3!85!black, anchor=north west] at (axis cs:0.45,7.0e-2) {$\propto k_0^{2}$};
+\node[font=\scriptsize, color=cE8!85!black, anchor=south west] at (axis cs:0.72,2.6e-3) {$\propto k_0^{4}$};
+
+\nextgroupplot[
+  title={(b) harmonic amplitudes $A_\ell$ at $k_0 = 0.70$},
+  ymode=log,
+  xlabel={spherical-harmonic degree $\ell$}, ylabel={amplitude $A_\ell$ (dimensionless)},
+  xtick={2,4,6,8}, xticklabels={$\ell{=}2$,$\ell{=}4$,$\ell{=}6$,$\ell{=}8$},
+  xmin=1.2, xmax=8.8, ymin=1e-10, ymax=8e-1,
+  legend pos=north east,
+]
+\addplot[only marks, mark=square*, mark size=3.4pt, color=cZ3, thick] coordinates {
+  (1.82,9.175e-7) (3.82,3.576e-3) (5.82,4.600e-6) (7.82,7.335e-6) };
+\addlegendentry{$\mathbb{Z}^3$ ($O_h$): peak at $\ell{=}4$}
+\addplot[only marks, mark=*, mark size=3.4pt, color=cE8, thick] coordinates {
+  (2.18,4.564e-10) (4.18,1.123e-9) (6.18,5.401e-6) (8.18,2.999e-9) };
+\addlegendentry{$E_8 \rightarrow H_3$ ($I_h$): peak at $\ell{=}6$}
+\addplot[gray!70!black, dashed, thick, sharp plot, update limits=false] coordinates {(1.2,1.458e-8) (8.8,1.458e-8)};
+\node[font=\tiny, anchor=south east, color=gray!60!black] at (axis cs:8.7,1.9e-8) {quadrature cross-talk floor};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

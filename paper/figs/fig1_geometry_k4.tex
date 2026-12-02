@@ -1,0 +1,78 @@
+\documentclass[border={3pt 12pt 3pt 3pt}]{standalone}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.6cm, height=6.2cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\scriptsize, draw=none, fill=none, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) per-bin average over core pairs},
+  xlabel={pair separation $r$}, ylabel={$\langle K_4 \rangle$ per bin},
+  xmin=1.20, xmax=3.60, ymin=-0.36, ymax=0.50,
+  legend pos=north east,
+]
+\addplot[gray!60, thick, forget plot] coordinates {(1.20,0) (3.60,0)};
+\addplot[only marks, mark=*, mark size=2.3pt, color=cE8,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {
+    (1.450,0.000000) +- (0,0.008377)
+    (1.750,0.000000) +- (0,0.011180)
+    (2.050,0.000000) +- (0,0.005270)
+    (2.350,0.000000) +- (0,0.007027)
+    (2.650,0.000000) +- (0,0.007698)
+    (2.950,0.000000) +- (0,0.006109)
+    (3.310,0.000000) +- (0,0.004663)
+  };
+\addlegendentry{$E_8 \rightarrow H_3$ ($I_h$, 4647 pairs)}
+\addplot[only marks, mark=square*, mark size=2.3pt, color=cZ3,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {
+    (1.450,-0.100000) +- (0,0.000000)
+    (1.750,-0.266667) +- (0,0.000000)
+    (2.050,0.400000) +- (0,0.000000)
+    (2.350,-0.003571) +- (0,0.002449)
+    (2.950,-0.072287) +- (0,0.007017)
+    (3.310,0.104002) +- (0,0.005007)
+  };
+\addlegendentry{$\mathbb{Z}^3$ ($O_h$, 4125 pairs)}
+\nextgroupplot[
+  title={(b) symmetry-orbit averages $\langle K_4 \rangle$},
+  ybar, bar width=9pt,
+  symbolic x coords={faces, edges, vertices},
+  xtick=data,
+  xticklabel style={font=\scriptsize},
+  enlarge x limits=0.30,
+  ylabel={$\langle K_4(\hat u) \rangle$},
+  ymin=-0.42, ymax=0.50,
+  legend style={at={(0.5,-0.16)}, anchor=north, legend columns=1, font=\tiny,
+                draw=none, fill=none},
+]
+\addplot[fill=cZ3!70, draw=cZ3!90!black] coordinates {
+  (faces,0.400000) (edges,-0.100000) (vertices,-0.266667) };
+\addlegendentry{cube $O_h$: one exact value per orbit}
+% I_h 只有 12 頂點是逐點恆零；邊中點與面心只是均值為零，點對點範圍很大。
+% 用不對稱誤差棒把「點對點範圍」直接掛在均值點上，避免另畫偏移線造成誤讀。
+\addplot[only marks, mark=*, mark size=2.8pt, color=cE8,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {
+    (faces,0.000000) += (0,0.177778) -= (0,0.266667)
+    (edges,0.000000) += (0,0.400000) -= (0,0.100000)
+    (vertices,0.000000) += (0,0.000000) -= (0,0.000000)
+  };
+\addlegendentry{icosahedron $I_h$: mean and pointwise range}
+\draw[<->, gray!60!black, thick] ([xshift=-18pt]axis cs:faces,0.400000) -- ([xshift=-18pt]axis cs:faces,-0.266667)
+  node[midway, left, font=\scriptsize, xshift=-1pt] {$\frac{2}{3}$};
+\node[font=\tiny, anchor=south] at ([yshift=3pt]axis cs:vertices,0.020) {pointwise $K_4\equiv 0$};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

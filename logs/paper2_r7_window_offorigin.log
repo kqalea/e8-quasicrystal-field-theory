@@ -1,0 +1,89 @@
+==========================================================================================
+[R7] Final ticket: per-window consistent R95 (M-A) + off-origin 10-centre / cubic-window audit
+==========================================================================================
+
+########## PART 1 (M-A) -- per-window consistent R95 ##########
+# R95(w) pairs Z^3 and E8 in the SAME volume and the SAME radial window, so the numerator
+# and denominator are never drawn from different fits.
+
+===========================================================================================
+E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unbiased (r, K_4) rotational-symmetry showdown
+===========================================================================================
+
+[self-check 0] Bessel continued-fraction err = 2.22e-16 | U(1) heatbath 0.75411 vs 0.75367 (0.06%) | SU(2) heatbath 0.56774 vs 0.56792 (0.03%) [PASS]
+
+[base geometry self-check] time 0.03 s (R_box = 6.8, R_int = 4.8, R_core = 3.1, N_τ = 4, free-space boundary)
+  [finite temperature] Euclidean time is compact S¹_τ, so T·a = 1/N_τ = 0.2500; hence σ_lin is the finite-temperature string tension σ(T) from the Polyakov-loop correlator,
+             not the T = 0 string tension (T3 measured the N_τ 4→6 drift, see logs/e8_phase10a_m2_paper2_t3_finitesize.log)
+  E8 -> H3 | V =  525 | E = 2220 | complete facets F = 2572 | a_eff = 1.00808 | divergence 2.2e-15
+  Z^3 ctrl | V =  461 | E = 1176 | complete facets F =  996 | a_eff = 1.00000 | divergence 0.0e0
+
+
+[R7] per-window consistent R95 (third review, M-A)
+     R95(w) = (|mu_Z3(w)| - 1.96*sd_Z3(w)) / (|mu_E8(w)| + 1.96*sd_E8(w)), paired in the SAME window
+  E8  V=525  | V =  525 | sigma_lin = 0.2716 |
+      all sub-bins       : c4 =  +0.000894 +/- 0.005813 | c~4 =  +0.00172 +/- 0.01116 | |c4|/err =  0.15
+      drop innermost bin : c4 =  +0.015172 +/- 0.011824 | c~4 =  +0.02911 +/- 0.02269 | |c4|/err =  1.28
+      drop outermost bin : c4 =  +0.001790 +/- 0.005651 | c~4 =  +0.00343 +/- 0.01084 | |c4|/err =  0.32
+  Z^3 V=461  | V =  461 | sigma_lin = 0.2829 |
+      all sub-bins       : c4 =  -0.081729 +/- 0.011248 | c~4 =  -0.15365 +/- 0.02115 | |c4|/err =  7.27
+      drop innermost bin : c4 =  -0.082648 +/- 0.013078 | c~4 =  -0.15538 +/- 0.02459 | |c4|/err =  6.32
+      drop outermost bin : c4 =  -0.081687 +/- 0.011200 | c~4 =  -0.15357 +/- 0.02106 | |c4|/err =  7.29
+  E8  V=1065 | V = 1065 | sigma_lin = 0.2418 |
+      all sub-bins       : c4 =  -0.000074 +/- 0.004570 | c~4 =  -0.00015 +/- 0.00929 | |c4|/err =  0.02
+      drop innermost bin : c4 =  +0.019388 +/- 0.009064 | c~4 =  +0.03942 +/- 0.01843 | |c4|/err =  2.14
+      drop outermost bin : c4 =  +0.000445 +/- 0.004340 | c~4 =  +0.00090 +/- 0.00883 | |c4|/err =  0.10
+  Z^3 V=1021 | V = 1021 | sigma_lin = 0.2729 |
+      all sub-bins       : c4 =  -0.076249 +/- 0.007170 | c~4 =  -0.14597 +/- 0.01373 | |c4|/err = 10.63
+      drop innermost bin : c4 =  -0.069659 +/- 0.008470 | c~4 =  -0.13335 +/- 0.01621 | |c4|/err =  8.22
+      drop outermost bin : c4 =  -0.076137 +/- 0.007071 | c~4 =  -0.14575 +/- 0.01354 | |c4|/err = 10.77
+  --- per-window R95 (paired within the same window) ---
+    all sub-bins | V=525/461 : num +0.059682 | den  0.012288 | R95 =   4.86x
+    all sub-bins | V=1065/1021 : num +0.062195 | den  0.009031 | R95 =   6.89x
+    drop innermost | V=525/461 : num +0.057015 | den  0.038347 | R95 =   1.49x
+    drop innermost | V=1065/1021 : num +0.053057 | den  0.037154 | R95 =   1.43x
+    drop outermost | V=525/461 : num +0.059736 | den  0.012866 | R95 =   4.64x
+    drop outermost | V=1065/1021 : num +0.062279 | den  0.008951 | R95 =   6.96x
+  --- min over the three windows ---
+    V=525/461 : min_w R95(w) = 1.49x  (worst window: drop innermost)
+    V=1065/1021 : min_w R95(w) = 1.43x  (worst window: drop innermost)
+  => R7 window scan done
+
+
+########## PART 2 (minor #8) -- 10 matched-volume off-origin centres + 1 cubic window ##########
+
+===========================================================================================
+E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unbiased (r, K_4) rotational-symmetry showdown
+===========================================================================================
+
+[self-check 0] Bessel continued-fraction err = 2.22e-16 | U(1) heatbath 0.75411 vs 0.75367 (0.06%) | SU(2) heatbath 0.56774 vs 0.56792 (0.03%) [PASS]
+
+[base geometry self-check] time 0.02 s (R_box = 6.8, R_int = 4.8, R_core = 3.1, N_τ = 4, free-space boundary)
+  [finite temperature] Euclidean time is compact S¹_τ, so T·a = 1/N_τ = 0.2500; hence σ_lin is the finite-temperature string tension σ(T) from the Polyakov-loop correlator,
+             not the T = 0 string tension (T3 measured the N_τ 4→6 drift, see logs/e8_phase10a_m2_paper2_t3_finitesize.log)
+  E8 -> H3 | V =  525 | E = 2220 | complete facets F = 2572 | a_eff = 1.00808 | divergence 2.2e-15
+  Z^3 ctrl | V =  461 | E = 1176 | complete facets F =  996 | a_eff = 1.00000 | divergence 0.0e0
+
+
+[R7] off-origin robustness: 10 matched-volume Copernican centres + 1 cubic (non-spherical) window
+     E8 SU(2) beta=2.35, N_tau=4, N_meas=700; r_int is tuned per centre to match V ~ 525
+  #   |   shift | r_int |     V | sigma_lin |        c~4 |        err | |c~4|/err
+  0   | (0.37, 0.53, 0.29) | 5.024 |   516 |    0.2603 |   -0.01467 |    0.01044 |     1.40
+  1   | (1.13,-0.71, 0.43) | 5.092 |   527 |    0.2887 |   -0.00654 |    0.01131 |     0.58
+  2   | (-0.83, 0.91,-0.37) | 5.092 |   536 |    0.2995 |   +0.01487 |    0.01279 |     1.16
+  3   | (0.61,-0.29, 1.07) | 5.099 |   537 |    0.2826 |   -0.00183 |    0.00901 |     0.20
+  4   | (-1.29, 0.41, 0.73) | 5.014 |   511 |    0.2949 |   +0.01396 |    0.01551 |     0.90
+  5   | (0.97, 1.21,-0.61) | 4.976 |   510 |    0.3104 |   +0.02835 |    0.01297 |     2.19
+  6   | (-0.53,-1.07, 0.89) | 4.992 |   511 |    0.2829 |   +0.01344 |    0.01160 |     1.16
+  7   | (1.41, 0.17,-0.93) | 5.005 |   510 |    0.2874 |   -0.00513 |    0.00971 |     0.53
+  8   | (-1.11,-0.43,-1.19) | 5.005 |   512 |    0.2802 |   +0.00845 |    0.01259 |     0.67
+  9   | (0.23, 1.37, 1.01) | 5.076 |   536 |    0.2883 |   -0.00558 |    0.01121 |     0.50
+  ------------------------------------------------------------------------------------------
+  10-centre mean: c~4 = +0.004531 +/- 0.013270 (sample SD) | mean JK 0.011714 | SD/JK 1.13x
+  => all ten off-origin centres give |c~4|/err < 2: NO
+  --- non-spherical CUBIC cut window (|x|,|y|,|z| <= L) ---
+  L_int = 3.983 | interior vertices (before DEC cut) = 563
+  cubic window: V = 563 | sigma_lin = 0.3007 | c~4 =  +0.01311 +/- 0.00859 | |c~4|/err = 1.53
+  => a CUBIC (O_h) outer boundary still gives a c~4 consistent with zero: yes
+  => R7 off-origin scan done
+

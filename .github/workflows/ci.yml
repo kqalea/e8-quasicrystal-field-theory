@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        run: |
+          rustc --version
+          python3 --version
+
+      - name: Compile all nine engines (must be zero-dependency, zero errors)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          for f in src/*.rs; do
+            name=$(basename "$f" .rs)
+            echo "::group::rustc $name"
+            rustc -O "$f" -o "$RUNNER_TEMP/bin/$name"
+            echo "::endgroup::"
+          done
+
+      - name: Run the three fast engines and compare against the shipped logs
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/bin"
+          "$B/e8_phase9b_m3_lattice_aps_index"        > "$RUNNER_TEMP/m3v2.log"
+          "$B/e8_phase10a_m1_nonabelian_ym_dynamics"  > "$RUNNER_TEMP/m1.log"
+          "$B/e8_phase10b_m2_electroweak_higgs_e8"    > "$RUNNER_TEMP/m2.log"
+          python3 tools/compare_log_numbers.py logs/e8_phase9b_m3_lattice_aps_index.log   "$RUNNER_TEMP/m3v2.log"
+          python3 tools/compare_log_numbers.py logs/e8_phase10a_m1_nonabelian_ym_dynamics.log "$RUNNER_TEMP/m1.log"
+          python3 tools/compare_log_numbers.py logs/e8_phase10b_m2_electroweak_higgs_e8.log   "$RUNNER_TEMP/m2.log"
+
+      - name: Check that no engine output line is left untranslated
+        run: python3 tools/scan_cjk.py
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Lean 4 formalisation subset
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal

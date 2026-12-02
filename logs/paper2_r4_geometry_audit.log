@@ -1,0 +1,84 @@
+==========================================================================================
+[R4] Paper 2 first-round response --- DEC Hodge-star positivity audit + complete geometry inventory (M10)
+==========================================================================================
+
+########## E8 patch, V = 525 (default R_int = 4.8) ##########
+===========================================================================================
+E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unbiased (r, K_4) rotational-symmetry showdown
+===========================================================================================
+
+[self-check 0] Bessel continued-fraction err = 2.22e-16 | U(1) heatbath 0.75411 vs 0.75367 (0.06%) | SU(2) heatbath 0.56774 vs 0.56792 (0.03%) [PASS]
+
+[base geometry self-check] time 0.03 s (R_box = 6.8, R_int = 4.8, R_core = 3.1, N_τ = 4, free-space boundary)
+  [finite temperature] Euclidean time is compact S¹_τ, so T·a = 1/N_τ = 0.2500; hence σ_lin is the finite-temperature string tension σ(T) from the Polyakov-loop correlator,
+             not the T = 0 string tension (T3 measured the N_τ 4→6 drift, see logs/e8_phase10a_m2_paper2_t3_finitesize.log)
+  E8 -> H3 | V =  525 | E = 2220 | complete facets F = 2572 | a_eff = 1.00808 | divergence 2.2e-15
+  Z^3 ctrl | V =  461 | E = 1176 | complete facets F =  996 | a_eff = 1.00000 | divergence 0.0e0
+
+
+[R4] DEC Hodge-star positivity and conditioning audit (reviewer M10)
+  --- E8 -> H3 geometry inventory ---
+    V = 525 | E = 2220 | F = 2572 | a_eff = 1.008076 | R_box = 6.80 | R_int = 4.80 | R_core = 3.10 | w_perp = 0.80
+    E/V = 4.2286 | F/E = 1.1586 | max divergence residual = 2.21e-15
+  --- E8 -> H3 Hodge weights ---
+  star     |  count | n_nonpos |         min |         p01 |      median |         max |    max/min
+  [star0]  |    525 |        0 |   8.0037e-1 |   8.0037e-1 |   9.7998e-1 |    1.9182e0 |    2.397e0
+  [star1]  |   2220 |        0 |   7.0726e-2 |   7.0726e-2 |   5.9920e-1 |    1.7976e0 |    2.542e1
+  [star2]  |   2572 |        0 |   3.1873e-1 |   3.1873e-1 |   8.3445e-1 |    3.5348e0 |    1.109e1
+    coordination: deep interior (r <= R_int - 1.5) n = 133 <deg> = 9.699 | boundary shell n = 392 <deg> = 8.036
+    Voronoi volume: deep <V_v> = 1.067483 | boundary <V_v> = 1.009814 (boundary is truncated, hence smaller)
+
+  --- Z^3 ctrl geometry inventory ---
+    V = 461 | E = 1176 | F = 996 | a_eff = 1.000000 | R_box = 6.80 | R_int = 4.80 | R_core = 3.10 | w_perp = 0.80
+    E/V = 2.5510 | F/E = 0.8469 | max divergence residual = 0.00e0
+  --- Z^3 ctrl Hodge weights ---
+  star     |  count | n_nonpos |         min |         p01 |      median |         max |    max/min
+  [star0]  |    461 |        0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.000e0
+  [star1]  |   1176 |        0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.000e0
+  [star2]  |    996 |        0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.000e0
+    coordination: deep interior (r <= R_int - 1.5) n = 147 <deg> = 6.000 | boundary shell n = 314 <deg> = 4.682
+    Voronoi volume: deep <V_v> = 1.000000 | boundary <V_v> = 1.000000 (boundary is truncated, hence smaller)
+
+  => R4 Hodge audit done
+
+
+########## E8 patch, V ~ 1021 (--r-cut 6.2): tests how E/V and a_eff move with patch size ##########
+===========================================================================================
+E8 Planck lattice: Phase 10A module 2 (v3) - 3+1D quark confinement and 100%-unbiased (r, K_4) rotational-symmetry showdown
+===========================================================================================
+
+[self-check 0] Bessel continued-fraction err = 2.22e-16 | U(1) heatbath 0.75411 vs 0.75367 (0.06%) | SU(2) heatbath 0.56774 vs 0.56792 (0.03%) [PASS]
+
+[base geometry self-check] time 0.05 s (R_box = 8.8, R_int = 6.2, R_core = 3.1, N_τ = 4, free-space boundary)
+  [finite temperature] Euclidean time is compact S¹_τ, so T·a = 1/N_τ = 0.2500; hence σ_lin is the finite-temperature string tension σ(T) from the Polyakov-loop correlator,
+             not the T = 0 string tension (T3 measured the N_τ 4→6 drift, see logs/e8_phase10a_m2_paper2_t3_finitesize.log)
+  [T3 CLI] non-default settings: R_box = 8.78 / R_int = 6.20 (default 6.8 / 4.8), N_τ = 4 (default 4), Z³ β scan = none, only-su2 = false
+  E8 -> H3 | V = 1065 | E = 4140 | complete facets F = 4504 | a_eff = 0.98838 | divergence 4.1e-15
+  Z^3 ctrl | V = 1021 | E = 2700 | complete facets F = 2376 | a_eff = 1.00000 | divergence 0.0e0
+
+
+[R4] DEC Hodge-star positivity and conditioning audit (reviewer M10)
+  --- E8 -> H3 geometry inventory ---
+    V = 1065 | E = 4140 | F = 4504 | a_eff = 0.988377 | R_box = 8.78 | R_int = 6.20 | R_core = 3.10 | w_perp = 0.80
+    E/V = 3.8873 | F/E = 1.0879 | max divergence residual = 4.09e-15
+  --- E8 -> H3 Hodge weights ---
+  star     |  count | n_nonpos |         min |         p01 |      median |         max |    max/min
+  [star0]  |   1065 |        0 |   7.7932e-1 |   7.7932e-1 |   9.4801e-1 |    1.9182e0 |    2.461e0
+  [star1]  |   4140 |        0 |   7.0726e-2 |   7.0726e-2 |   7.4065e-1 |    1.7976e0 |    2.542e1
+  [star2]  |   4504 |        0 |   3.1873e-1 |   3.1873e-1 |   9.7699e-1 |    3.5348e0 |    1.109e1
+    coordination: deep interior (r <= R_int - 1.5) n = 375 <deg> = 10.160 | boundary shell n = 690 <deg> = 6.478
+    Voronoi volume: deep <V_v> = 1.101630 | boundary <V_v> = 0.891572 (boundary is truncated, hence smaller)
+
+  --- Z^3 ctrl geometry inventory ---
+    V = 1021 | E = 2700 | F = 2376 | a_eff = 1.000000 | R_box = 8.78 | R_int = 6.20 | R_core = 3.10 | w_perp = 0.80
+    E/V = 2.6445 | F/E = 0.8800 | max divergence residual = 0.00e0
+  --- Z^3 ctrl Hodge weights ---
+  star     |  count | n_nonpos |         min |         p01 |      median |         max |    max/min
+  [star0]  |   1021 |        0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.000e0
+  [star1]  |   2700 |        0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.000e0
+  [star2]  |   2376 |        0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.0000e0 |    1.000e0
+    coordination: deep interior (r <= R_int - 1.5) n = 461 <deg> = 6.000 | boundary shell n = 560 <deg> = 4.704
+    Voronoi volume: deep <V_v> = 1.000000 | boundary <V_v> = 1.000000 (boundary is truncated, hence smaller)
+
+  => R4 Hodge audit done
+

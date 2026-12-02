@@ -1,0 +1,37 @@
+Verification summary for the shipped logs
+=========================================
+
+Each line gives: log file | lines | physics numbers (timing values excluded) | sha256
+The physics-number column is what tools/compare_log_numbers.py compares bit for bit.
+log                                           | lines | numbers | sha256[:16]
+-----------------------------------------------------------------------------
+e8_phase10a_m1_nonabelian_ym_dynamics.log     |    67 |     243 | 0a96d8a714244b7f
+e8_phase10a_m2_paper2_r1.log                  |   288 |    1548 | 7403f8c5c41e09e2
+e8_phase10a_m2_paper2_t3.log                  |   182 |    1107 | 7f0c9441b8e229c0
+e8_phase10a_m2_paper2_t3_finitesize.log       |   369 |    2186 | 254307edaded7e57
+e8_phase10a_m2_paper2_t3_scale.log            |   195 |    1168 | a0dc2e5ef66b9e8e
+e8_phase10a_m2_paper2_t3_seedscatter.log      |   195 |    1168 | 992e8e52a25defeb
+e8_phase10b_m2_electroweak_higgs_e8.log       |    52 |     200 | edb60bd4cd72e744
+e8_phase7_2_common_lightcone.log              |    79 |     416 | fa2aa4a14461c46f
+e8_phase9a_m1_domain_wall_chiral_fermions.log |   313 |    1144 | f965e996c040999a
+e8_phase9a_m2_paper2_t1.log                   |   171 |     659 | 3826cfa82378b7d5
+e8_phase9b_m3_lattice_aps_index.log           |    31 |      86 | ae8c3ee850ecab06
+e8_phase9b_m3_quasicrystal_aps_index.log      |    72 |     245 | c7c97a8f2070e0d3
+paper2_r2_offorigin_pulling.log               |   659 |    2550 | 9a2dd028c25eab56
+paper2_r3_ylm_spectrum.log                    |   288 |    1162 | e0c0c6422182d809
+paper2_r4_geometry_audit.log                  |    84 |     299 | 419a7f088b74d9a2
+paper2_r5_20seeds_windows.log                 |   273 |    1607 | cdff4aa9e9ed2aa2
+paper2_r6_global_pull.log                     |   720 |    2760 | ec64b69b2ca91921
+paper2_r6_massive_higgs_ylm.log               |   336 |    1365 | c8dc5804d6d79d25
+paper2_r7_window_offorigin.log                |    89 |     401 | 280ab7641abb38d0
+phase1_e8_planck_mvp.log                      |   173 |     700 | 53d67d56efbe8179
+-----------------------------------------------------------------------------
+TOTAL                                         |       |   21014 |
+
+Engine compile status: all nine compile with rustc -O, zero external crates, zero
+errors. Three of them (9B-m3 v2, 10A-m1, 10B-m2) are re-run and re-compared against
+these logs in CI on every push; that whole CI job takes under 20 seconds.
+
+Lean 4: lake build completes 6386 jobs with exit code 0, zero warnings, zero sorry,
+zero native_decide. 110 of 110 theorems audited, every dependency inside
+{propext, Classical.choice, Quot.sound}.

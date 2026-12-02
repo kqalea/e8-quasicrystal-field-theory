@@ -1,0 +1,787 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+% 長檔名在 \path{} 裡預設不會斷行，會把行推出邊界（v2 實測最多 39pt）。
+% 允許在 _ . - / = 之後斷行，並給 TeX 額外伸縮空間吸收含長路徑的密集段落。
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\-\do\/\do\=}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\usepackage{xcolor}
+\usepackage{cite}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\newcommand{\Zphi}{\mathbb{Z}[\phi]}
+\newcommand{\Ih}{I_h}
+\newcommand{\Oh}{O_h}
+\newcommand{\Kfour}{K_4}
+\newcommand{\ctilde}{\tilde{c}_4}
+\newcommand{\aeff}{a_{\mathrm{eff}}}
+\newcommand{\wperp}{w_\perp}
+\newcommand{\Eperp}{E_\perp}
+\newcommand{\Epar}{\mathcal{M}_\parallel}
+\newcommand{\siglin}{\sigma_{\mathrm{lin}}}
+\newcommand{\sigcorn}{\sigma_{\mathrm{Corn}}}
+\newcommand{\sigfour}{\sigma_{4\mathrm{p}}}
+\newcommand{\tauint}{\tau_{\mathrm{int}}}
+\newcommand{\IndAPS}{\mathrm{Ind}_{\mathrm{APS}}}
+
+\title{\textbf{Lattice Field Theory on Three-Dimensional $E_8 \to H_3$ Icosahedral Quasicrystals: Real-Time Gauge--Higgs--Fermion Dynamics, $\ell = 4$ Isotropy Audits, and Non-Periodic Regulator Trade-offs}}
+
+\author{
+Yen-Fu Chen\thanks{Corresponding author: \texttt{dev@jecision.com}. ORCID: \texttt{0009-0007-5349-6846}.} \\
+\textit{Jecision Co., Ltd.}
+}
+
+\date{December 1, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In three spatial dimensions, crystallographic restriction forbids any periodic lattice from possessing a spherical $5$-design point group; while Symanzik-tuned couplings can cancel tree-level $\ell = 4$ artifacts on cubic lattices ($\mathbb{Z}^3$, symmetry $\Oh$), untuned cubic discretizations break $SO(3)$ at $\ell = 4$ ($O(k^2)$ dispersion anisotropy and cubic stepping in static potentials). Three-dimensional icosahedral quasicrystals obtained by cut-and-project from $D_6 \subset E_8$ over $\Zphi$ carry the non-crystallographic icosahedral group $\Ih$ (a spherical $5$-design), shifting leading rotational breaking to $\ell = 6$. While four-dimensional periodic $F_4$/16-cell honeycombs already eliminate $\ell = 4$ in Euclidean space while preserving translational invariance, $E_8 \to H_3$ quasicrystals provide a deterministic non-periodic regulator uniquely suited to $3\mathrm{D}$ spatial real-time Hamiltonian, domain-wall, and Regge formulations. We present a self-contained Rust suite of nine discrete-exterior-calculus (DEC) and Regge engines---with strictly positive Hodge stars ($\star_0, \star_1, \star_2 > 0$) and auxiliary Lean~4 formalizations of known algebraic identities---hosting scalar, domain-wall Weyl fermion, $U(1)$, $SU(2)$, $SU(3)$, Higgs, and linearized spin-2 fields with gauge groups and Higgs potentials explicitly assigned to links and vertices. Across $1{,}024$ uniform Fibonacci directions on $S^2$, $A_4(E_8)$ is consistent with zero at the $10^{-11}\text{--}10^{-9}$ quadrature floor, and total dispersion anisotropy is reduced by $4.0\times 10^2\text{--}5.2\times 10^3\times$ (geometric mean $1.22\times 10^3\times$) for both massless ($s=0$) and massive Higgs ($M_H=0.70$) scalars, with leading anisotropy shifting from $\ell = 4$, $O(k^{2.004})$ on $\mathbb{Z}^3$ to $\ell = 6$, $O(k^{3.999})$ on $E_8 \to H_3$ ($O(k^{3.338})$ vs.~$O(k^{5.333})$ at $M_H=0.70$). On a single four-gate primal--dual complex (verified under four global vertex orderings, $v_2(0) \in [0.9930, 1.0029]$), all four spins share an infrared light cone within $0.81\%\text{--}1.36\%$ across five $k \to 0$ schemes, and non-periodic $2\mathrm{D}$ $A_4 \subset E_8 \to H_2$ patches reproduce $\IndAPS(Q) = Q$ ($Q = 0\text{--}4$). Real-time $SU(2)/SU(3)$ Yang--Mills and tree-level gauge-fixed $SU(2)_L \times U(1)_Y + \text{Higgs}$ evolutions measure live $f_{462}/f_{123} = 0.50000$, $M_\gamma = 0.000000$, and custodial $\rho = 0.999997$. In pure-gauge $3+1\mathrm{D}$ Euclidean Monte Carlo ($E_8^{(3\mathrm{D})} \times S^1_\tau$, $\tauint = 0.37\text{--}2.57$), $20$-seed calibrations on both lattices confirm jackknife error accuracy ($\mathrm{SD}/\mathrm{JK} = 0.88\text{--}1.02\times$ on $\ctilde$) and statistically vanishing $\ctilde$ on $E_8$ across origin-centered, off-origin Copernican, and $20$-seed ensembles ($+0.0017 \pm 0.0021$ SEM vs.~$-0.1431 \pm 0.0044$ on matched-$\sigma a^2$ $\mathbb{Z}^3$), giving conservative $95\%$~CL suppression lower bounds of $>2.7\times$ ($V=525$) and $>5.0\times$ ($V=1{,}065$) in the baseline radial window ($>1.5\times$ across the worst-case fit-window and normalization envelope; $>4.9\times$ single-seed and $>22\times$ $20$-seed ensemble mean), while explicitly isolating the aperiodic trade-off of microscopic single-site self-energy variance ($\mathrm{std}(\delta c) = 0.00772$, $r = -0.9053$ with $\sum\star_1$).
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Discretizing relativistic quantum field theories on regular hyper-cubic lattices $\mathbb{Z}^d$ provides a gauge-invariant, non-perturbative regulator~\cite{Wilson1974} with exact translational invariance, a Brillouin zone, and Osterwalder--Schrader reflection positivity, but explicitly breaks $SO(3)$ rotational invariance down to the octahedral group $\Oh$ at fourth order in spherical harmonics ($\ell = 4$, spanned by the cubic harmonic $\Kfour(\hat{\mathbf{u}}) = u_x^4 + u_y^4 + u_z^4 - \frac{3}{5}$). In lattice gauge theory, this breaking manifests as off-axis versus on-axis stepping in the static potential $V(\mathbf{r})$~\cite{LangRebbi1982,Sommer1994} and as $O(a^2 k^2)$ directional dispersion anisotropy.
+
+\paragraph{Positioning relative to periodic 4D lattices and improved actions.}
+Eliminating $\ell = 4$ breaking is \emph{not} unique to quasicrystals in four Euclidean dimensions. In $4\mathrm{D}$, the periodic body-centered-hypercubic (BCH / $D_4$ / $F_4$ / 16-cell honeycomb) lattice has a 24-cell nearest-neighbor shell forming a spherical $5$-design (and a $7$-design over two shells) while retaining exact translational invariance, a Brillouin zone, Symanzik expansion, and reflection positivity; its superior rotational and scaling properties in pure gauge theory and quenched QCD have been established by Celmaster and Moriarty~\cite{CelmasterMoriarty1986} and recently demonstrated comprehensively by Katz and Nogradi~\cite{KatzNogradi2026}. Likewise, Symanzik-improved cubic actions~\cite{Symanzik1983} cancel $\ell = 4$ artifacts at tree level without sacrificing translational invariance.
+
+In \emph{three spatial dimensions}, however, the crystallographic restriction theorem forbids any periodic lattice from possessing a spherical $5$-design point group: every $3\mathrm{D}$ Bravais lattice has point symmetry at most $\Oh$ (or $D_{6h}$), which breaks $SO(3)$ at $\ell \le 4$ unless couplings are tuned. Random Voronoi--Delaunay lattices~\cite{ChristFriedbergLee1982,FriedbergLee1984} restore statistical isotropy only after ensemble averaging. Three-dimensional icosahedral quasicrystals obtained by cut-and-project from $D_6 \subset E_8$ over $\Zphi$ onto $H_3$~\cite{Elser1985,KatzDuneau1986,Senechal1995,BaakeGrimm2013} occupy a distinct deterministic niche: their long-range orientational order is governed by the 120-element Coxeter group $\Ih = A_5 \times \mathbb{Z}_2$, a spherical $5$-design that forbids $\ell = 1, 2, 3, 4$ anisotropy and pushes leading rotational breaking to $\ell = 6$. Recent work has advanced discrete exterior calculus (DEC)~\cite{Hirani2003,Desbrun2005}, irregular simplicial field theories~\cite{Brower2016,Brower2020}, and theoretical frameworks for rotationally invariant geometric regulators~\cite{Gantumur2026}. The specific scientific question addressed here is therefore: \emph{can a single deterministic $3\mathrm{D}$ $E_8 \to H_3$ primal--dual DEC/Regge complex serve as a clean, well-conditioned non-periodic regulator for real-time multi-spin, non-Abelian gauge--Higgs, domain-wall fermion, and topological-index calculations, and what exact isotropy gains and microscopic trade-offs arise when it is extended to $3+1\mathrm{D}$ non-perturbative gauge simulations?}
+
+\paragraph{Scope and explicit non-claims.}
+To avoid any conflation with speculative unified theories based on $E_8$ representation theory~\cite{DistlerGaribaldi2010}, we state our boundaries explicitly:
+\begin{itemize}
+    \item \textbf{Hosted, not derived, gauge groups}: All gauge groups ($U(1)$, $SU(2)$, $SU(3)$, $SU(2)_L \times U(1)_Y$) and Higgs potentials are \emph{explicitly assigned} to links and vertices of the $E_8 \to H_3$ complex. As a standard root-lattice fact (formalized in Appendix~\ref{app:lean4}), $D_6^\perp \cap \Lambda_{E_8} = D_2$ has only four minimal roots, mathematically precluding an internal $SU(3)_c$ inside the complement of the same $E_8$ spatial slice.
+    \item \textbf{3D real-time niche vs.~4D Euclidean benchmarks}: For practical $4\mathrm{D}$ Euclidean lattice QCD, periodic 16-cell honeycombs~\cite{KatzNogradi2026} and Symanzik-improved cubic actions retain major advantages (translational symmetry, reflection positivity, and continuum power counting). Our $3+1\mathrm{D}$ Euclidean Monte Carlo section ($E_8^{(3\mathrm{D})} \times S^1_\tau$) is a strong-coupling, finite-volume, finite-temperature pure-gauge stress test of the \emph{same} $3\mathrm{D}$ spatial quasicrystal complex against bare Wilson $\mathbb{Z}^3$, not a claim of superiority over $4\mathrm{D}$ $F_4$ or continuum-limit scaling.
+    \item \textbf{Finite-spacing computational study}: Because a quasicrystal has no Brillouin zone and a dense rank-6 Fourier module, standard Reisz power counting and Osterwalder--Schrader reflection positivity are not established here (compare the dynamical-regulator analysis of Ref.~\cite{Gantumur2026}); we do not perform an $a \to 0$ continuum extrapolation.
+    \item \textbf{Separated fermion/electroweak sectors and tree-level Higgs background}: Domain-wall Weyl fermions ($s = 1/2$) and real-time $SU(2)_L \times U(1)_Y + \Phi$ bosons are tested separately; coupling chiral $SU(2)_L$ links to a single wall without mirror doubling (symmetric mass generation~\cite{WangWen2019}) remains open. In the real-time electroweak test, mass gaps are evaluated via tree-level perturbations around a gauge-fixed classical Higgs background (respecting Elitzur's theorem in finite-volume path integrals).
+\end{itemize}
+
+Within this clearly defined scope, our main contributions are:
+\begin{enumerate}
+    \item \textbf{Well-conditioned, strictly positive primal--dual DEC/Regge complex}: Across all $E_8 \to H_3$ complexes, we verify zero non-positive Hodge weights ($\star_0, \star_1, \star_2 > 0$; condition numbers $2.40$, $25.4$, $11.1$), exact $d_1 d_0 = 0$, machine-precision Voronoi closure ($\sim 10^{-15}$), dual-complex Euler verification ($\chi = 1$ independently on both the polytopal and pulling-subdivided simplicial complexes), and four hard primal-complex gates across four global vertex orderings, while explaining finite-patch $E/V$ and $\aeff$ variations quantitatively via boundary-shell coordination truncation.
+    \item \textbf{1,024-direction $Y_{\ell m}$ dispersion spectrum for massless and massive scalars}: Replacing hand-picked directions with $1{,}024$ quasi-uniform Fibonacci directions on $S^2$ confirms that $A_4(E_8)$ is consistent with zero at the $10^{-11}\text{--}10^{-9}$ quadrature-leakage floor, reducing total dispersion anisotropy by $4.0\times 10^2\text{--}5.2\times 10^3\times$ (geometric mean $1.22\times 10^3\times$) for both massless ($s=0$) and massive Higgs ($M_H = 0.70$) scalars while shifting the leading harmonic from $\ell = 4$, $O(k^{2.004})$ on $\mathbb{Z}^3$ to $\ell = 6$, $O(k^{3.999})$ on $E_8 \to H_3$ ($O(k^{3.338})$ vs.~$O(k^{5.333})$ under mass dilution at $M_H=0.70$).
+    \item \textbf{Four-messenger common light cone, domain-wall Weyl fermions, non-periodic APS $\eta$ index, and real-time gauge--Higgs dynamics}: On a single complex, $s = 0, 1/2, 1, 2$ share an infrared light cone within $0.81\%\text{--}1.36\%$ across five $k \to 0$ schemes (with $s = 2$ varying by $\pm 0.50\%$ across four global vertex orderings); non-periodic $2\mathrm{D}$ $A_4 \subset E_8 \to H_2$ patches reproduce exact $\IndAPS(Q) = Q$ for $Q = 0\text{--}4$; real-time $SU(2)/SU(3)$ Yang--Mills measures live three-gluon bilinear scaling ($p = 1.9999$) and $f_{462}/f_{123} = 0.50000$; and tree-level gauge-fixed $SU(2)_L \times U(1)_Y + \text{Higgs}$ dynamics yield $M_\gamma = 0.000000$, $W^\pm/Z^0/H$ gaps within $0.0056\%$, and custodial $\rho = 0.999997$.
+    \item \textbf{Pure-gauge $3+1\mathrm{D}$ confinement, 20-seed dual-lattice error calibration, off-origin $\Kfour$ audits, and fit-window envelopes}: On $E_8^{(3\mathrm{D})} \times S^1_\tau$ (Madras--Sokal $\tauint = 0.37\text{--}2.57$, $100\%$ pair coverage), $20$-seed calibrations on both $E_8$ and matched-$\sigma a^2$ $\mathbb{Z}^3$ ($\beta^*_{\mathbb{Z}^3} = 2.200$) confirm honest jackknife calibration ($\mathrm{SD}/\mathrm{JK} = 0.88\text{--}1.02\times$ on $\ctilde$; $1.23\times / 0.98\times$ on $\siglin$) under both $\siglin$ and same-fit $\sigfour$ normalizations. Demonstrating that $c_4$ is nearly orthogonal to $(V_0, \sigma, \alpha)$ ($|\rho| \le 0.055$) and null on off-origin Copernican patches ($0.05\sigma\text{--}1.90\sigma$), we report both baseline-window $95\%$~CL suppression lower bounds ($>2.7\times$ at $V=525$; $>5.0\times$ at $V=1{,}065$; $>4.9\times$ single-seed and $>22\times$ $20$-seed mean) and the conservative worst-case fit-window/normalization envelope ($>1.5\times$, reflecting a $2.87\sigma$ single-window excursion when dropping the innermost bin at $V=1{,}065$), while isolating the microscopic single-site self-energy variance ($\mathrm{std}(\delta c) = 0.00772$, $r = -0.9053$ with $\sum\star_1$).
+\end{enumerate}
+
+% ============================================================================
+\section{Algebraic Quasicrystal Geometry, Hodge-Star Positivity, and Unified Primal--Dual DEC Complex}
+\label{sec:geometry}
+% ============================================================================
+
+\subsection{Cut-and-Project from $D_6 \subset E_8$ over $\Zphi$}
+
+Three-dimensional icosahedral quasicrystal point sets are generated deterministically from the root lattice $D_6 = \{n \in \mathbb{Z}^6 : \sum_{i=1}^6 n_i \in 2\mathbb{Z}\} \subset \Lambda_{E_8}$ via the conformal orthogonal decomposition $\mathbb{R}^6 = \Epar \oplus \Eperp$~\cite{Elser1985,KatzDuneau1986}. Over $\Zphi$ ($\phi = (1+\sqrt{5})/2$, $\bar{\phi} = (1-\sqrt{5})/2$), every $n \in D_6$ maps to
+\begin{equation}
+\mathbf{x}_\parallel(n) = \frac{1}{2}
+\begin{pmatrix}
+(n_1 - n_2) + (n_5 + n_6)\phi \\
+(n_3 - n_4) + (n_1 + n_2)\phi \\
+(n_5 - n_6) + (n_3 + n_4)\phi
+\end{pmatrix},
+\qquad
+\mathbf{x}_\perp(n) = \frac{1}{2}
+\begin{pmatrix}
+(n_1 - n_2) + (n_5 + n_6)\bar{\phi} \\
+(n_3 - n_4) + (n_1 + n_2)\bar{\phi} \\
+(n_5 - n_6) + (n_3 + n_4)\bar{\phi}
+\end{pmatrix},
+\label{eq:d6_cut_project}
+\end{equation}
+whose parallel projection matrix obeys $P_\parallel P_\parallel^{\mathsf{T}} = \frac{1+\phi^2}{2}I_3$ (strictly conformal, introducing zero artificial anisotropy). Retaining all sites with $|\mathbf{x}_\perp(n)| \le \wperp$ inside a physical sphere $|\mathbf{x}_\parallel(n) - \mathbf{x}_0| \le R_{\mathrm{box}}$ (centered at $\mathbf{x}_0 = \mathbf{0}$ by default, or shifted to generic off-origin Copernican centers $\mathbf{x}_0 \neq \mathbf{0}$ in Section~\ref{sec:confinement_k4}), coordinates are rescaled by the asymptotic mean spacing $a_{\mathrm{raw}} = \rho_{\mathrm{raw}}^{-1/3}$ with $\rho_{\mathrm{raw}} = \frac{16\pi}{15\sqrt{5}}\wperp^3$, giving $\aeff = \langle V_v \rangle^{1/3} \approx 1.00$ to match unit-density $\mathbb{Z}^3$ controls ($a = 1.00000$).
+
+An independent probe (\texttt{tools/eperp\_geometry\_probe.rs}) verifies across $\wperp \in [0.60, 1.00]$ (baseline $\wperp = 0.80$) that the internal acceptance window $\mathcal{W}_\perp$ has strictly isotropic second moments (anisotropy $0.000\%$). Evaluating the fourth-order cubic harmonic
+\begin{equation}
+\Kfour(\hat{\mathbf{u}}) \equiv u_x^4 + u_y^4 + u_z^4 - \frac{3}{5}
+\label{eq:k4_def}
+\end{equation}
+on the regular icosahedron (\texttt{tools/k4\_icosahedron\_probe.py}) gives $\Kfour \equiv 0$ pointwise on all 12 vertices ($\max|\Kfour| = 1.11\times 10^{-16}$) and orbit-averaged $\langle\Kfour\rangle \equiv 0$ on the 30 edge midpoints and 20 face centers, whereas the regular cube ($\Oh$) takes $+\frac{2}{5}$ (6 face centers), $-\frac{1}{10}$ (12 edge midpoints), and $-\frac{4}{15}$ (8 vertices)---a peak-to-valley gap of $\frac{2}{3}$. As a standard sublattice fact (formalized in Appendix~\ref{app:lean4}), fixing $D_6 \subset E_8$ leaves $D_6^\perp \cap \Lambda_{E_8} = D_2$ (4 roots $< 6$ roots of $A_2$), so $SU(3)_c$ cannot reside in the single-$E_8$ orthogonal complement and all gauge groups below are assigned explicitly to links.
+
+\subsection{Unified Primal--Dual DEC Complex, Dual-Complex Euler Audit, and Hodge-Star Positivity}
+
+From a single $E_8 \to H_3$ point cloud, we construct the circumcentric Voronoi dual complex $\mathcal{T}^*$ via exact $3\mathrm{D}$ half-space clipping (zero external meshing libraries), defining $\star_0(v) = V_v$, $\star_1(e) = A_e/\ell_e$, and $\star_2(f) = \ell_f^*/A_f$ on planar co-circular Delaunay $2$-cells $f$. Because co-spherical primal $3$-cells (Voronoi vertices of valence $> 4$, $1{,}780$ on $E_8$ and $1{,}256$ cubes on $\mathbb{Z}^3$) are polytopes rather than tetrahedra, the mesh naturally defines \emph{two} cell complexes on the identical vertex set $V$:
+\begin{enumerate}
+    \item The \textbf{polytopal Delaunay complex} $(V, E_{\mathrm{poly}}, F_{\mathrm{poly}}, T_{\mathrm{poly}})$ used directly by $0$-form, $1$-form, and $2$-form DEC operators, where $T_{\mathrm{poly}}$ counts all empty-sphere interior Voronoi vertices (both valence $= 4$ tetrahedra and valence $> 4$ co-spherical polyhedra).
+    \item The \textbf{simplicial complex} $(V, E_{\mathrm{tet}}, F_{\mathrm{tet}}, T_{\mathrm{tet}})$ obtained by pulling triangulation using a single global vertex ordering on both $2$-faces and $3$-cells, used by the $s = 2$ Regge operator.
+\end{enumerate}
+Table~\ref{tab:complex_summary} reports both complexes explicitly so that Euler characteristic $\chi = V - E + F - T \equiv 1$ can be verified directly from the table for both polytopal ($1{,}727 - 7{,}290 + 8{,}404 - 2{,}840 = 1$ on $E_8$; $1{,}743 - 4{,}698 + 4{,}212 - 1{,}256 = 1$ on $\mathbb{Z}^3$) and simplicial ($1{,}727 - 10{,}434 + 16{,}696 - 7{,}988 = 1$ on $E_8$; $1{,}743 - 10{,}166 + 15{,}960 - 7{,}536 = 1$ on $\mathbb{Z}^3$) subdivisions. Every simplicial complex additionally enforces Gate~2 (zero non-manifold faces), Gate~3 (zero volume deficit), and Gate~4 (flat interior dihedral deficit $< 10^{-13}$; achieved: $1.78\times 10^{-15}$).
+
+\begin{table}[t]
+\centering
+\caption{Complete geometry and parameter inventory across all nine Rust engines of this study. For \texttt{9A-m2}, both the polytopal DEC complex $(V, E_{\mathrm{poly}}, F_{\mathrm{poly}}, T_{\mathrm{poly}})$ and the pulling-subdivided simplicial Regge complex $(V, E_{\mathrm{tet}}, F_{\mathrm{tet}}, T_{\mathrm{tet}})$ are listed separately so $\chi = V - E + F - T = 1$ is directly verifiable on both. In \texttt{9A-m1}, Audit~9A-1c scans $r_{\mathrm{int}} = 3.5, 4.5$, while Audit~9A-3c uses $V_{\mathrm{int}} = 1{,}215$, $N_s = 20$, $4$ spinors ($\dim = 97{,}200$; $97{,}040$ on $\mathbb{Z}^3$) with $R_{\mathrm{core}} = 2.0$ and deep-interior $k=0$ wall-mode check at $r \le 4.5$. In \texttt{1.6}, the $21.6\times$ high-$k$ isotropy benchmark is evaluated at matched dimensionless $k_0 \aeff = 1.25$ against matched-density $\mathbb{Z}^3$ ($a = 0.5789$).}
+\label{tab:complex_summary}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Tag & Role / Complex & $\wperp$ & $R_{\mathrm{box}}/R_{\mathrm{int}}/R_{\mathrm{core}}$ & $V$ ($V_{\mathrm{deep}}$) & $E$ & $F$ & $T$ & $\aeff$ & Closure & Key Gate / Metric \\
+\midrule
+\texttt{1.6} & Baseline 3D DEC ($E_8$) & --- & $R=7.247$ (ball) & $8{,}107$ ($2{,}225$) & $\langle\deg\rangle 9.9$ & --- & --- & $0.5815$ & $3.3\times 10^{-15}$ & $21.6\times$ at $k_0\aeff=1.25$ \\
+\texttt{7.2} & Scalar/Maxwell ($E_8$) & $0.80$ & $12.2 / 9.6 / 2.0$ & $3{,}647$ & $16{,}110$ & $22{,}196$ & --- & $\approx 1.00$ & $3.2\times 10^{-16}$ & Gauss $1.22\times 10^{-15}$ \\
+\texttt{9A-m1} & DW Weyl 9A-3c ($E_8$) & $0.80$ & $8.4 / 6.6 / 2.0$ & $1{,}215$ & --- & --- & --- & $\approx 1.00$ & $1.5\times 10^{-15}$ & $N_s=20$, dim $=97{,}200$ \\
+\midrule
+\texttt{9A-m2} & $E_8$ polytopal (DEC) & $0.80$ & $9.2 / 7.4 / 3.5$ & $1{,}727$ ($1{,}125$) & $7{,}290$ & $8{,}404$ & $2{,}840$ & $\approx 1.00$ & $3.3\times 10^{-15}$ & $\chi_{\mathrm{poly}} = 1$; $d_1 d_0=0$ \\
+\texttt{9A-m2} & $E_8$ simplicial (Regge) & $0.80$ & $9.2 / 7.4 / 3.5$ & $1{,}727$ ($1{,}125$) & $10{,}434$ & $16{,}696$ & $7{,}988$ & $\approx 1.00$ & $3.3\times 10^{-15}$ & $\chi_{\mathrm{tet}} = 1$; 4 gates \\
+\texttt{9A-m2} & $\mathbb{Z}^3$ polytopal (DEC) & --- & $9.2 / 7.4 / 3.5$ & $1{,}743$ ($1{,}213$) & $4{,}698$ & $4{,}212$ & $1{,}256$ & $1.00000$ & $0.0$ & $\chi_{\mathrm{poly}} = 1$ (cubes) \\
+\texttt{9A-m2} & $\mathbb{Z}^3$ simplicial (Regge) & --- & $9.2 / 7.4 / 3.5$ & $1{,}743$ ($1{,}213$) & $10{,}166$ & $15{,}960$ & $7{,}536$ & $1.00000$ & $0.0$ & $\chi_{\mathrm{tet}} = 1$; 4 gates \\
+\midrule
+\texttt{9B-m3} & 2D APS $\eta$ ($A_4 \to H_2$) & $1.05$ & $10.5 / 7.2 / 4.5$ & $161$ & --- & --- & --- & $1.00039$ & $1.3\times 10^{-16}$ & Origin \& $(0.37, 0.53)$ \\
+\texttt{9B-m3} & 2D ctrl ($14^2$ \& $\mathbb{Z}^2$ DEC) & --- & $10.5 / 7.2 / 4.5$ & $196$ / $161$ & --- & --- & --- & $1.00000$ & $0.0$ & Exact $\IndAPS(Q) = Q$ \\
+\texttt{10A-m1} & Real-time YM ($E_8$) & $0.80$ & $9.4 / 7.2 / 2.0$ & $1{,}655$ ($1{,}005$) & $6{,}810$ & $9{,}664$ & --- & $0.98504$ & $5.2\times 10^{-15}$ & Dual closure $3.2\times 10^{-16}$ \\
+\texttt{10A-m2} & 3+1D MC ($E_8$, $V_{525}$) & $0.80$ & $6.8 / 4.8 / 3.1$ & $525$ & $2{,}220$ & $2{,}572$ & --- & $1.00808$ & $2.2\times 10^{-15}$ & $N_\tau=4,6$; $\star>0$ \\
+\texttt{10A-m2} & Large Vol. ($E_8$, $V_{1065}$) & $0.80$ & $8.78 / 6.20 / 3.1$ & $1{,}065$ & $4{,}140$ & $4{,}504$ & --- & $0.98838$ & $4.1\times 10^{-15}$ & $N_\tau=4$; $\star>0$ \\
+\texttt{10A-m2} & Off-origin ($E_8$, S1 / S2) & $0.80$ & $6.8 / 4.8 / 3.1$ & $444$ / $451$ & $1{,}847$ / $1{,}808$ & $2{,}097$ / $2{,}016$ & --- & $1.016/1.010$ & $\le 3.7\times 10^{-15}$ & Copernican shifts \\
+\texttt{10A-m2} & Controls ($\mathbb{Z}^3$, $V_{461/1021}$) & --- & $6.8/4.8$ \& $8.78/6.2$ & $461$ / $1{,}021$ & $1{,}176$ / $2{,}700$ & $996$ / $2{,}376$ & --- & $1.00000$ & $0.0$ & $\star_0=\star_1=\star_2\equiv 1$ \\
+\texttt{10B-m2} & Electroweak ($E_8$) & $0.80$ & $10.2 / 8.0 / 2.0$ & $2{,}357$ ($1{,}647$) & $9{,}960$ & $11{,}284$ & --- & $0.98467$ & $5.2\times 10^{-15}$ & Closed-face boundary \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{DEC Hodge-star positivity and boundary-truncation audit.}
+Because circumcentric DEC on non-well-centered meshes can in principle yield negative or near-zero Hodge weights even when all tetrahedral volumes are positive, Table~\ref{tab:hodge_audit} audits $\star_0, \star_1, \star_2$ on both the $V = 525$ and $V = 1{,}065$ $E_8 \to H_3$ complexes and their $\mathbb{Z}^3$ controls. Every Hodge weight is strictly positive (\texttt{n\_nonpos = 0} across all $5{,}317$ and $9{,}709$ cells/edges/faces) with mild condition numbers ($\kappa(\star_0) = 2.40\text{--}2.46$, $\kappa(\star_1) = 25.4$, $\kappa(\star_2) = 11.1$), rigorously certifying positive semi-definiteness of $L_0$ and $L_1 = d_1^{\mathsf{T}}\star_2 d_1$. On $\mathbb{Z}^3$, all three stars equal $1.0000$ identically, confirming exact DEC assembly.
+
+Table~\ref{tab:hodge_audit} also resolves why $E/V$ shifts from $4.229$ ($V=525$) to $3.887$ ($V=1{,}065$) and $\aeff$ shifts from $1.0081$ to $0.9884$ at \emph{identical} $\wperp = 0.80$: in the deep interior ($r \le R_{\mathrm{int}} - 1.5$), the polytopal Delaunay graph degree (prior to co-spherical cell subdivision) averages $\langle\deg_{\mathrm{poly}}\rangle = 9.699$ ($V=525$) and $10.160$ ($V=1{,}065$) with $\langle V_v\rangle = 1.0675$ and $1.1016$, whereas in the outer truncated shell ($R_{\mathrm{int}} - 1.5 < r \le R_{\mathrm{int}}$), boundary clipping lowers $\langle\deg_{\mathrm{poly}}\rangle$ to $8.036$ ($V=525$) and $6.478$ ($V=1{,}065$) while radial shell-packing oscillations of the aperiodic cut shift boundary $\langle V_v\rangle$ from $1.0098$ to $0.8916$ (consistent identically with $(133\times 9.699 + 392\times 8.036)/525 = 8.457 = 2E/V$ and $(375\times 10.160 + 690\times 6.478)/1{,}065 = 7.775 = 2E/V$). Thus the $E/V$ and $\aeff$ shifts are benign finite-patch spherical-truncation effects rather than a mesh defect or window change.
+
+\begin{table}[t]
+\centering
+\caption{DEC Hodge-star positivity, conditioning, and deep-vs.-boundary polytopal Delaunay graph degree $\langle\deg_{\mathrm{poly}}\rangle$ audit (\texttt{10A-m2}, identical $\wperp = 0.80$). Zero non-positive weights occur on every complex.}
+\label{tab:hodge_audit}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Complex ($R_{\mathrm{int}}$, $V$) & Hodge Star & Count & $n_{\le 0}$ & $\min$ & median & $\max$ & $\max/\min$ & Deep / Boundary $\langle\deg_{\mathrm{poly}}\rangle$ ($\langle V_v\rangle$) \\
+\midrule
+\multirow{3}{*}{$E_8 \to H_3$ ($4.8$, $525$)}
+ & $\star_0$ & $525$   & $\mathbf{0}$ & $0.8004$  & $0.9800$ & $1.9182$ & $2.40$ & Deep ($n=133$): $9.699$ ($1.0675$) \\
+ & $\star_1$ & $2{,}220$ & $\mathbf{0}$ & $0.07073$ & $0.5992$ & $1.7976$ & $25.4$ & Bnd. ($n=392$): $8.036$ ($1.0098$) \\
+ & $\star_2$ & $2{,}572$ & $\mathbf{0}$ & $0.3187$  & $0.8345$ & $3.5348$ & $11.1$ & $E/V = 4.2286$, $\aeff = 1.0081$ \\
+\midrule
+\multirow{3}{*}{$E_8 \to H_3$ ($6.2$, $1{,}065$)}
+ & $\star_0$ & $1{,}065$ & $\mathbf{0}$ & $0.7793$  & $0.9480$ & $1.9182$ & $2.46$ & Deep ($n=375$): $10.160$ ($1.1016$) \\
+ & $\star_1$ & $4{,}140$ & $\mathbf{0}$ & $0.07073$ & $0.7407$ & $1.7976$ & $25.4$ & Bnd. ($n=690$): $6.478$ ($0.8916$) \\
+ & $\star_2$ & $4{,}504$ & $\mathbf{0}$ & $0.3187$  & $0.9770$ & $3.5348$ & $11.1$ & $E/V = 3.8873$, $\aeff = 0.9884$ \\
+\midrule
+$\mathbb{Z}^3$ ($4.8 / 6.2$, $461/1{,}021$) & $\star_0, \star_1, \star_2$ & all & $\mathbf{0}$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.00$ & Deep: $6.000$ ($1.0000$); Bnd.: $4.68 / 4.70$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fig1_geometry_k4.pdf}
+\caption{Geometric comparison of the $E_8 \to H_3$ icosahedral quasicrystal and matched-density $\mathbb{Z}^3$ control. (a) Per-bin mean $\langle\Kfour\rangle \pm \mathrm{SE}$ over core pair separations $r \in [1.30, 3.52]$ ($4{,}647$ total core pairs on $E_8$, $4{,}497$ non-adjacent; $4{,}125$ non-adjacent on $\mathbb{Z}^3$), contrasting the discrete $\Oh$ excursions of $\mathbb{Z}^3$ against exact $\langle\Kfour\rangle = 0$ on every origin-centered $E_8 \to H_3$ radial shell. (b) Symmetry-orbit $\Kfour$ averages for the cube ($\Oh$: 6 face centers $+0.400$, 12 edge midpoints $-0.100$, 8 vertices $-0.267$; gap $\frac{2}{3}$) versus the icosahedron ($\Ih$: $\Kfour \equiv 0$ pointwise on all 12 vertices, and orbit-averaged $\langle\Kfour\rangle \equiv 0$ on the 30 edge midpoints and 20 face centers).}
+\label{fig:geometry_k4}
+\end{figure}
+
+% ============================================================================
+\section{1,024-Direction $Y_{\ell m}$ Dispersion Spectrum, Four-Messenger Light Cone, Domain-Wall Fermions, and Non-Periodic APS $\eta$ Index}
+\label{sec:fermions_lightcone}
+% ============================================================================
+
+\subsection{Spherical-Harmonic $Y_{\ell m}$ Anisotropy Spectrum for Massless and Massive Scalars}
+
+Five hand-selected propagation directions cannot distinguish genuine $\Ih$ $5$-design protection ($\ell = 4$ forbidden, $\ell = 6$ leading at $O(k^4)$) from lucky axis selection. To provide a decisive, basis-independent test, we sample $N = 1{,}024$ quasi-uniform Fibonacci directions $\{\hat{\mathbf{k}}_i\}$ on $S^2$ at four momenta $k_0 \in \{0.25, 0.45, 0.70, 0.90\}$ on the unified \texttt{9A-m2} $E_8 \to H_3$ and $\mathbb{Z}^3$ complexes, and decompose the fractional dispersion fluctuation $f_i \equiv X(\hat{\mathbf{k}}_i)/\bar{X} - 1$ (with $X = v$ for the massless $s=0$ scalar and $X = \omega = \sqrt{M_H^2 + \lambda_0}$ for the massive Higgs scalar at $M_H = 0.70$; note that $v_{\mathrm{eff}} = \sqrt{\omega^2 - M_H^2}/k_0$ is algebraically identical to the massless case, whereas physical $\omega/k_0$ exposes mass dilution of lattice anisotropy) via pairwise Legendre projection:
+\begin{equation}
+A_\ell^2 \equiv \frac{1}{4\pi}\sum_{m=-\ell}^{\ell} |a_{\ell m}|^2 = \frac{2\ell + 1}{N^2}\sum_{i,j=1}^{N} f_i f_j P_\ell\!\left(\hat{\mathbf{k}}_i \cdot \hat{\mathbf{k}}_j\right),
+\qquad
+\sigma_{\mathrm{tot}} \equiv \sqrt{\frac{1}{N}\sum_{i=1}^N f_i^2}.
+\label{eq:ylm_proj}
+\end{equation}
+Analytic quadrature self-checks with zonal $f = P_4(\hat{\mathbf{k}}\cdot\hat{\mathbf{z}})$ and $f = P_6(\hat{\mathbf{k}}\cdot\hat{\mathbf{z}})$ recover exact $A_4 = 1/3$ ($-0.0028\%$) and $A_6 = 1/\sqrt{13}$ ($-0.0085\%$) while establishing a worst-case zonal quadrature cross-talk bound of $0.22\%\text{--}0.27\%$.
+
+\begin{table}[t]
+\centering
+\caption{1,024-direction Fibonacci spherical-harmonic anisotropy spectrum $A_\ell$ and total RMS $\sigma_{\mathrm{tot}}$ for the massless $s = 0$ DEC scalar and massive Higgs scalar ($M_H = 0.70$, physical dispersion $\omega = \sqrt{M_H^2 + \lambda_0}$) on $\mathbb{Z}^3$ versus $E_8 \to H_3$ (\texttt{9A-m2}). Parseval completeness holds to $\sum_{\ell=2,4,6,8} A_\ell^2/\sigma_{\mathrm{tot}}^2 \ge 0.999988$. Because $A_4(E_8)/A_6(E_8) = 2.080\times 10^{-4}$ is strictly constant across all $k_0$, $A_4(E_8)$ is indistinguishable from zero at our quadrature resolution.}
+\label{tab:ylm_spectrum}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+$k_0$ & Lattice & $\sigma_{\mathrm{tot}}$ [\%] & $A_2$ & $A_4$ & $A_6$ & $A_8$ & Dom.~$\ell$ & Total Ratio $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8)$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Massless $s = 0$ DEC scalar ($v = \sqrt{\lambda_0}/k_0$)}: $\mathbb{Z}^3$ slope $\mathbf{p = 2.004}$ ($A_4/k_0^2$ flat to $0.277\%$); $E_8$ slope $\mathbf{p = 3.999}$} \\
+$0.25$ & $\mathbb{Z}^3$ & $4.548\times 10^{-2}$ & $1.166\times 10^{-7}$ & $\mathbf{4.548\times 10^{-4}}$ & $5.055\times 10^{-7}$ & $7.639\times 10^{-7}$ & $\mathbf{4}$ & \multirow{2}{*}{$\mathbf{5{,}171\times}$} \\
+$0.25$ & $E_8 \to H_3$  & $8.795\times 10^{-6}$ & $7.431\times 10^{-12}$ & $1.829\times 10^{-11}$ & $\mathbf{8.795\times 10^{-8}}$ & $4.884\times 10^{-11}$ & $\mathbf{6}$ & \\
+$0.45$ & $\mathbb{Z}^3$ & $1.475\times 10^{-1}$ & $3.782\times 10^{-7}$ & $\mathbf{1.475\times 10^{-3}}$ & $1.684\times 10^{-6}$ & $2.563\times 10^{-6}$ & $\mathbf{4}$ & \multirow{2}{*}{$\mathbf{1{,}598\times}$} \\
+$0.45$ & $E_8 \to H_3$  & $9.230\times 10^{-5}$ & $7.799\times 10^{-11}$ & $1.920\times 10^{-10}$ & $\mathbf{9.230\times 10^{-7}}$ & $5.126\times 10^{-10}$ & $\mathbf{6}$ & \\
+$0.70$ & $\mathbb{Z}^3$ & $3.576\times 10^{-1}$ & $9.175\times 10^{-7}$ & $\mathbf{3.576\times 10^{-3}}$ & $4.600\times 10^{-6}$ & $7.335\times 10^{-6}$ & $\mathbf{4}$ & \multirow{2}{*}{$\mathbf{662\times}$} \\
+$0.70$ & $E_8 \to H_3$  & $5.401\times 10^{-4}$ & $4.564\times 10^{-10}$ & $1.123\times 10^{-9}$  & $\mathbf{5.401\times 10^{-6}}$ & $2.999\times 10^{-9}$  & $\mathbf{6}$ & \\
+$0.90$ & $\mathbb{Z}^3$ & $5.924\times 10^{-1}$ & $1.521\times 10^{-6}$ & $\mathbf{5.923\times 10^{-3}}$ & $9.139\times 10^{-6}$ & $1.546\times 10^{-5}$ & $\mathbf{4}$ & \multirow{2}{*}{$\mathbf{402\times}$} \\
+$0.90$ & $E_8 \to H_3$  & $1.475\times 10^{-3}$ & $1.246\times 10^{-9}$  & $3.068\times 10^{-9}$  & $\mathbf{1.475\times 10^{-5}}$ & $8.191\times 10^{-9}$  & $\mathbf{6}$ & \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Massive Higgs scalar ($M_H = 0.70$, $\omega = \sqrt{M_H^2+\lambda_0}$)}: $\mathbb{Z}^3$ slope $\mathbf{p = 3.338}$; $E_8$ slope $\mathbf{p = 5.333}$ (mass dilution)} \\
+$0.25$ & $\mathbb{Z}^3$ / $E_8$ & $5.130\times 10^{-3}$ / $9.918\times 10^{-7}$ & $1.31\times 10^{-8}$ / $8.38\times 10^{-13}$ & $5.130\times 10^{-5}$ / $2.06\times 10^{-12}$ & $5.81\times 10^{-8}$ / $9.918\times 10^{-9}$ & $8.60\times 10^{-8}$ / $5.51\times 10^{-12}$ & $\mathbf{4 / 6}$ & $\mathbf{5{,}172\times}$ \\
+$0.45$ & $\mathbb{Z}^3$ / $E_8$ & $4.281\times 10^{-2}$ / $2.677\times 10^{-5}$ & $1.10\times 10^{-7}$ / $2.26\times 10^{-11}$ & $4.281\times 10^{-4}$ / $5.57\times 10^{-11}$ & $5.50\times 10^{-7}$ / $2.677\times 10^{-7}$ & $7.19\times 10^{-7}$ / $1.49\times 10^{-10}$ & $\mathbf{4 / 6}$ & $\mathbf{1{,}599\times}$ \\
+$0.70$ & $\mathbb{Z}^3$ / $E_8$ & $1.765\times 10^{-1}$ / $2.664\times 10^{-4}$ & $4.52\times 10^{-7}$ / $2.25\times 10^{-10}$ & $1.765\times 10^{-3}$ / $5.54\times 10^{-10}$ & $3.01\times 10^{-6}$ / $2.664\times 10^{-6}$ & $3.12\times 10^{-6}$ / $1.48\times 10^{-9}$ & $\mathbf{4 / 6}$ & $\mathbf{663\times}$ \\
+$0.90$ & $\mathbb{Z}^3$ / $E_8$ & $3.632\times 10^{-1}$ / $9.033\times 10^{-4}$ & $9.31\times 10^{-7}$ / $7.63\times 10^{-10}$ & $3.632\times 10^{-3}$ / $1.88\times 10^{-9}$ & $7.97\times 10^{-6}$ / $9.033\times 10^{-6}$ & $7.52\times 10^{-6}$ / $5.02\times 10^{-9}$ & $\mathbf{4 / 6}$ & $\mathbf{402\times}$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Geometric mean total anisotropy reduction $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8)$}: $\mathbf{1.22\times 10^3\times}$ (both massless and massive $M_H=0.70$).} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Table~\ref{tab:ylm_spectrum} and Figure~\ref{fig:ylm_spectrum} establish the exact group-theoretic signature of a $3\mathrm{D}$ spherical $5$-design:
+\begin{itemize}
+    \item On $\mathbb{Z}^3$, the $\ell = 4$ cubic harmonic captures $>99.99\%$ of the directional variance at every $k_0$ and grows quadratically ($p = 2.004$; $A_4/k_0^2$ constant to $0.277\%$).
+    \item On $E_8 \to H_3$, the ratio $A_4(E_8)/A_6(E_8) = 2.080\times 10^{-4}$ is strictly constant across all four $k_0$ (whereas a physical $\ell = 4 \propto k^2$ term over $\ell = 6 \propto k^4$ would scale as $k^{-2}$). This proves that the $10^{-11}\text{--}10^{-9}$ entries for $A_4(E_8)$ are pure finite-$N$ quadrature leakage from the $\Ih$-invariant $\ell = 6$ harmonic (smaller by $13\times$ than the worst-case $0.27\%$ zonal-$P_6$ leakage bound), so physical $A_4(E_8)$ is consistent with zero at our quadrature resolution. The practically meaningful figure of merit is therefore the \emph{total} directional RMS reduction $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8) = 402\times\text{--}5{,}171\times$ (geometric mean $1.22\times 10^3\times$), with leading surviving anisotropy at $\ell = 6$ scaling cleanly as $O(k^{3.999})$.
+    \item \textbf{Massive Higgs scalar ($M_H = 0.70$)}: Adding a tree-level Higgs mass $M_H = 0.70$ (matching Section~\ref{sec:realtime_gauge}) dilutes absolute $\omega(\hat{\mathbf{k}})$ fluctuations by $k^2/[2(M_H^2 + k^2)]$ on both lattices, steepening the effective log--log slopes by $+1.334$ ($\mathbb{Z}^3$: $p = 3.338$, $\ell = 4$; $E_8$: $p = 5.333$, $\ell = 6$) while preserving the exact $402\times\text{--}5{,}172\times$ total anisotropy reduction.
+    \item \emph{Honest boundary for $s = 1$}: Running the same $1{,}024$-direction sweep on the single-polarization Rayleigh probe \texttt{maxwell2\_velocity} still yields $\ell = 6$ dominance on $E_8$, but its branch-cut polarization gauge at $|\hat{k}_x| = 0.9$ leaks $2.8\%$ of variance outside $\ell \in \{2,4,6,8\}$ ($\sum A_\ell^2/\sigma_{\mathrm{tot}}^2 = 0.972$) and introduces a basis-induced $O(k^2)$ $\ell=2,4$ background; accordingly we quote only the polarization-free $s = 0$ and massive Higgs channels as clean symmetry benchmarks.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig_ylm_spectrum.pdf}
+\caption{1,024-direction Fibonacci spherical-harmonic anisotropy spectrum for the $s = 0$ DEC scalar on $E_8 \to H_3$ versus $\mathbb{Z}^3$. (a) Total directional RMS $\sigma_{\mathrm{tot}}(k_0)$ showing exact $O(k^2)$ scaling on $\mathbb{Z}^3$ ($p = 2.004$) versus $O(k^4)$ scaling on $E_8 \to H_3$ ($p = 3.999$), a $402\times\text{--}5{,}171\times$ total reduction. (b) Harmonic amplitudes $A_\ell$ ($\ell = 2, 4, 6, 8$) at $k_0 = 0.70$, demonstrating $\ell = 4$ dominance on $\mathbb{Z}^3$ versus $\ell = 4$ extinction below the $0.27\%$ zonal quadrature cross-talk bound (dashed) and $\ell = 6$ dominance on $E_8 \to H_3$.}
+\label{fig:ylm_spectrum}
+\end{figure}
+
+\subsection{4+1D Kaplan--Shamir Domain-Wall Weyl Fermions on $E_8 \to H_3$}
+
+On periodic $\mathbb{Z}^3$, the Nielsen--Ninomiya theorem enforces fermion doubling; engine \texttt{9A-m1} verifies explicitly in both momentum and real space (Audit~9A-1a/1b, $4^3$ periodic lattice) that naive fermions yield $8$ Brillouin-zone corners $\times 4$ spinors $= 32$ zero modes (4 right-handed + 4 left-handed, net chirality $0$). Because $E_8 \to H_3$ has no translational symmetry, the hypotheses of Nielsen--Ninomiya do not apply: our alias test (Audit~9A-1c) confirms $\min_{\Delta\mathbf{k}\neq 0}\max_x |e^{i\Delta\mathbf{k}\cdot\mathbf{x}} - 1| = 1.997$ (vs.~$2.9\times 10^{-15}$ on $\mathbb{Z}^3$), proving that symmetry-protected corner doubling cannot occur structurally. However, \texttt{9A-m1} candidly demonstrates that an open aperiodic naive DEC Dirac patch still suffers accidental ultraviolet spurious near-zero modes ($\langle k^2\rangle/(\pi/R)^2 = 10.72$, $|E| = 3.8\times 10^{-4}$ at $r_{\mathrm{int}} = 4.5$), and does not by itself yield single chirality.
+
+To both sweep away UV spurious states (Wilson shift $\sim 2.6 \gg 3.8\times 10^{-4}$) and isolate a single chiral Weyl cone, \texttt{9A-m1} embeds the $3\mathrm{D}$ $E_8 \to H_3$ complex ($V = 1{,}215$, $N_s = 20$, $4$ spinor components $\implies 97{,}200$-dimensional Hilbert space; $R_{\mathrm{box}}/R_{\mathrm{int}}/R_{\mathrm{core}} = 8.4/6.6/2.0$) into a $4+1\mathrm{D}$ Hermitian Kaplan--Shamir domain-wall operator~\cite{Kaplan1992,Shamir1993} ($M_0 = 0.80$, $r_W = 1.0$, Voronoi skew-Hermitian $G_j$ with $\|G_j + G_j^\dagger\| = 1.0\times 10^{-15}$ in \texttt{9A-m1}, $1.6\times 10^{-15}$ in \texttt{9A-m2}). Exact Chebyshev evolution preserves unitarity to $1.01\times 10^{-13}$ and yields: (i) deep-interior ($r \le 4.5$) $k=0$ wall-mode residual $3.11\times 10^{-7}$ and fifth-dimension decay slope matching $-\ln(1-M_0)$ to $0.06\%$; (ii) infrared chirality $\langle\gamma^5\rangle_{\mathrm{core}} \ge +0.995829$ for $k_0 \le 0.45$ (and $\langle-\gamma^5\rangle \ge +0.980969$ up to $k_0 = 0.70$ under the opposite $\gamma^5$ sign convention of \texttt{9A-m2}); and (iii) five-direction phase-velocity roundness $129\times\text{--}265\times$ sharper than $\mathbb{Z}^3$. As formalized in Appendix~\ref{app:lean4} (\texttt{B3\_not\_naive}), flipping $M_0 \to -M_0$ with $\psi \to \gamma^5\psi$ is not a naive symmetry of $H_{\mathrm{DW}}$ because $\gamma^5$ also flips $D_s$ and $\Delta_s$; positive-energy mirror modes on the anti-wall reside in the negative-helicity branch $\chi_-$, reversing a parity-odd shift $\Delta H = \frac{1}{2}\Omega_B\gamma^5$ cleanly ($\Delta\omega_+ = +0.012482$, $\Delta\omega_- = -0.012498$ vs.~$\pm 0.012500$). We also note honestly that the chirality deficit $1 - \langle\gamma^5\rangle$ scales with an empirical exponent $\sim 2.6\text{--}3.0$ in $k_0$ rather than a naive $k_0^4$ law.
+
+\subsection{Single-Complex Four-Messenger Light Cone, Extrapolation Sensitivity, and Global Pulling Permutations}
+
+Engine \texttt{9A-m2} places all four spins on the identical four-gate $E_8 \to H_3$ complex (Table~\ref{tab:complex_summary}): $s = 0$ DEC Laplacian (calibrated on $\mathbb{Z}^3$ to $0.0000\%$), $s = 1/2$ $4+1\mathrm{D}$ Chebyshev domain-wall Weyl ($0.0125\%$), $s = 1$ DEC curl-curl $L_1$ ($0.0000\%$, $\|L_1(d_0\phi)\|_{\max} = 3.109\times 10^{-15}$ on $E_8$ after deterministic edge-sorting), and $s = 2$ compatible $P_1 \to \text{Regge}$ transverse-traceless Rayleigh quotient in the safe core ($r \le 3.5$, $193$ vertices, $\|\mathcal{K}_{\mathrm{inc}}(h_{\mathrm{lin}})\|_{\max} = 8.502\times 10^{-15}$).
+
+\begin{table}[t]
+\centering
+\caption{Four-messenger infrared phase-velocity extrapolation ($k \to 0$) across five window and polynomial-order schemes on the unified $E_8 \to H_3$ complex (\texttt{9A-m2}, five-direction means over $k_0 \in \{0.30, 0.45, 0.70, 0.90\}$). Max pairwise deviation is defined explicitly as $\max_{s < s'} |v_s(0)/v_{s'}(0) - 1|$.}
+\label{tab:four_messenger_t1}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Extrapolation Scheme & $s = 0$ Scalar & $s = 1/2$ Weyl & $s = 1$ Maxwell & $s = 2$ Graviton & $\max_{s<s'} |v_s/v_{s'} - 1|$ \\
+\midrule
+\textbf{Baseline 2-pt} $(0.45, 0.70)$ ($k^2$ linear) & $0.999948$ & $1.001646$ & $0.992091$ & $0.998727$ & $\mathbf{0.9632\%}$ \\
+Window-Low 2-pt $(0.30, 0.45)$ ($k^2$ linear)        & $0.999990$ & $1.000289$ & $0.992116$ & $0.998750$ & $\mathbf{0.8238\%}$ \\
+Window-High 2-pt $(0.70, 0.90)$ ($k^2$ linear)       & $0.999793$ & $1.005473$ & $0.991997$ & $0.998644$ & $1.3584\%$ \\
+Poly-2 ($c_0 + c_2 k^2$, 4-pt least squares)         & $0.999935$ & $1.001852$ & $0.992083$ & $0.998721$ & $0.9847\%$ \\
+\textbf{Poly-3} ($c_0 + c_2 k^2 + c_4 k^4$, 4-pt)    & $\mathbf{1.000000}$ & $\mathbf{1.000161}$ & $0.992122$ & $\mathbf{0.998755}$ & $\mathbf{0.8103\%}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Because a quasicrystal has a dense rank-6 Fourier module rather than a Brillouin zone, the polynomial fits in Table~\ref{tab:four_messenger_t1} and Figure~\ref{fig:four_messenger} represent phenomenological real-space wavepacket extrapolations on a finite patch rather than a rigorous Brillouin-zone Taylor expansion. Including $O(k^4)$ dispersion (\texttt{Poly-3}) or moving to lower $k$ (\texttt{Window-Low}) tightens the four-messenger spread from $0.9632\%$ to $0.8103\%\text{--}0.8238\%$, while \texttt{Window-High} ($1.3584\%$) exposes genuine $O(k^4)$ dispersion and Chebyshev truncation in $s = 1/2$. Across all five schemes, $s = 1$ Maxwell stays fixed at $0.9920\text{--}0.9921$ ($-0.79\%$), identifying an open-boundary finite-volume $1$-form offset (compare \texttt{7.2}'s larger $V = 3{,}647$ mesh where $v_{\mathrm{EM}}/v_0 = 0.99795$ at $k_0 = 0.45$).
+
+\paragraph{Global vertex-permutation robustness of $s = 2$ pulling triangulation.}
+Pulling triangulation is valid for \emph{any} global total vertex order provided both $2$-faces and $3$-cells use the same order (in an initial test where only the $3$-cell apex was changed while $2$-faces remained anchored at lowest index, mixed orders broke topology to $\chi \neq 1$). To test true sensitivity of the $s = 2$ graviton sector to the choice of valid subdivision, we globally renumber the input point cloud prior to \texttt{build\_dec\_patch} across four synchronized total orderings (\texttt{--global-perm 0,1,2,3}: original, reversed, and two deterministic pseudo-random permutations). On $E_8 \to H_3$, all four valid subdivisions pass all four hard gates identically ($\chi_{\mathrm{poly}} = \chi_{\mathrm{tet}} = 1$, zero non-manifold faces, zero volume deficit, interior flat-edge dihedral deficit $\le 3.55\times 10^{-15}$), with $T_{\mathrm{tet}} = 7{,}988, 8{,}144, 8{,}123, 8{,}112$ and extrapolated $s = 2$ phase speed
+\begin{equation}
+v_2(0) \in \{0.998727,\; 0.993026,\; 1.002925,\; 0.999712\} \qquad (\text{mean } 0.9986,\; \text{half-spread } \pm 0.50\%),
+\label{eq:v2_perm}
+\end{equation}
+while $s = 0, 1/2, 1$ are bit-identical across all four orderings and five-direction $h_+/h_\times$ splitting stays $\le 0.71\%$. Thus the $s = 2$ common-light-cone agreement holds to within $\pm 0.7\%$ independently of the pulling vertex order. (On $\mathbb{Z}^3$, permutations~0 and~1 pass all four gates cleanly at $1.78\times 10^{-15}$, whereas pseudo-random permutations~2 and~3 trigger a $\pi/2$ boundary-edge classification artifact in Gate~4 on degenerate cubes; $E_8 \to H_3$ remains at $\le 3.55\times 10^{-15}$ across all four.)
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fig2_four_messenger_extrap.pdf}
+\caption{Unified four-messenger light cone on the $E_8 \to H_3$ complex (\texttt{9A-m2}). (a) Five-direction-averaged phase velocities $v_s(k_0)$ at $k_0 = 0.45$ and $0.70$ with the baseline $k_0 \to 0$ extrapolated limit (leftmost points). (b) Extrapolated $v_s(0)$ across all five window and polynomial-order schemes over $k_0 \in \{0.30, 0.45, 0.70, 0.90\}$ (Table~\ref{tab:four_messenger_t1}).}
+\label{fig:four_messenger}
+\end{figure}
+
+\subsection{Lattice Atiyah--Patodi--Singer $\eta$ Index on Non-Periodic $E_8$ Patches}
+
+Engines \texttt{9B-m3 v1} and \texttt{v2} test topological zero-mode counting on bounded $2\mathrm{D}$ non-periodic $A_4 \subset E_8 \to H_2$ Voronoi--Delaunay patches ($V = 161$, $\aeff = 1.00039$, closure $1.3\times 10^{-16}$, edge symmetry $2.2\times 10^{-15}$, orthogonality $1.6\times 10^{-15}$), cross-checked against $14\times 14$ $\mathbb{Z}^2$ and $V = 161$ $\mathbb{Z}^2$ DEC controls, using the domain-wall $\eta$-invariant prescription inspired by Fukaya--Onogi--Yamaguchi~\cite{Fukaya2017,Fukaya2020}:
+\begin{equation}
+\IndAPS(Q) = -\frac{1}{2}\left[\eta_{\mathbb{C}}\!\left(H_{\mathrm{DW}}[U]\right) - \eta_{\mathbb{C}}\!\left(H_{\mathrm{free}}[U]\right)\right].
+\label{eq:aps_eta}
+\end{equation}
+Here $H_{\mathrm{DW}}[U]$ imposes a circular mass wall of radius $R_{\mathrm{wall}} = 4.5$ enclosing a smooth magnetic flux $Q$ inside $R_B = 3.2$ with open patch boundary at $R_{\mathrm{int}} = 7.2$, while $H_{\mathrm{free}}[U]$ carries uniform positive bulk mass $+M_0$ on the identical patch and gauge background to subtract any purely geometric open-boundary $\eta$-asymmetry (distinct from the continuum Pauli--Villars subtraction of Ref.~\cite{Fukaya2017}; testing non-integer flux and rough gauge fields remains future work). Across all five configurations---including an off-origin Copernican patch centered at $(0.37, 0.53)$---Eq.~\eqref{eq:aps_eta} reproduces $\IndAPS(Q) = Q$ identically for $Q = 0\text{--}4$, agrees with exact spectral flow for $Q = 3$, and is invariant under random site-dependent local $U(1)$ gauge transformations to $\max|\Delta E| = 3.819\times 10^{-14}$ ($\eta_{\mathbb{C}} = -6$). Selecting a particular sector $Q$ is an external topological input, not a prediction of $H_2$ geometry.
+
+% ============================================================================
+\section{Real-Time Non-Abelian Yang--Mills and Tree-Level Electroweak Higgs Dynamics}
+\label{sec:realtime_gauge}
+% ============================================================================
+
+\subsection{Non-Abelian $SU(2)$ and $SU(3)$ Yang--Mills Dynamics and Three-Gluon Scattering}
+
+Engine \texttt{10A-m1} evolves real-time Hamiltonian lattice Yang--Mills fields~\cite{KogutSusskind1975} for $SU(2)$ and $SU(3)$ on the $E_8 \to H_3$ DEC complex ($V = 1{,}655$, $V_{\mathrm{deep}} = 1{,}005$, $E = 6{,}810$, $F = 9{,}664$) using link variables $U_e \in SU(N_c)$, Lie-algebra electric fields $E_e = i\sum_a E_e^a T_a$, Hodge weights $\star_1(e), \star_2(f)$, and symplectic Lie-group leapfrog.
+
+\begin{table}[t]
+\centering
+\caption{Summary of real-time non-Abelian Yang--Mills (\texttt{10A-m1}) and tree-level gauge-fixed electroweak Higgs (\texttt{10B-m2}) verification metrics on the $E_8 \to H_3$ DEC complex and matched $\mathbb{Z}^3$ controls.}
+\label{tab:realtime_gauge}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Sector / Engine & Observable / Invariant & $E_8 \to H_3$ Result & Control / Exact Theory & Status \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{$SU(2)/SU(3)$ YM\\(\texttt{10A-m1})}}
+ & Random local gauge invariance ($H_E, H_B$) & $0.00$ / $7.73\times 10^{-16}$ & $0$ (exact) & PASS \\
+ & Symplectic Gauss-constraint residual & $2.44\times 10^{-15}$ / $1.72\times 10^{-15}$ & $0$ (symplectic leapfrog) & PASS \\
+ & Infrared gluon light cone ($SU(2)$ vs.~$SU(3)$) & $0.98649$ / $0.98649$ ($\Delta = 0.00$) & Common light cone & PASS \\
+ & 5-direction gluon roundness CV ($k_0=0.70$) & $\mathbf{0.3386\%}$ & $\mathbb{Z}^3$: $0.5185\%$ ($1.5\times$ sharper) & PASS \\
+ & 3-gluon collision null ($T_1+T_1$) & $0.00$ & $0$ (Abelian null) & PASS \\
+ & Non-Abelian 3rd-color scaling \& $f_{462}/f_{123}$ & $p = 1.9999$; $\mathbf{0.50000}$ & $p = 2.000$; $0.50000$ ($+0.001\%$) & PASS \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{$SU(2)_L \times U(1)_Y$\\+ Higgs\\(\texttt{10B-m2})}}
+ & Random local gauge invariance & $4.34\times 10^{-16}$ & $0$ (exact) & PASS \\
+ & Nonlinear Gauss drift ($SU(2)_L$ / $U(1)_Y$, 150 steps) & $7.73\times 10^{-14}$ / $5.83\times 10^{-14}$ & $0$ (symplectic leapfrog) & PASS \\
+ & Unbroken ($v = 0$) gauge light-cone split & $4.81\times 10^{-8}$ & $0$ & PASS \\
+ & Broken ($v = 1.40$) photon mass $M_\gamma$ & $\mathbf{0.000000}$ & $0$ (tree level) & PASS \\
+ & $W^\pm$, $Z^0$, $H$ mass-gap error & $\le 0.0056\%$ & Analytic tree level & PASS \\
+ & Custodial $\rho$ \& $\gamma \leftrightarrow Z^0$ crosstalk & $\mathbf{0.999997}$; $2.24\times 10^{-13}$ & $1.000000$; $0$ & PASS \\
+ & 5-direction roundness ($Z^0$ / $H$) & $\mathbf{0.1922\%}$ / $\mathbf{0.0097\%}$ & $\mathbb{Z}^3$: $0.4814\%$ ($2.5\times$) / $0.4808\%$ ($49.5\times$) & PASS \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+As summarized in Table~\ref{tab:realtime_gauge}, random local gauge rotations on all $1{,}005$ deep-interior sites preserve $H_E, H_B$ to $0.00$ ($SU(2)$) and $7.73\times 10^{-16}$ ($SU(3)$), and discrete covariant Gauss divergence holds to $2.44\times 10^{-15}$ ($SU(2)$) and $1.72\times 10^{-15}$ ($SU(3)$). In weak fields, $SU(2)$ and $SU(3)$ gluons share $v(0) = 0.98649$ with $1.5\times$ sharper five-direction roundness than $\mathbb{Z}^3$. In head-on $SU(3)$ wavepacket collisions, commuting color charges ($T_1 + T_1$) give identically $0.00$ in the third channel, whereas non-commuting collisions ($T_1 + T_2$, $T_4 + T_6$) dynamically excite the third color with bilinear scaling $A^{1.9999}$ across $A \in [0.05, 0.40]$ and measure live $f_{462}/f_{123} = 0.50000$ ($+0.001\%$).
+
+\subsection{Real-Time Tree-Level Electroweak Higgs Dynamics ($SU(2)_L \times U(1)_Y + \Phi$)}
+
+Engine \texttt{10B-m2} evolves coupled $SU(2)_L \times U(1)_Y$ gauge links and a complex Higgs doublet $\Phi_v \in \mathbb{C}^2$ on a closed-face $E_8 \to H_3$ complex ($V = 2{,}357$, $V_{\mathrm{deep}} = 1{,}647$, $R_{\mathrm{int}} = 8.0$). Because Elitzur's theorem prohibits spontaneous breaking of a local gauge symmetry in a finite-volume quantum path integral, we emphasize that \texttt{10B-m2} performs classical/tree-level real-time Hamiltonian evolution of gauge-fixed perturbations around a uniform background $\Phi_0 = (0, v/\sqrt{2})^{\mathsf{T}}$ (verifying gauge-invariant composite operators such as $\Phi^\dagger\Phi$ and $\Phi^\dagger D_\mu\Phi$ in a Euclidean path integral is left to future work). Under random local gauge transformations, energy is conserved to $4.34\times 10^{-16}$, and over 150 strongly nonlinear steps with active Higgs charged currents, $SU(2)_L$ and $U(1)_Y$ Gauss residuals remain $7.73\times 10^{-14}$ and $5.83\times 10^{-14}$. At $v = 0$, all four gauge bosons share a light cone to $4.81\times 10^{-8}$. At $v = 1.40$ with input $\sin^2\theta_W = 0.23122$, the $W^\pm$, $Z^0$, and $H$ mass gaps match tree-level analytic expectations within $0.0056\%$ while $M_\gamma = 0.000000$ and $\gamma \leftrightarrow Z^0$ crosstalk is $2.24\times 10^{-13}$ (Figure~\ref{fig:electroweak_aps}). Back-solving $\sin^2\theta_W = 0.231222$ from $M_W/M_Z$ is same-origin with input $(g_1, g_2)$, whereas custodial $\rho = M_W^2/(M_Z^2\cos^2\theta_W) = 0.999997$ and the five-direction dispersion isotropy gains of $2.5\times$ ($Z^0$) and $49.5\times$ ($H$)---together with the $1{,}024$-direction massive Higgs spectrum in Table~\ref{tab:ylm_spectrum}---verify clean electroweak discretization on $E_8 \to H_3$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig4_electroweak_aps.pdf}
+\caption{Tree-level electroweak spectrum (\texttt{10B-m2}) and non-periodic quasicrystal APS $\eta$ index (\texttt{9B-m3}). (a) Measured electroweak mass spectrum (bars) versus tree-level analytic values (dots) on $E_8 \to H_3$ ($v = 1.40$, input $\sin^2\theta_W = 0.23122$). (b) Exact integer index $\IndAPS(Q) = Q$ and measured lattice flux $\Phi_{\mathrm{lat}}/(2\pi)$ across $Q = 0\text{--}4$ on non-periodic $A_4 \subset E_8 \to H_2$ patches.}
+\label{fig:electroweak_aps}
+\end{figure}
+
+% ============================================================================
+\section{Pure-Gauge 3+1D Euclidean Monte Carlo: Strong-Coupling Potentials, 20-Seed Calibration, Off-Origin $K_4$ Audits, and Fit Systematics}
+\label{sec:confinement_k4}
+% ============================================================================
+
+\subsection{4D DEC Action, Autocorrelation Audit, and 20-Seed Error Calibration}
+
+To stress-test the same $3\mathrm{D}$ $E_8 \to H_3$ complex non-perturbatively in pure-gauge Euclidean Monte Carlo (noting again that for practical $4\mathrm{D}$ Euclidean QCD, periodic 16-cell honeycombs~\cite{KatzNogradi2026} remain superior), engine \texttt{10A-m2} extends the $3\mathrm{D}$ DEC complex along compact Euclidean time $\tau \in \mathbb{Z}_{N_\tau}$ ($E_8^{(3\mathrm{D})} \times S^1_\tau$) with $w_{e,\tau} = \star_1(e)/a_\tau$, $w_{f,\tau} = a_\tau \star_2(f)$, and $a_\tau = 1$ (note the resulting $\sim 1\%$ spacetime spacing offset relative to $\aeff = 1.008/0.988$, which is isotropic in $3\mathrm{D}$ space and does not induce spatial $\ell=4$ breaking). Free spatial boundaries and periodic time preserve exact $Z_{N_c}$ center symmetry; Polyakov-loop correlators are measured over $100\%$ of non-adjacent core pairs ($r \le R_{\mathrm{core}} = 3.1$, zero per-pair filtering). Exact single-link heatbath, over-relaxation, and Parisi--Petronzio--Rapuano multihit~\cite{Parisi1983,KennedyPendleton1985,CabibboMarinari1982} use Gauss continued-fraction Bessel ratios verified to $2.22\times 10^{-16}$ (single-link averages matching theory to $0.06\%$ [$U(1)$] and $0.03\%$ [$SU(2)$]).
+
+\begin{table}[t]
+\centering
+\caption{Pure-gauge $3+1\mathrm{D}$ Euclidean Monte Carlo static-potential slopes and Madras--Sokal autocorrelation audit (\texttt{10A-m2}, default $V = 525$ [$E_8$] / $461$ [$\mathbb{Z}^3$], $N_\tau = 4$, $N_{\mathrm{blk}} = 20$ jackknife). Because $a\sqrt{\sigma} \approx 0.52\text{--}0.73$, $r \le 3.5a$, and $N_\tau = 4$, these runs probe the strong-coupling, finite-temperature regime ($Ta = 1/N_\tau = 0.25$); $\siglin$ is the linear fit slope over $r \in [1.30, 3.52]$ and $\sigcorn$ is the 1D 3-parameter Cornell slope (distinct from the 2D 4-parameter $\sigfour$ in Eq.~\eqref{eq:aniso_cornell}).}
+\label{tab:mc_confinement}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Group \& Lattice & $\beta$ & $N_{\mathrm{meas}}$ & $\langle P_{st}\rangle_w$ & $|\langle P \rangle|$ & $\siglin \pm \mathrm{JK}$ & $\sigcorn \pm \mathrm{JK}$ & $R^2_{\mathrm{lin}}$ & $\tau_{\max}$ & $N_{\mathrm{eff}}$ \\
+\midrule
+$E_8$ $U(1)$ null   & $1.60$ & $250$ & $0.7791$ & $0.6119$ & $0.0210 \pm 0.0010$ & $\mathbf{+0.0025 \pm 0.0012}$ & $0.9504$ & $1.99$ & $62.8$ \\
+$\mathbb{Z}^3$ $U(1)$ null & $1.60$ & $250$ & $0.8029$ & $0.5923$ & $0.0157 \pm 0.0006$ & $+0.0052 \pm 0.0010$ & $0.9573$ & $0.91$ & $136.7$ \\
+\midrule
+$E_8$ $SU(2)$ strong & $2.05$ & $500$ & $0.4757$ & $0.0003$ & $0.5375 \pm 0.0353$ & $1.0693 \pm 0.1483$ & $0.9608$ & $0.72$ & $347.7$ \\
+$E_8$ $SU(2)$ mid    & $2.20$ & $500$ & $0.5092$ & $0.0018$ & $0.4204 \pm 0.0251$ & $0.4663 \pm 0.0720$ & $0.9885$ & $0.80$ & $314.2$ \\
+$E_8$ $SU(2)$ weak   & $2.35$ & $700$ & $0.5426$ & $0.0017$ & $\mathbf{0.2748 \pm 0.0115}$ & $0.1768 \pm 0.0235$ & $0.9808$ & $0.91$ & $384.9$ \\
+$\mathbb{Z}^3$ $SU(2)$ strong & $2.05$ & $500$ & $0.4986$ & $0.0056$ & $0.4757 \pm 0.0236$ & $0.1039 \pm 0.0935$ & $0.9540$ & $1.05$ & $238.0$ \\
+$\mathbb{Z}^3$ $SU(2)$ weak   & $2.18$ & $700$ & $0.5361$ & $0.0015$ & $0.2882 \pm 0.0159$ & $0.2468 \pm 0.0329$ & $0.9864$ & $1.21$ & $288.5$ \\
+\midrule
+$E_8$ $SU(3)$ strong & $5.55$ & $220$ & $0.4479$ & $0.0025$ & $0.5279 \pm 0.0375$ & $0.6041 \pm 0.1161$ & $0.9779$ & $0.56$ & $196.0$ \\
+$E_8$ $SU(3)$ weak   & $5.75$ & $220$ & $0.4686$ & $0.0020$ & $\mathbf{0.4400 \pm 0.0492}$ & $0.6152 \pm 0.1132$ & $0.9755$ & $1.45$ & $75.8$ \\
+$\mathbb{Z}^3$ $SU(3)$ ctrl & $5.55$ & $220$ & $0.4703$ & $0.0021$ & $0.4581 \pm 0.0298$ & $0.4447 \pm 0.0979$ & $0.9822$ & $2.57$ & $42.8$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Table~\ref{tab:mc_confinement} summarizes the static potential $V(r) = -\frac{1}{N_\tau}\ln\langle C_{\mathrm{bin}}(r)\rangle$ across seven unbiased radial bins ($r \in [1.30, 3.52]$):
+\begin{itemize}
+    \item \textbf{Strong-coupling linear potentials vs.~$U(1)$ null control}: Subtracting the Coulomb $-\alpha/r$ term in $U(1)$ ($\alpha = 0.0795$ in 1D Audit~10A-2A; $0.0797 \pm 0.0040$ in 2D Audit~10A-2B) leaves a vanishing Cornell slope $\sigcorn = +0.0025 \pm 0.0012$ (the nonzero $\siglin = 0.0210 \pm 0.0010$ illustrates that a pure linear fit over $r \in [1.30, 3.52]$ absorbs Coulomb curvature). For $SU(2)$ and $SU(3)$ on $E_8$, center symmetry is unbroken ($|\langle P\rangle| \le 0.0025$) and the strong-coupling linear slope is strongly nonzero ($0.2748 \pm 0.0115$ [$23.9\sigma$] for $SU(2)$ $\beta = 2.35$; $0.4400 \pm 0.0492$ [$8.9\sigma$] for $SU(3)$ $\beta = 5.75$). Decreasing bare coupling lowers $\siglin$ by $7.08\sigma$ for $SU(2)$ ($\beta = 2.05 \to 2.35$), whereas for $SU(3)$ ($N_{\mathrm{meas}} = 220$, statistically modest) the shift from $\beta = 5.55$ to $5.75$ is only $1.42\sigma$; because $a\sqrt{\sigma} \approx 0.52\text{--}0.73$, these runs demonstrate strong-coupling linear potentials rather than continuum asymptotic-freedom scaling.
+    \item \textbf{Autocorrelation and binning audit}: Madras--Sokal~\cite{MadrasSokal1988} autocorrelation times across all ten ensembles lie in $\tauint \in [0.37, 2.57]$ measurements ($N_{\mathrm{eff}} = 43\text{--}385$), with plateau convergence across $n_{\mathrm{bins}} = 10, 20, 40$ for all six $E_8$ runs (for $SU(3)$ at $N_{\mathrm{meas}} = 220$, $n_{\mathrm{bins}} = 40$ under-blocks to $5.5$ meas./bin, so we report $n_{\mathrm{bins}} = 20$).
+    \item \textbf{20-seed dual-lattice error calibration (Table~\ref{tab:seed20})}: To calibrate jackknife uncertainties cleanly on \emph{both} numerator and denominator of our $\Kfour$ bounds (replacing an earlier 4-seed diagnostic whose small-sample $\siglin$ SD/JK fluctuated to $1.87\times$), we execute $20$ independent RNG seeds ($N_{\mathrm{meas}} = 700$ each; $14{,}000$ total measurements per lattice) at the matched working point $E_8$ $SU(2)$ $\beta = 2.35$ ($V=525$) and $\mathbb{Z}^3$ $SU(2)$ $\beta = 2.20$ ($V=461$). Table~\ref{tab:seed20} confirms that single-seed jackknife errors are accurately calibrated on both lattices: for $\ctilde$, $\mathrm{SD}/\mathrm{JK} = 1.02\times$ ($\siglin$) and $0.99\times$ (same-fit $\sigfour$) on $E_8$, and $0.88\times$ / $0.92\times$ (slightly conservative) on $\mathbb{Z}^3$; for $\siglin$, $\mathrm{SD}/\mathrm{JK} = 1.23\times$ on $E_8$ and $0.98\times$ on $\mathbb{Z}^3$, confirming that the earlier 4-seed $1.87\times$ ratio was a small-$n$ fluctuation rather than systematic error underestimation.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{20-seed dual-lattice error calibration at the matched-scale working point ($E_8$ $SU(2)$ $\beta = 2.35$, $V = 525$ vs.~$\mathbb{Z}^3$ $SU(2)$ $\beta = 2.20$, $V = 461$; $N_\tau = 4$, $N_{\mathrm{meas}} = 700$ per seed). Both linear-slope $\siglin$ and same-fit 4-parameter $\sigfour$ normalizations are shown, explicitly separating sample standard deviation (SD) from standard error of the 20-seed mean ($\mathrm{SEM} = \mathrm{SD}/\sqrt{20}$).}
+\label{tab:seed20}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Lattice ($\beta$) & Observable & 20-Seed Mean & Sample SD & SEM ($\mathrm{SD}/\sqrt{20}$) & Mean Single-Seed JK & $\mathrm{SD} / \mathrm{JK}$ \\
+\midrule
+\multirow{5}{*}{$E_8 \to H_3$ ($\beta = 2.35$)}
+ & $\siglin$ (1D linear)        & $+0.28459$ & $0.01901$ & $0.00425$ & $0.01544$ & $1.23\times$ \\
+ & $\sigfour$ (same-fit 4-param) & $+0.21682$ & $0.04053$ & $0.00906$ & ---       & --- \\
+ & $c_4$ (raw)                  & $+0.00090$ & $0.00518$ & $0.00116$ & ---       & --- \\
+ & $\ctilde = c_4/\sqrt{\siglin}$ & $\mathbf{+0.00167}$ & $0.00957$ & $\mathbf{0.00214}$ & $0.00941$ & $\mathbf{1.02\times}$ \\
+ & $\ctilde = c_4/\sqrt{\sigfour}$ & $\mathbf{+0.00202}$ & $0.01083$ & $\mathbf{0.00242}$ & $0.01094$ & $\mathbf{0.99\times}$ \\
+\midrule
+\multirow{5}{*}{$\mathbb{Z}^3$ ($\beta^* = 2.20$)}
+ & $\siglin$ (1D linear)        & $+0.29127$ & $0.01512$ & $0.00338$ & $0.01550$ & $0.98\times$ \\
+ & $\sigfour$ (same-fit 4-param) & $+0.23678$ & $0.04654$ & $0.01041$ & ---       & --- \\
+ & $c_4$ (raw)                  & $-0.07724$ & $0.01098$ & $0.00246$ & ---       & --- \\
+ & $\ctilde = c_4/\sqrt{\siglin}$ & $\mathbf{-0.14314}$ & $0.01975$ & $\mathbf{0.00442}$ & $0.02243$ & $\mathbf{0.88\times}$ \\
+ & $\ctilde = c_4/\sqrt{\sigfour}$ & $\mathbf{-0.16076}$ & $0.02600$ & $\mathbf{0.00581}$ & $0.02832$ & $\mathbf{0.92\times}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Conservative 95\% CL suppression $R_{95}$ (20-seed matched point)}: single-seed JK $\mathbf{4.93\times}$ vs.~20-seed SD $\mathbf{5.11\times}$ ($\siglin$); SD $\mathbf{4.72\times}$ ($\sigfour$).} \\
+\multicolumn{7}{@{}l}{\textit{20-seed ensemble mean (SEM, $N_{\mathrm{tot}} = 14{,}000$)}: $E_8$ $0.78\sigma$ vs.~$\mathbb{Z}^3$ $32.4\sigma$ $\implies R_{95} = \mathbf{22.9\times}$ ($\siglin$) and $\mathbf{22.1\times}$ ($\sigfour$).} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Fit-Model Systematics, Off-Origin Copernican Patches, and Matched-Scale Dimensionless $K_4$ Bounds}
+
+To compare rotational breaking across lattices with different Hodge-weighted bare couplings $\beta$, we fit all four parameters $(V_0, \sigfour, \alpha, c_4)$ simultaneously on every jackknife block to
+\begin{equation}
+a\,V(r, \Kfour) = a V_0 + (\sigfour a^2)\frac{r}{a} - \frac{\alpha}{r/a} + (a c_4)\,\Kfour
+\label{eq:aniso_cornell}
+\end{equation}
+over $100\%$ of core non-adjacent pairs partitioned into $14$ unbiased $(r, \Kfour \lessgtr 0)$ sub-bins (because radial bins share configurations, diagonal-weight $\chi^2_{\mathrm{red}}$ is qualitative rather than a formal goodness-of-fit statistic), and construct dimensionless observables
+\begin{equation}
+\ctilde^{\mathrm{conf}} \equiv \frac{a c_4}{\sqrt{\sigma a^2}} = \frac{c_4}{\sqrt{\sigma}}
+\quad (\sigma \in \{\siglin, \sigfour\}),
+\qquad
+\ctilde^{\mathrm{Coul}} \equiv \frac{c_4\,\bar{r}}{\alpha}
+\quad (\bar{r} = 2.599\text{ on }E_8,\; 2.515\text{ on }\mathbb{Z}^3).
+\label{eq:ctilde_def}
+\end{equation}
+
+\paragraph{Fit-model and radial-window systematics (both $V = 525$ and $V = 1{,}065$).}
+Because $V_0$, $\sigfour$, and $\alpha$ are strongly collinear over $r \in [1.30, 3.52]$ ($|\rho| = 0.975\text{--}0.995$), we extract the full $4\times 4$ parameter correlation matrix from the inverse normal matrix: on $E_8$ $SU(2)$ ($\beta = 2.35$), \textbf{$c_4$ is nearly orthogonal to all three radial parameters} at both volumes: $\rho(c_4, V_0/\sigfour/\alpha) = (+0.0263, -0.0149, +0.0550)$ at $V = 525$ and $(+0.0047, +0.0031, +0.0244)$ at $V = 1{,}065$ (versus $(-0.2472, +0.1971, -0.2913)$ and $(-0.2938, +0.2300, -0.3416)$ on $\mathbb{Z}^3$).
+
+To fold fit-window and normalization systematics directly into our headline bounds, we repeat the full jackknife after dropping either the innermost or outermost radial bin at both volumes:
+\begin{itemize}
+    \item \textbf{$V = 525$ ($E_8$ $\beta=2.35$)}: all bins give $c_4 = -0.00919 \pm 0.00623$ ($\ctilde = -0.0175 \pm 0.0119$, $1.47\sigma$, $95\%$ upper $0.0408$); dropping the outermost bin gives $-0.00804 \pm 0.00606$ ($\ctilde = -0.0153 \pm 0.0116$, $1.33\sigma$, upper $0.0380$); dropping the innermost bin flips the sign to $+0.01615 \pm 0.01107$ ($\ctilde = +0.0308 \pm 0.0211$, $1.46\sigma$, upper $0.0722$). Using same-fit $\sigfour = 0.1780$ (vs.~$\siglin = 0.2748$; on $\mathbb{Z}^3$ $\beta = 2.18$, $\sigfour = 0.2224$ vs.~1D $\sigcorn = 0.2468$ and $\siglin = 0.2882$) leaves $|\ctilde|/\mathrm{err}$ unchanged ($1.47\sigma$ on $E_8$, $5.52\sigma$ on $\mathbb{Z}^3$) while raising the $E_8$ baseline $95\%$ upper bound from $0.0408$ to $0.0507$.
+    \item \textbf{$V = 1{,}065$ ($E_8$ $\beta=2.35$)}: all bins give $c_4 = -0.00141 \pm 0.00659$ ($\ctilde = -0.0027 \pm 0.0126$, $0.21\sigma$, upper $0.0274$; same-fit $\sigfour = 0.1992$ gives upper $0.0321$); dropping the outermost bin gives $-0.00048 \pm 0.00652$ ($0.07\sigma$, upper $0.0254$). Candidly, dropping the innermost bin at $V = 1{,}065$ produces the largest single-window excursion across our entire study: $c_4 = +0.02846 \pm 0.00993$ ($\ctilde = +0.0544 \pm 0.0190$, $2.87\sigma$, $95\%$ upper $0.0917$), still below $3\sigma$ and opposite in sign to $\mathbb{Z}^3$'s $-0.08685 \pm 0.01524$ ($-5.70\sigma$) in the identical window.
+\end{itemize}
+Folding these worst-case windows directly into $R_{95}$ yields conservative envelope lower bounds of $\mathbf{>1.5\times}$ ($1.53\times$ at $V=525$, $1.52\times$ at $V=1{,}065$), tabulated alongside the baseline-window bounds in Table~\ref{tab:k4_dimensionless}.
+
+\paragraph{Off-origin Copernican patch audit.}
+Because an origin-centered spherical cut of $E_8 \to H_3$ possesses exact global $\Ih$ point symmetry ($\langle\Kfour\rangle = 0$ on every shell), we shift the cut center off-origin to $\mathbf{x}_0 = (0.37, 0.53, 0.29)$ ($V = 444$) and $(1.13, -0.71, 0.43)$ ($V = 451$), explicitly breaking global $\Ih$ symmetry (at $r = 1.481$, the $\Kfour < 0$ to $\Kfour \ge 0$ pair ratio moves from $384 : 96 = 4.000$ at the origin to $372 : 88$ at Shift~1). Across all nine runs ($3\;\beta \in \{2.05, 2.20, 2.35\} \times 3$ centers), $E_8$ remains statistically consistent with zero: at $\beta = 2.35$, $\ctilde = -0.0175 \pm 0.0119$ ($1.47\sigma$, origin), $-0.0126 \pm 0.0096$ ($1.31\sigma$, Shift~1), and $-0.0100 \pm 0.0112$ ($0.89\sigma$, Shift~2); across $\beta = 2.05$ and $2.20$, $|\ctilde|/\mathrm{err} \in [0.05\sigma, 1.90\sigma]$. We note that these two off-origin cuts have slightly smaller vertex counts ($444/451$ vs.~$525$); testing $\ge 10$ volume-matched centers and non-spherical cut windows remains a natural extension.
+
+\begin{table}[t]
+\centering
+\caption{Matched-scale dimensionless $\Kfour$ audit across $U(1)$, $SU(2)$, off-origin Copernican patches, 20-seed calibration, doubled spatial volume ($V = 1{,}065$ with matched $\beta^*_{\mathbb{Z}^3} = 2.200$), fit-window envelopes, and colder Euclidean time ($N_\tau = 6$). Conservative simultaneous $95\%$~CL suppression lower bounds are $R_{95} \equiv (|\mu_{\mathbb{Z}^3}| - 1.96\sigma_{\mathbb{Z}^3}) / (|\mu_{E_8}| + 1.96\sigma_{E_8})$, always truncated downward.}
+\label{tab:k4_dimensionless}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Ensemble / Phase & Lattice ($V, N_\tau$) & $\beta$ & $\siglin$ ($\sigfour$) & $\ctilde \pm \mathrm{err}$ & $|\ctilde|/\mathrm{err}$ & $E_8$ 95\% Upper & Cons.~95\% Ratio $R_{95}$ \\
+\midrule
+$U(1)$ Coulomb ($V_{525}$) & $E_8$ ($525, 4$) & $1.60$ & $0.0210$ ($0.0024$) & $+0.0422 \pm 0.0220$ & $1.92\sigma$ & $0.0854$ & \multirow{2}{*}{$\mathbf{>1.4\times}$ ($1.45\times$)} \\
+$U(1)$ Coulomb ($V_{461}$) & $\mathbb{Z}^3$ ($461, 4$) & $1.60$ & $0.0157$ ($0.0037$) & $-0.2016 \pm 0.0396$ & $5.09\sigma$ & --- & \\
+$U(1)$ Large Vol. ($V_{1065}$) & $E_8$ ($1065, 4$) & $1.60$ & $0.0204$ ($0.0018$) & $-0.0128 \pm 0.0178$ & $0.72\sigma$ & $0.0477$ & \multirow{2}{*}{$\mathbf{>2.5\times}$ ($2.53\times$)} \\
+$U(1)$ Large Vol. ($V_{1021}$) & $\mathbb{Z}^3$ ($1021, 4$) & $1.60$ & $0.0171$ ($0.0033$) & $-0.1972 \pm 0.0390$ & $5.05\sigma$ & --- & \\
+\midrule
+$SU(2)$ Origin Baseline & $E_8$ ($525, 4$) & $2.35$ & $0.2748$ ($0.1780$) & $-0.0175 \pm 0.0119$ & $1.47\sigma$ & $0.0408$ & --- \\
+$SU(2)$ Off-origin S1 / S2 & $E_8$ ($444/451, 4$) & $2.35$ & $0.2867 / 0.2703$ & $-0.0126 / -0.0100$ & $1.31 / 0.89\sigma$ & $0.0314 / 0.0320$ & --- \\
+$SU(2)$ Baseline ctrl & $\mathbb{Z}^3$ ($461, 4$) & $2.18$ & $0.2882$ ($0.2224$) & $-0.1234 \pm 0.0226$ & $5.46\sigma$ & --- & $>1.9\times$ ($>1.7\times$ $\sigfour$) \\
+\textbf{$SU(2)$ Matched $\sigma a^2$} & $\mathbb{Z}^3$ ($461, 4$) & $\mathbf{2.20}$ & $\mathbf{0.2749}$ & $\mathbf{-0.1460 \pm 0.0182}$ & $\mathbf{8.02\sigma}$ & --- & $\mathbf{>2.7\times}$ ($2.70\times$, stat.) \\
+$SU(2)$ $V_{525}$ Window Env. & $E_8$ drop inner & $2.35$ & $0.2748$ & $+0.0308 \pm 0.0211$ & $1.46\sigma$ & $0.0722$ & $\mathbf{>1.5\times}$ ($1.53\times$, env.) \\
+$SU(2)$ Scan (weaker / weakest) & $\mathbb{Z}^3$ ($461, 4$) & $2.23/2.26$ & $0.2418 / 0.2228$ & $-0.1031 / -0.0945$ & $5.59 / 4.27\sigma$ & --- & $>1.6\times / >1.2\times$ \\
+\midrule
+\textbf{$SU(2)$ 20-Seed Matched} & $E_8$ vs.~$\mathbb{Z}^3$ & $2.35/2.20$ & $0.2846 / 0.2913$ & $+0.0017$ vs.~$-0.1431$ & $0.78 / 32.4\sigma$ & $0.0204$ (SD) & $\mathbf{>4.9\times}$ (1-sd) / $\mathbf{>22\times}$ (SEM) \\
+\midrule
+$SU(2)$ Large Vol. & $E_8$ ($1065, 4$) & $2.35$ & $0.2734$ ($0.1992$) & $\mathbf{-0.0027 \pm 0.0126}$ & $\mathbf{0.21\sigma}$ & $0.0274$ & --- \\
+\textbf{$SU(2)$ Large Vol.~Matched} & $\mathbb{Z}^3$ ($1021, 4$) & $\mathbf{2.20}$ & $\mathbf{0.2717}$ & $\mathbf{-0.1885 \pm 0.0251}$ & $\mathbf{7.52\sigma}$ & --- & $\mathbf{>5.0\times}$ ($5.08\times$, stat.) \\
+$SU(2)$ $V_{1065}$ Window Env. & $E_8$ drop inner & $2.35$ & $0.2734$ & $+0.0544 \pm 0.0190$ & $2.87\sigma$ & $0.0917$ & $\mathbf{>1.5\times}$ ($1.52\times$, env.) \\
+\midrule
+$SU(2)$ Colder ($N_\tau=6$) & $E_8$ ($525, 6$) & $2.35$ & $0.3339$ ($0.4043$) & $\mathbf{-0.0010 \pm 0.0128}$ & $\mathbf{0.08\sigma}$ & $0.0260$ & \multirow{2}{*}{Matched $\sigma$ only$^\dagger$} \\
+$SU(2)$ Colder ($N_\tau=6$) & $\mathbb{Z}^3$ ($461, 6$) & $2.13/2.18$ & $0.3511 / 0.3235$ & \texttt{NaN} ($<6$ bins) & --- & --- & \\
+\bottomrule
+\end{tabular}
+}
+\vspace{2pt}
+\parbox{0.96\linewidth}{\scriptsize $^\dagger$At $N_\tau = 6$, the Polyakov correlator decays rapidly at $\beta_{\mathbb{Z}^3} \in \{2.10, 2.13, 2.18\}$ so fewer than 6 sub-bins survive the strict $3\sigma$ positivity gate; thresholds were not relaxed, and only $\beta = 2.16$ ($\sigma = 0.2962$) yields $\ctilde = -0.0825 \pm 0.0361$ ($2.29\sigma$).}
+\end{table}
+
+\paragraph{Finite-volume stability and finite-$T$ Nambu--Goto check.}
+Doubling the spatial volume from $V = 525$ to $V = 1{,}065$ leaves $E_8$ $\siglin$ unchanged ($0.2734 \pm 0.0160$, $-0.07\sigma$; $SU(3)$ $+0.86\sigma$) while tightening the baseline-window matched-scale lower bound against $\mathbb{Z}^3$ ($V = 1{,}021$, $\beta^* = 2.200$, $0.08\sigma$ match) to $R_{95} = 5.08\times$ ($\mathbf{> 5.0\times}$ stat.; $>1.5\times$ across the worst-case window envelope). Cooling from $N_\tau = 4$ ($Ta = 0.2500$) to $N_\tau = 6$ ($Ta = 0.1667$) raises $E_8$ $SU(2)$ $\siglin$ by $+0.0591 \pm 0.0204$ ($+2.90\sigma$), consistent with $D = 4$ Pisarski--Alvarez / Nambu--Goto thermal string tension estimates~\cite{PisarskiAlvarez1982,deForcrand1985} ($\Delta_{\mathrm{LO}} = \frac{\pi}{3}(\frac{1}{16}-\frac{1}{36}) = +0.0364$, $1.12\sigma$; all-orders $\Delta_{\mathrm{NG}} = +0.0424$, $0.82\sigma$), though our error bar cannot distinguish leading from all-orders terms and effective string theory at $T/\sqrt{\sigma_0} \approx 0.41$ over $r \le 3.5a$ is only qualitative. At $N_\tau = 6$, $E_8$ $\ctilde$ stays null ($0.08\sigma$), while the matched $\mathbb{Z}^3$ scan validates $\sigma$ matching only ($\beta = 2.13, 2.18$) because fewer than 6 sub-bins pass the $3\sigma$ gate for $\ctilde$ ($SU(3)$ at $N_\tau = 6$ is likewise underpowered at $N_{\mathrm{meas}} = 220$).
+
+\paragraph{Three-regime isotropy law and microscopic self-energy trade-off.}
+In a $100\%$-coverage unbinned $U(1)$ pair audit ($r \in [1.35, 2.85]$; $2{,}862$ pairs on $E_8$, $2{,}573$ on $\mathbb{Z}^3$), the raw unbinned potential RMS is \emph{larger} on $E_8$ ($0.01166$) than on $\mathbb{Z}^3$ ($0.00619$). Decomposing $V_{ij}^{\mathrm{raw}} = V_{\mathrm{Corn}}(r_{ij}) + \delta c_i + \delta c_j + \epsilon_{ij}$ reveals an aperiodic site-dependent static self-energy $\mathrm{std}(\delta c) = 0.00772$ strongly correlated ($r = -0.9053$; $-0.8867$ at $V = 1{,}065$; $-0.9157$ at $N_\tau = 6$) with local geometric weight $\sum_{e\ni v}\star_1(e)$. Within this additive model, $\delta c_i$ is strictly $r$-independent and cancels in physical static forces $F(r) = dV/dr$ and excitation energy differences; candidly, subtracting $\delta c_i + \delta c_j$ reduces the $E_8$ residual to $0.00548$ against the MC shot-noise floor $0.00422$ (leaving $41\%$ excess residual variance vs.~$24\%$ on $\mathbb{Z}^3$ [$0.00412 / 0.00360$]; at $V=1{,}065$: $0.00458/0.00396$ vs.~$0.00357/0.00366$), whose possible $r$-dependence remains to be mapped (Table~\ref{tab:r9_three_regime}).
+
+\begin{table}[t]
+\centering
+\caption{Three-regime isotropy law on $E_8 \to H_3$ versus matched $\mathbb{Z}^3$ across length scales.}
+\label{tab:r9_three_regime}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scale / Regime & Representative Observables & $E_8 \to H_3$ vs.~$\mathbb{Z}^3$ & Physical Mechanism \\
+\midrule
+\textbf{1. Long-wavelength} & 1,024-dir $s=0$ \& Higgs $Y_{\ell m}$ & $E_8$: $\ell=6$, $O(k^{3.999})$ [$O(k^{5.333})$ massive], $A_4 \approx 0$ & $\Ih$ 5-design forbids $\ell=4$; \\
+(continuum dispersion) & 5-dir Weyl/$Z^0$/Gluon & Total RMS down $4.0\times 10^2\text{--}5.2\times 10^3\times$ (mean $1.22\times 10^3\times$) & leading anisotropy at $\ell=6$ \\
+\midrule
+\textbf{2. Macroscopic non-pert.} & Pure-gauge $3+1\mathrm{D}$ $\ctilde$ & $E_8$: $0.05\sigma\text{--}1.92\sigma$ (origin, off-origin, 20 seeds) & Local $\Ih$ coordination \& \\
+($\Kfour$ angular harmonic) & ($U(1)$ \& matched $SU(2)$) & $R_{95} > 2.7\times\text{--}5.0\times$ stat.~($>1.5\times$ env.; $>22\times$ 20-sd) & self-averaging suppress $\Kfour$ \\
+\midrule
+\textbf{3. Microscopic single-site} & Unbinned $U(1)$ pair RMS & $E_8$: raw $0.01166$, $\mathrm{std}(\delta c) = 0.00772$ ($r=-0.9053$) & Aperiodic site coordination; \\
+(1--2 lattice spacings) & (100\% pair coverage) & De-biased: $0.00548$ (floor $0.00422$) vs.~$\mathbb{Z}^3$ $0.00412$ & $\delta c$ cancels in $F(r) = dV/dr$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig3_confinement_k4.pdf}
+\caption{Pure-gauge $3+1\mathrm{D}$ Monte Carlo potentials and dimensionless $\Kfour$ audit (\texttt{10A-m2}). (a) Unbiased static potentials $V(r)$ for $E_8$ $U(1)$ null, $E_8$ $SU(2)$ ($\beta = 2.35$, $N_\tau = 4, 6$), $E_8$ $SU(3)$ ($\beta = 5.75$), and $\mathbb{Z}^3$ $SU(2)$ ($\beta = 2.18$). (b) Signed dimensionless $\ctilde \pm \delta\ctilde$ (unclipped) across origin-centered, off-origin Copernican (S1/S2), large-volume ($V = 1{,}065$), and $N_\tau = 6$ $E_8$ ensembles versus matched-$\sigma a^2$ $\mathbb{Z}^3$ ($\beta^* = 2.20$) controls.}
+\label{fig:confinement_k4}
+\end{figure}
+
+% ============================================================================
+\section{Discussion: Explicit Methodological Boundaries and Open Problems}
+\label{sec:discussion}
+% ============================================================================
+
+To keep the interpretation strictly bounded by what is demonstrated, we highlight seven explicit limitations:
+\begin{enumerate}
+    \item \textbf{Comparison with periodic 4D regulators}: In $4\mathrm{D}$ Euclidean QCD, periodic 16-cell honeycombs~\cite{CelmasterMoriarty1986,KatzNogradi2026} and Symanzik-improved cubic actions eliminate $\ell = 4$ without abandoning translational invariance; the distinct niche of $E_8 \to H_3$ is $3\mathrm{D}$ spatial real-time Hamiltonian, domain-wall, and Regge discretization where no periodic $5$-design exists.
+    \item \textbf{Absence of continuum scaling and QFT regulator foundations}: Aperiodic quasicrystals lack a Brillouin zone and possess a dense rank-6 Fourier module and infinitely many local site environments. Establishing $a \to 0$ continuum scaling across matched physical volumes, Sommer-scale ($r_0$) normalization, site-wise renormalization counterterms, and reflection positivity (cf.~Ref.~\cite{Gantumur2026}) remains open.
+    \item \textbf{Strong-coupling, finite-temperature pure-gauge MC and window sensitivity}: Our $3+1\mathrm{D}$ Monte Carlo runs are pure gauge at $a\sqrt{\sigma} \approx 0.52\text{--}0.73$, $r \le 3.5a$, and $N_\tau = 4, 6$ ($Ta = 1/N_\tau$). Measuring $T = 0$ $\sigma_0$, the $\Ih$-allowed $\ell = 6$ coefficient $c_6$, or high-statistics $SU(3)$ at $N_\tau \ge 12$ requires substantially larger ensembles and multilevel Wilson-loop methods. In addition, the $2.87\sigma$ single-window excursion when dropping the innermost bin at $V=1{,}065$, volume-matched multi-center ($\ge 10$) non-spherical off-origin cuts, and the $r$-dependence of the post-subtraction $U(1)$ pair residual merit higher-statistics follow-up.
+    \item \textbf{Hosted vs.~derived gauge groups and chiral weak coupling}: Gauge groups and Higgs potentials are assigned explicitly; $D_6^\perp \cap \Lambda_{E_8} = D_2$ forbids embedding $SU(3)_c$ in the same single-$E_8$ complement, and gauging $SU(2)_L$ on a single domain wall without mirror doubling remains an open lattice problem.
+    \item \textbf{Elitzur's theorem and real-time Higgs background}: Section~\ref{sec:realtime_gauge} validates tree-level gauge-fixed Higgs perturbations; non-perturbative gauge-invariant composite correlators ($\Phi^\dagger\Phi$, $\Phi^\dagger D_\mu\Phi$) in Euclidean MC are deferred to future work.
+    \item \textbf{Polarization-free $s = 1$ $Y_{\ell m}$ and symmetric $s = 2$ coning}: While Section~\ref{sec:fermions_lightcone} demonstrates $\pm 0.50\%$ stability of $s = 2$ $v_2(0)$ under four valid global vertex orderings, fully symmetry-preserving circumcentric cell coning and polarization-averaged $s = 1$ $Y_{\ell m}$ sweeps remain open refinements.
+    \item \textbf{Scope of auxiliary Lean~4 proofs}: The Lean~4 modules in Appendix~\ref{app:lean4} formalize known lattice/group-theoretic facts and single-half-step integrator identities without a formal refinement link to the Rust binaries.
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusions and Reproducibility Statement}
+\label{sec:conclusion}
+% ============================================================================
+
+We have built and audited a self-contained computational lattice field theory suite on $3\mathrm{D}$ $E_8 \to H_3$ icosahedral quasicrystals, explicitly delineating both its unique $3\mathrm{D}$ real-time $5$-design advantages and its non-periodic trade-offs:
+\begin{enumerate}
+    \item All primal--dual DEC Hodge stars ($\star_0, \star_1, \star_2$) are strictly positive across $V = 525$ and $1{,}065$ with mild condition numbers ($\le 25.4$), both polytopal and simplicial complexes independently satisfy $\chi = 1$, and finite-patch $E/V$ and $\aeff$ shifts are traced quantitatively to boundary-shell coordination truncation.
+    \item Across $1{,}024$ uniform Fibonacci directions on $S^2$, $A_4(E_8)$ vanishes at the $10^{-11}\text{--}10^{-9}$ quadrature floor and total dispersion anisotropy drops by $4.0\times 10^2\text{--}5.2\times 10^3\times$ (mean $1.22\times 10^3\times$) for both massless ($s=0$) and massive Higgs ($M_H = 0.70$) scalars, shifting leading anisotropy from $\ell = 4$, $O(k^{2.004})$ on $\mathbb{Z}^3$ to $\ell = 6$, $O(k^{3.999})$ on $E_8 \to H_3$ ($O(k^{3.338})$ vs.~$O(k^{5.333})$ at $M_H=0.70$). On a single four-gate complex (robust to $\pm 0.50\%$ under four global vertex orderings for $s=2$), all four spins share an infrared light cone within $0.81\%\text{--}1.36\%$, while non-periodic $2\mathrm{D}$ $A_4 \subset E_8 \to H_2$ patches yield exact $\IndAPS(Q) = Q$ ($Q = 0\text{--}4$).
+    \item Real-time $SU(2)/SU(3)$ Yang--Mills and tree-level gauge-fixed $SU(2)_L \times U(1)_Y + \text{Higgs}$ evolutions preserve Gauss constraints to $10^{-15}\text{--}10^{-14}$, measure live $f_{462}/f_{123} = 0.50000$, and yield $M_\gamma = 0.000000$ and custodial $\rho = 0.999997$.
+    \item In pure-gauge $3+1\mathrm{D}$ Monte Carlo ($\tauint = 0.37\text{--}2.57$), $20$-seed calibrations on both lattices verify jackknife accuracy ($\mathrm{SD}/\mathrm{JK} = 0.88\text{--}1.02\times$ on $\ctilde$) and establish statistically zero $\ctilde$ on $E_8$ across origin, off-origin Copernican, and $20$-seed runs ($+0.0017 \pm 0.0021$ SEM vs.~$-0.1431 \pm 0.0044$ on matched-$\sigma a^2$ $\mathbb{Z}^3$). Conservative $95\%$~CL suppression lower bounds are $>2.7\times$ ($V=525$) and $>5.0\times$ ($V=1{,}065$) in the baseline window ($>1.5\times$ across the worst-case fit-window/normalization envelope; $>4.9\times$ single-seed and $>22\times$ $20$-seed mean), while microscopic aperiodic single-site self-energy ($\mathrm{std}(\delta c) = 0.00772$, $r = -0.9053$) cancels in additive-model physical forces $F(r) = dV/dr$.
+\end{enumerate}
+
+\paragraph{Reproducibility Statement.}
+All nine engines compile directly with \texttt{rustc -O} using only the Rust standard library (zero external crates), executing in $1\text{--}45~\mathrm{s}$ per engine on a single workstation, with English numerical outputs verified bit-for-bit across all $8{,}631$ baseline physical tokens. Source code, complete unmodified logs (\path{e8_phase9a_m2_paper2_t1.log}, \path{e8_phase10a_m2_paper2_t3.log}, \path{e8_phase10a_m2_paper2_r1.log}, \path{paper2_r2_offorigin_pulling.log}, \path{paper2_r3_ylm_spectrum.log}, \path{paper2_r4_geometry_audit.log}, \path{paper2_r5_20seeds_windows.log}, \path{paper2_r6_global_pull.log}, \path{paper2_r6_massive_higgs_ylm.log}, and baseline logs), pure-\LaTeX{} figure scripts, and the auxiliary Lean~4 project (\texttt{formal/}) will be archived publicly with a persistent Zenodo DOI upon release (\texttt{https://github.com/kqalea/e8-quasicrystal-field-theory}).
+
+% ============================================================================
+\appendix
+\section{Auxiliary Lean~4 Formalization of Known Lattice, Group, and Single-Step Identities}
+\label{app:lean4}
+% ============================================================================
+
+As an auxiliary symbolic check on the standard mathematical structures used in Sections~\ref{sec:geometry}--\ref{sec:confinement_k4}, we formalized 110 theorems across five modules in \textbf{Lean~4} (\texttt{v4.36.0} with \texttt{Mathlib v4.36.0}; \texttt{lake build} completes $6{,}592$ jobs with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{\{propext, Classical.choice, Quot.sound\}}). We emphasize that these theorems are machine-checked formalizations of known textbook lattice/group-theoretic results and elementary single-step algebraic lemmas, not new mathematical discoveries and not a formal refinement proof of the compiled Rust binaries:
+
+\begin{table}[h]
+\centering
+\caption{Summary of the 110 auxiliary Lean~4 theorems across five modules supporting Paper~2. Note that \texttt{Link8\_A5AndDualWall.lean} also contains auxiliary flavor and dual-wall theorems used in companion work.}
+\label{tab:lean4_paper2}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Lean~4 Module (\texttt{lean4/E8Core/}) & Theorems & Formalized Textbook / Elementary Algebraic Identities \\
+\midrule
+\path{Rings/GoldenInt.lean} & $6$ & Exact $\Zphi$ commutative ring ($\phi^2 = \phi + 1$, $\phi^4 = 3\phi + 2$) \\
+\path{Link2_E8LatticeD6.lean} & $35$ & Standard $E_8$ even unimodularity ($\det G = 1$, leading minors $> 0$), \\
+ & & 240-root completeness ($112 + 128 = 240$), and $D_6^\perp \cap \Lambda_{E_8} = D_2$ \\
+\path{Link3_IcosahedronK4.lean} & $14$ & Pointwise $\Kfour \equiv 0$ on 12 icosahedron vertices (\texttt{icosa\_k4}), \\
+ & & cube $\frac{2}{3}$ gap, and $|\Ih| = 120$ closure and Gram isometry \\
+\path{Link4_CliffordDW.lean} & $31$ & $4\mathrm{D}$ Clifford algebra, anti-wall asymmetry (\texttt{B3\_not\_naive}), \\
+ & & Kaplan zero-mode recurrence, and two-hop separation lemma \\
+\path{Link8_A5AndDualWall.lean} & $24$ & Tree-level electroweak mass-matrix identities ($M_\gamma = 0$, $\rho = 1$); \\
+ & & single-step anti-Hermitian kick (\texttt{kick\_cancel}) and unitary drift (\texttt{drift\_invariant}) \\
+\midrule
+\textbf{Total (5 modules)} & $\mathbf{110}$ & All checked by \texttt{\#print axioms} $\subseteq$ \texttt{\{propext, Classical.choice, Quot.sound\}} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\emph{Integrator-proof scope caveat}: In \path{Link8_A5AndDualWall.lean}, \texttt{kick\_cancel} ($\mathrm{kickTerm}(P) + \mathrm{kickTerm}(P)^\dagger = 0$) certifies anti-Hermiticity of the kick term and \texttt{drift\_invariant} ($(W U)^\dagger E (W U) = U^\dagger E U$ for $[W, E] = 0$) certifies conjugation invariance of a single link drift. Formalizing the full vertex-summed telescoping cancellation of all incident plaquette staples (which completes the discrete Gauss-law proof on an arbitrary complex) is left to future work; in the Rust binaries, Gauss conservation is verified empirically at $10^{-15}\text{--}10^{-14}$.
+
+\section*{Acknowledgments}
+The author acknowledges the use of AI-assisted large language models for code review, documentation, and manuscript editing. All scientific decisions, numerical executions, physical interpretations, and final verification of every reported number were performed by the author.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Wilson1974}
+K.~G.~Wilson,
+\textit{Confinement of quarks},
+Phys.\ Rev.\ D \textbf{10}, 2445 (1974).
+
+\bibitem{LangRebbi1982}
+C.~B.~Lang and C.~Rebbi,
+\textit{Potential and restoration of rotational symmetry in SU(2) lattice gauge theory},
+Phys.\ Lett.\ B \textbf{115}, 137 (1982).
+
+\bibitem{Sommer1994}
+R.~Sommer,
+\textit{A new way to set the energy scale in lattice gauge theories and its applications to the static force and $\alpha_s$ in SU(2) Yang--Mills theory},
+Nucl.\ Phys.\ B \textbf{411}, 839 (1994), \texttt{arXiv:hep-lat/9310022}.
+
+\bibitem{CelmasterMoriarty1986}
+W.~Celmaster and K.~J.~M.~Moriarty,
+\textit{SU(2) quark potential on a body-centered-hypercubic lattice},
+Phys.\ Rev.\ D \textbf{33}, 3718 (1986).
+
+\bibitem{KatzNogradi2026}
+S.~D.~Katz and D.~Nogradi,
+\textit{QCD on the 16-cell honeycomb},
+Phys.\ Rev.\ D \textbf{114}, 054504 (2026), \texttt{arXiv:2512.10604}.
+
+\bibitem{Symanzik1983}
+K.~Symanzik,
+\textit{Continuum limit and improved action in lattice theories. I. Principles and $\phi^4$ theory},
+Nucl.\ Phys.\ B \textbf{226}, 187 (1983).
+
+\bibitem{ChristFriedbergLee1982}
+N.~H.~Christ, R.~Friedberg, and T.~D.~Lee,
+\textit{Random lattice field theory: General formulation},
+Nucl.\ Phys.\ B \textbf{202}, 89 (1982).
+
+\bibitem{FriedbergLee1984}
+R.~Friedberg and T.~D.~Lee,
+\textit{Derivation of Regge's action from Einstein's theory of general relativity},
+Nucl.\ Phys.\ B \textbf{242}, 145 (1984).
+
+\bibitem{Elser1985}
+V.~Elser,
+\textit{Indexing problems in quasicrystal diffraction},
+Phys.\ Rev.\ B \textbf{32}, 4892 (1985).
+
+\bibitem{KatzDuneau1986}
+A.~Katz and M.~Duneau,
+\textit{Quasiperiodic patterns and icosahedral symmetry},
+J.\ Phys.\ (Paris) \textbf{47}, 181 (1986).
+
+\bibitem{Senechal1995}
+M.~Senechal,
+\textit{Quasicrystals and Geometry},
+Cambridge University Press (1995).
+
+\bibitem{BaakeGrimm2013}
+M.~Baake and U.~Grimm,
+\textit{Aperiodic Order. Vol.\ 1: A Mathematical Invitation},
+Cambridge University Press (2013).
+
+\bibitem{Hirani2003}
+A.~N.~Hirani,
+\textit{Discrete Exterior Calculus},
+Ph.D.\ thesis, California Institute of Technology (2003).
+
+\bibitem{Desbrun2005}
+M.~Desbrun, A.~N.~Hirani, M.~Leok, and J.~E.~Marsden,
+\textit{Discrete exterior calculus},
+\texttt{arXiv:math/0508341} (2005).
+
+\bibitem{Brower2016}
+R.~C.~Brower, G.~T.~Fleming, A.~D.~Gasbarro, T.~G.~Raben, C.-I.~Tan, and E.~S.~Weinberg,
+\textit{Quantum finite elements for lattice field theory},
+PoS \textbf{LATTICE2015}, 296 (2016), \texttt{arXiv:1601.01367}.
+
+\bibitem{Brower2020}
+R.~C.~Brower, C.~Cogburn, A.~L.~Fitzpatrick, D.~Howarth, and C.-I.~Tan,
+\textit{Lattice setup for quantum field theory in $\mathrm{AdS}_2$},
+Phys.\ Rev.\ D \textbf{103}, 094507 (2021), \texttt{arXiv:1912.07606}.
+
+\bibitem{Gantumur2026}
+T.~Gantumur,
+\textit{Rotationally invariant dynamical lattice regulators for Euclidean quantum field theories},
+JHEP \textbf{07}, 036 (2026), \texttt{arXiv:2512.22072}.
+
+\bibitem{DistlerGaribaldi2010}
+J.~Distler and S.~Garibaldi,
+\textit{There is no ``Theory of Everything'' inside $E_8$},
+Commun.\ Math.\ Phys.\ \textbf{298}, 419 (2010), \texttt{arXiv:0905.2658}.
+
+\bibitem{WangWen2019}
+J.~Wang and X.-G.~Wen,
+\textit{A solution to the 1+1D gauged chiral fermion problem},
+Phys.\ Rev.\ D \textbf{99}, 111501 (2019), \texttt{arXiv:1807.05998}.
+
+\bibitem{Kaplan1992}
+D.~B.~Kaplan,
+\textit{A method for simulating chiral fermions on the lattice},
+Phys.\ Lett.\ B \textbf{288}, 342 (1992), \texttt{arXiv:hep-lat/9206013}.
+
+\bibitem{Shamir1993}
+Y.~Shamir,
+\textit{Chiral fermions from lattice boundaries},
+Nucl.\ Phys.\ B \textbf{406}, 90 (1993), \texttt{arXiv:hep-lat/9303005}.
+
+\bibitem{Fukaya2017}
+H.~Fukaya, T.~Onogi, and S.~Yamaguchi,
+\textit{Atiyah--Patodi--Singer index from the domain-wall fermion Dirac operator},
+Phys.\ Rev.\ D \textbf{96}, 125004 (2017), \texttt{arXiv:1710.04679}.
+
+\bibitem{Fukaya2020}
+H.~Fukaya, M.~Furuta, S.~Matsuo, T.~Onogi, S.~Yamaguchi, and M.~Yamashita,
+\textit{The Atiyah--Patodi--Singer index and domain-wall fermion Dirac operators},
+Commun.\ Math.\ Phys.\ \textbf{380}, 1295 (2020), \texttt{arXiv:1910.01987}.
+
+\bibitem{KogutSusskind1975}
+J.~Kogut and L.~Susskind,
+\textit{Hamiltonian formulation of Wilson's lattice gauge theories},
+Phys.\ Rev.\ D \textbf{11}, 395 (1975).
+
+\bibitem{Parisi1983}
+G.~Parisi, R.~Petronzio, and F.~Rapuano,
+\textit{A measurement of the string tension near the continuum limit},
+Phys.\ Lett.\ B \textbf{128}, 418 (1983).
+
+\bibitem{KennedyPendleton1985}
+A.~D.~Kennedy and B.~J.~Pendleton,
+\textit{Improved heatbath method for Monte Carlo calculations in lattice gauge theories},
+Phys.\ Lett.\ B \textbf{156}, 393 (1985).
+
+\bibitem{CabibboMarinari1982}
+N.~Cabibbo and E.~Marinari,
+\textit{A new method for updating $SU(N)$ matrices in computer simulations of gauge theories},
+Phys.\ Lett.\ B \textbf{119}, 387 (1982).
+
+\bibitem{PisarskiAlvarez1982}
+R.~D.~Pisarski and O.~Alvarez,
+\textit{Strings at finite temperature and deconfinement},
+Phys.\ Rev.\ D \textbf{26}, 3735 (1982).
+
+\bibitem{deForcrand1985}
+P.~de~Forcrand, G.~Schierholz, H.~Schneider, and M.~Teper,
+\textit{The string and its tension in SU(3) lattice gauge theory: Towards definitive results},
+Phys.\ Lett.\ B \textbf{160}, 137 (1985).
+
+\bibitem{MadrasSokal1988}
+N.~Madras and A.~D.~Sokal,
+\textit{The pivot algorithm: A highly efficient Monte Carlo method for the self-avoiding walk},
+J.\ Stat.\ Phys.\ \textbf{50}, 109 (1988).
+
+\end{thebibliography}
+
+\end{document}

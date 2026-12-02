@@ -1,0 +1,173 @@
+E8 Planck lattice: observer black-hole emergent universe — Phase 1.6 + Phase 2.1 full benchmark starting
+
+=========================================================================
+[Self-check stage] E8 algebraic structure, Cartan matrix and modular form Theta_{E8}(tau) = E4(tau)
+=========================================================================
+  [PASS] Gram matrix of the 8-dimensional Icosian basis strictly equals the E8 Cartan matrix (det = 1).
+  [PASS] Theta_{E8}(tau) = 1 + 240q + 2160q^2 + 6720q^3 + ... exactly matches E4(tau) (time 36.1 ms)
+  [INFO] short parallel root bond length L_short = 0.743496, corresponding perpendicular step = 1.203002
+
+[mesh built] 3D quasicrystal and cubic control construction time: 0.04 s
+=========================================================================
+[3D benchmark comparison] E8->H3 (3D icosahedral quasicrystal)  vs.  Z^3 (matched-density cubic lattice)
+=========================================================================
+  E8->H3 (3D icosahedral quasicrystal) | vertex count N =   8107 | R = 7.247 | a_eff = 0.5815 | coordination number (min/avg/max) = 3/10.3/30
+  Z^3 (matched-density cubic lattice) | vertex count N =   8217 | R = 7.247 | a_eff = 0.5789 | coordination number (min/avg/max) = 3/5.6/6
+
+  [1] bond-direction dispersion expectation comparison (bulk point counts: quasicrystal 2225 / cubic 2205; sampled 244 directions)
+  -----------------------------------------------------------------------
+  k * a_eff | quasicrystal RMS error% | cubic RMS error% | isotropy improvement | quasicrystal parity residual
+  -----------------------------------------------------------------------
+      0.25 |       0.00002% |       0.04718% |    2723.1x |      9.90e-17
+      0.50 |       0.00028% |       0.18897% |     678.2x |      4.69e-17
+      1.00 |       0.00455% |       0.75987% |     167.0x |      2.27e-17
+      1.50 |       0.02383% |       1.72464% |      72.4x |      1.80e-17
+  [LIV second-order coefficient] quasicrystal eta_2 = -0.0815 | cubic eta_2 = -0.0507 (parity-odd term eta_1 ≈ 0)
+
+  [DEC Voronoi self-check] E8->H3 (3D icosahedral quasicrystal) | time 0.25 s | divergence residual 3.26e-15 | trace-identity error 8.88e-16 | dual-symmetry error 5.09e-15
+                     Bulk boundary zero-touch: PASS (unconverged: 0) | volume ratio: 0.9921 | d_min/a_eff = 0.790 | sqrt(λ_max)*a = 4.30
+  [DEC Voronoi self-check] Z^3 (matched-density cubic lattice) | time 0.16 s | divergence residual 1.17e-15 | trace-identity error 4.44e-16 | dual-symmetry error 1.15e-15
+                     Bulk boundary zero-touch: PASS (unconverged: 0) | volume ratio: 0.9904 | d_min/a_eff = 1.005 | sqrt(λ_max)*a = 3.45
+
+  [2] Phase 1.6 operator local-geometry diagnostics (geo kernel width sigma_k = 0.72 a_eff, total construction time 0.50 s)
+  -----------------------------------------------------------------------------------
+  operator type                          | avg neighbors | local drift RMS | tensor trace error | tensor anisotropy
+  -----------------------------------------------------------------------------------
+  E8->H3 (3D icosahedral quasicrystal) [Raw bond graph] |   11.3 |    0.55132 |   0.00000 |    0.20998
+  E8->H3 (3D icosahedral quasicrystal) [Geo kernel] |   45.3 |    0.50538 |   0.07881 |    0.12900
+  E8->H3 (3D icosahedral quasicrystal) [DEC Voronoi] |    9.9 |    0.00000 |   0.00000 |    0.16630
+  Z^3 (matched-density cubic lattice) [Raw bond graph] |    6.0 |    0.00000 |   0.00000 |    0.00000
+  Z^3 (matched-density cubic lattice) [Geo kernel] |   32.0 |    0.00000 |   0.00000 |    0.00000
+  Z^3 (matched-density cubic lattice) [DEC Voronoi] |    6.0 |    0.00000 |   0.00000 |    0.00000
+
+  [3] Phase 1.6 unbiased spectral dimension flow d_s(sigma / a_eff^2) (random 16 bulk heat sources; target = 3.00)
+  -----------------------------------------------------------------------
+     sigma / a_eff^2 |   0.25 |   0.50 |   1.00 |   2.00 |   3.50 |   5.00 |
+  quasicrystal raw bond graph |  1.738 |  3.060 |  4.336 |  3.868 |  3.376 |  3.277 |
+  quasicrystal geo kernel |  1.784 |  3.147 |  4.100 |  3.460 |  3.492 |  3.446 |
+  quasicrystal DEC Voronoi |  2.369 |  3.268 |  3.427 |  3.275 |  3.174 |  3.114 |
+  cubic raw bond graph |  2.327 |  3.277 |  3.498 |  3.209 |  3.097 |  3.064 |
+    cubic geo kernel |  1.763 |  3.182 |  4.482 |  3.726 |  3.257 |  3.160 |
+   cubic DEC Voronoi |  2.327 |  3.277 |  3.498 |  3.209 |  3.097 |  3.064 |
+
+  [4] Phase 1.6 full time-domain 3D spherical pulse wavefront roundness benchmark (Velocity-Verlet, t = 4.0)
+  -- initial Gaussian pulse width w0 = 1.20 a_eff (peak wavenumber k_peak * a_eff ≈ 1.18) --
+  -----------------------------------------------------------------------
+  operator type                        | asphericity% | cubic Y4 deformation% | analytic error% | energy drift
+  -----------------------------------------------------------------------
+  E8->H3 (3D icosahedral quasicrystal) [Raw bond graph] |  10.0133% |   0.0000% |  87.0999% |   2.02e-3
+  E8->H3 (3D icosahedral quasicrystal) [Geo kernel] |  11.9452% |   0.0000% |  81.5406% |   1.25e-3
+  E8->H3 (3D icosahedral quasicrystal) [DEC Voronoi] |   8.1766% |   0.0000% |  46.2516% |   7.81e-4
+  Z^3 (matched-density cubic lattice) [Raw bond graph] |  11.0392% |   0.4530% |  33.2167% |   1.39e-3
+  Z^3 (matched-density cubic lattice) [Geo kernel] |   5.2961% |   0.0169% |  53.6622% |   1.64e-3
+  Z^3 (matched-density cubic lattice) [DEC Voronoi] |  11.0392% |   0.4531% |  33.2168% |   1.39e-3
+  -- initial Gaussian pulse width w0 = 0.85 a_eff (peak wavenumber k_peak * a_eff ≈ 1.66) --
+  -----------------------------------------------------------------------
+  operator type                        | asphericity% | cubic Y4 deformation% | analytic error% | energy drift
+  -----------------------------------------------------------------------
+  E8->H3 (3D icosahedral quasicrystal) [Raw bond graph] |  16.8449% |   0.0000% | 104.4913% |   3.67e-3
+  E8->H3 (3D icosahedral quasicrystal) [Geo kernel] |  10.4484% |   0.0000% |  94.9031% |   2.40e-3
+  E8->H3 (3D icosahedral quasicrystal) [DEC Voronoi] |   7.0720% |   0.0000% |  70.1421% |   9.36e-4
+  Z^3 (matched-density cubic lattice) [Raw bond graph] |  19.6096% |   0.8347% |  65.1017% |   2.46e-3
+  Z^3 (matched-density cubic lattice) [Geo kernel] |   3.0331% |   0.0092% |  78.7112% |   2.51e-3
+  Z^3 (matched-density cubic lattice) [DEC Voronoi] |  19.6096% |   0.8347% |  65.1017% |   2.46e-3
+
+  [5] Phase 1.6 full time-domain 3D directed Gaussian wavepacket group velocity benchmark (k0 * a_eff = 1.25, 5 directions actually run)
+  -----------------------------------------------------------------------
+  operator type                        | mean group velocity | group-velocity difference% | max deflection angle
+  -----------------------------------------------------------------------
+  E8->H3 (3D icosahedral quasicrystal) [Raw bond graph] |     0.4583 |      1.2725% |    0.5082°
+  E8->H3 (3D icosahedral quasicrystal) [Geo kernel] |     0.3872 |      0.5364% |    0.1320°
+  E8->H3 (3D icosahedral quasicrystal) [DEC Voronoi] |     0.5776 |      0.9407% |    0.6172°
+  Z^3 (matched-density cubic lattice) [Raw bond graph] |     0.7095 |     20.3118% |    5.3690°
+  Z^3 (matched-density cubic lattice) [Geo kernel] |     0.5701 |      1.0295% |    0.1779°
+  Z^3 (matched-density cubic lattice) [DEC Voronoi] |     0.7095 |     20.3118% |    5.3690°
+
+=========================================================================
+[Phase 2.1 Copernican generic-observer ensemble] 3D DEC scalar-field black-hole area law (16 non-origin sphere centers)
+=========================================================================
+  [Chebyshev self-check] E8->H3 [DEC Voronoi]     | m*a=0.00 | m_sub= 953 | degree M=223 | ||KX-P||/||P||=6.64e-14 | min(ν)=0.500000 | solve/ensemble 0.58s/0.15s
+  -- E8->H3 [DEC Voronoi] (m * a_eff = 0.00) mean entanglement entropy detail over the 16 generic-observer ensemble (singular origin removed) --
+  ----------------------------------------------------------------------------------------------------
+    R/a |  <|A|> | <A_geom> |  <A_Vor> |     <S_vN> ± σ |   <S_R2> |   <S/A_g> |  CV(R)% |   <S/A_V> |  <ε_m>
+  ----------------------------------------------------------------------------------------------------
+   1.80 |   24.8 |    40.71 |    60.23 |  1.041 ± 0.070 |   0.4141 |   0.02560 |   7.31% |   0.01727 |  2.794
+   2.20 |   44.4 |    60.56 |    90.06 |  1.523 ± 0.082 |   0.6037 |   0.02515 |   2.91% |   0.01692 |  2.667
+   2.60 |   74.9 |    85.50 |   127.90 |  2.139 ± 0.077 |   0.8437 |   0.02502 |   3.62% |   0.01672 |  2.571
+   3.00 |  112.9 |   112.99 |   165.85 |  2.796 ± 0.140 |   1.0918 |   0.02474 |   4.04% |   0.01685 |  2.518
+   3.40 |  161.4 |   145.29 |   214.70 |  3.544 ± 0.120 |   1.3821 |   0.02439 |   3.30% |   0.01651 |  2.468
+   3.80 |  222.4 |   181.27 |   269.32 |  4.452 ± 0.166 |   1.7390 |   0.02455 |   3.13% |   0.01653 |  2.422
+   4.20 |  297.4 |   220.18 |   327.39 |  5.501 ± 0.154 |   2.1517 |   0.02498 |   2.87% |   0.01680 |  2.386
+  [Origin diagnostic @ R=2.4a] singular origin S/A_geom = 0.01503 vs. 16 non-origin mean = 0.02531 (origin deviation -40.6%) | wall leakage corr = +0.111
+  [Chebyshev self-check] Z^3    [DEC Voronoi]     | m*a=0.00 | m_sub=1021 | degree M=213 | ||KX-P||/||P||=3.32e-14 | min(ν)=0.500000 | solve/ensemble 0.48s/0.16s
+  -- Z^3    [DEC Voronoi] (m * a_eff = 0.00) mean entanglement entropy detail over the 16 generic-observer ensemble (singular origin removed) --
+  ----------------------------------------------------------------------------------------------------
+    R/a |  <|A|> | <A_geom> |  <A_Vor> |     <S_vN> ± σ |   <S_R2> |   <S/A_g> |  CV(R)% |   <S/A_V> |  <ε_m>
+  ----------------------------------------------------------------------------------------------------
+   1.80 |   24.2 |    40.80 |    59.53 |  1.117 ± 0.052 |   0.4338 |   0.02738 |   2.31% |   0.01879 |  2.801
+   2.20 |   43.9 |    60.75 |    88.79 |  1.685 ± 0.045 |   0.6510 |   0.02774 |   2.67% |   0.01899 |  2.665
+   2.60 |   72.5 |    84.84 |   125.37 |  2.386 ± 0.038 |   0.9209 |   0.02813 |   0.94% |   0.01903 |  2.559
+   3.00 |  111.9 |   113.33 |   168.25 |  3.210 ± 0.067 |   1.2376 |   0.02832 |   0.92% |   0.01908 |  2.481
+   3.40 |  162.6 |   145.38 |   216.56 |  4.136 ± 0.102 |   1.5931 |   0.02845 |   1.45% |   0.01911 |  2.425
+   3.80 |  227.5 |   181.84 |   272.31 |  5.202 ± 0.090 |   2.0029 |   0.02861 |   1.06% |   0.01911 |  2.379
+   4.20 |  306.3 |   221.73 |   330.46 |  6.333 ± 0.062 |   2.4332 |   0.02856 |   0.81% |   0.01916 |  2.350
+  [Origin diagnostic @ R=2.4a] singular origin S/A_geom = 0.03060 vs. 16 non-origin mean = 0.02807 (origin deviation +9.0%) | wall leakage corr = +0.378
+  [Chebyshev self-check] E8->H3 [DEC Voronoi]     | m*a=0.50 | m_sub= 953 | degree M=117 | ||KX-P||/||P||=9.86e-15 | min(ν)=0.500000 | solve/ensemble 0.35s/0.16s
+  [Chebyshev self-check] Z^3    [DEC Voronoi]     | m*a=0.50 | m_sub=1021 | degree M=112 | ||KX-P||/||P||=9.21e-15 | min(ν)=0.500000 | solve/ensemble 0.28s/0.16s
+
+  [6] Phase 2.1 origin-removed ensemble area-law regression summary (error bars are the sample standard deviation over the 16 observers, ± σ)
+  -------------------------------------------------------------------------------------------------------------
+  model and field mass         |  power p ± σ |      α_geom ± σ |  R²_geom |       α_Vor ± σ |   R²_Vor |   γ_log | CV@3.8a
+  -------------------------------------------------------------------------------------------------------------
+  E8->H3 [DEC Voronoi] (m*a=0.0) | 1.960 ± 0.054 | 0.02462 ± 0.00065 |  0.99948 | 0.01657 ± 0.00032 |  0.99960 |  -0.309 |   3.13%
+  Z^3    [DEC Voronoi] (m*a=0.0) | 2.052 ± 0.013 | 0.02889 ± 0.00013 |  0.99999 | 0.01922 ± 0.00006 |  1.00000 |  +0.013 |   1.06%
+  E8->H3 [DEC Voronoi] (m*a=0.5) | 1.949 ± 0.059 | 0.02011 ± 0.00059 |  0.99928 | 0.01353 ± 0.00030 |  0.99944 |  -0.306 |   3.51%
+  Z^3    [DEC Voronoi] (m*a=0.5) | 2.054 ± 0.014 | 0.02405 ± 0.00011 |  0.99999 | 0.01600 ± 0.00005 |  1.00000 |  +0.003 |   1.15%
+
+  [7] unbiased scaling of realistic black-hole entropy (κ = 2*sqrt(N_dof * α), uncertainty propagated from the standard deviation of the 16 generic observers)
+  -------------------------------------------------------------------------------------------------------------
+  [Unbiased area-law ratio] α_E8 / α_cubic (m=0) = 0.8522  (literature 3D cubic massless-scalar benchmark α ≈ 0.024 ~ 0.030)
+  -------------------------------------------------------------------------------------------------------------
+  physical degree-of-freedom assumption (N_dof) |    N_dof | E8->H3 lattice spacing κ ± σ | Z^3 cubic lattice spacing κ ± σ
+  -------------------------------------------------------------------------------------------------------------
+  single real scalar field (baseline check) |        1 |   0.3138 ± 0.0042 l_P    |   0.3400 ± 0.0007 l_P
+  Standard Model effective degrees of freedom (SM) |      118 |   3.4092 ± 0.0452 l_P    |   3.6930 ± 0.0081 l_P
+  E8 adjoint-representation degrees of freedom (dim E8) |      248 |   4.9424 ± 0.0656 l_P    |   5.3538 ± 0.0117 l_P
+
+[mesh built] 4D quasicrystal and hypercubic control construction time: 0.10 s
+=========================================================================
+[4D benchmark comparison] E8->H4 (4D full quasicrystal projection)  vs.  Z^4 (matched-density hypercubic lattice)
+=========================================================================
+  E8->H4 (4D full quasicrystal projection) | vertex count N =  11281 | R = 3.427 | a_eff = 0.4957 | coordination number (min/avg/max) = 19/30.4/120
+  Z^4 (matched-density hypercubic lattice) | vertex count N =  11281 | R = 3.427 | a_eff = 0.4957 | coordination number (min/avg/max) = 4/7.0/8
+
+  [1] bond-direction dispersion expectation comparison (bulk point counts: quasicrystal 2161 / cubic 2041; sampled 245 directions)
+  -----------------------------------------------------------------------
+  k * a_eff | quasicrystal RMS error% | cubic RMS error% | isotropy improvement | quasicrystal parity residual
+  -----------------------------------------------------------------------
+      0.25 |       0.00000% |       0.04358% | 6839626399.8x |      2.32e-16
+      0.50 |       0.00000% |       0.17446% | 23821504241.8x |      1.38e-16
+      1.00 |       0.00000% |       0.70002% | 179732588.1x |      6.06e-17
+      1.50 |       0.00000% |       1.58311% | 6593591.5x |      1.36e-17
+  [LIV second-order coefficient] quasicrystal eta_2 = -0.0935 | cubic eta_2 = -0.0434 (parity-odd term eta_1 ≈ 0)
+
+  [2] Phase 1.6 operator local-geometry diagnostics (geo kernel width sigma_k = 0.72 a_eff, total construction time 0.13 s)
+  -----------------------------------------------------------------------------------
+  operator type                          | avg neighbors | local drift RMS | tensor trace error | tensor anisotropy
+  -----------------------------------------------------------------------------------
+  E8->H4 (4D full quasicrystal projection) [Raw bond graph] |   35.2 |    0.37580 |   0.00000 |    0.10735
+  E8->H4 (4D full quasicrystal projection) [Geo kernel] |   58.3 |    0.51840 |   0.08681 |    0.13215
+  Z^4 (matched-density hypercubic lattice) [Raw bond graph] |    8.0 |    0.00000 |   0.00000 |    0.00000
+  Z^4 (matched-density hypercubic lattice) [Geo kernel] |   88.0 |    0.01559 |   0.00144 |    0.00398
+
+  [3] Phase 1.6 unbiased spectral dimension flow d_s(sigma / a_eff^2) (random 16 bulk heat sources; target = 4.00)
+  -----------------------------------------------------------------------
+     sigma / a_eff^2 |   0.15 |   0.30 |   0.60 |   1.00 |   1.50 |   2.00 |
+  quasicrystal raw bond graph |  1.089 |  2.149 |  4.072 |  6.001 |  6.759 |  5.838 |
+  quasicrystal geo kernel |  1.478 |  2.859 |  4.949 |  5.583 |  4.498 |  3.936 |
+  cubic raw bond graph |  2.194 |  3.532 |  4.546 |  4.642 |  4.413 |  4.271 |
+    cubic geo kernel |  1.250 |  2.459 |  4.578 |  6.352 |  6.409 |  5.468 |
+
+=========================================================================
+Phase 1.6 + Phase 2.1 all checks completed, total time: 8.63 s
+=========================================================================
