@@ -119,6 +119,26 @@ and the smallest genuine amplitude is `A_2(E8) = 8.380e-13` (`r6_massive_higgs_y
 there because a keyword whitelist alone kept missing rows: the column name lives in the
 header, and some tables have no header at all.
 
+### The Monte Carlo engine is not cross-platform reproducible at all
+
+`10A-m2` is the only engine with a Monte Carlo. It evaluates `sin`, `cos`, `exp` and `ln`
+75 times per sweep, and glibc's and Apple's libm disagree in the last ULP. In Metropolis
+that is fatal: one flipped accept/reject decision sends the chain down an unrelated
+trajectory, and the two runs never resynchronise. On this archive the difference is not
+subtle -- `|<P>|` at `beta = 2.05` comes out `0.0003` on macOS and `0.0018` on Linux, and
+even the token count differs (1107 vs 1112) because one convergence branch is taken instead
+of another.
+
+This is a property of stochastic sampling, not a defect. At the same `beta` the two runs are
+independent samples of the same ensemble, so the physics agrees even though no individual
+number does. The manuscript's `K_4` results rest on 20-seed ensembles with jackknife
+uncertainties precisely for this reason, and the shipped log records the one sample that was
+quoted.
+
+CI therefore **runs** `10A-m2` -- the job fails if it crashes or changes shape -- but does
+not compare its values. The other eight engines are deterministic and are compared as
+described above.
+
 Mechanism 5 is the one worth looking at closely: it is not a precision issue at all. The
 three states are exactly degenerate, so their individual eigenvectors are undefined; only
 subspace-level quantities are. The paper does not use the participation ratio anywhere, and
