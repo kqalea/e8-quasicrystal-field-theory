@@ -33,9 +33,13 @@ jobs:
           "$B/e8_phase9b_m3_lattice_aps_index"        > "$RUNNER_TEMP/m3v2.log"
           "$B/e8_phase10a_m1_nonabelian_ym_dynamics"  > "$RUNNER_TEMP/m1.log"
           "$B/e8_phase10b_m2_electroweak_higgs_e8"    > "$RUNNER_TEMP/m2.log"
-          python3 tools/compare_log_numbers.py logs/e8_phase9b_m3_lattice_aps_index.log   "$RUNNER_TEMP/m3v2.log"
-          python3 tools/compare_log_numbers.py logs/e8_phase10a_m1_nonabelian_ym_dynamics.log "$RUNNER_TEMP/m1.log"
-          python3 tools/compare_log_numbers.py logs/e8_phase10b_m2_electroweak_higgs_e8.log   "$RUNNER_TEMP/m2.log"
+          # --fp-zero-tol 1e-12: machine-precision residuals (~1e-15) legitimately differ in the last
+          # digit between macOS and Linux builds (LLVM/FMA ordering). Treat any pair where BOTH
+          # values are below 1e-12 as the same numerical zero; everything else stays strict.
+          for pair in "e8_phase9b_m3_lattice_aps_index:m3v2" "e8_phase10a_m1_nonabelian_ym_dynamics:m1" "e8_phase10b_m2_electroweak_higgs_e8:m2"; do
+            log="${pair%%:*}"; tag="${pair##*:}"
+            python3 tools/compare_log_numbers.py "logs/$log.log" "$RUNNER_TEMP/$tag.log" --fp-zero-tol 1e-12
+          done
 
       - name: Check that no engine output line is left untranslated
         run: python3 tools/scan_cjk.py

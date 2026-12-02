@@ -18,6 +18,16 @@ import glob
 # 數值 token：整數與小數，保留正負號與科學記號
 NUM = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 
+# --fp-zero-tol T：把「兩邊都小於 T」的數值視為同一個機器零。
+# 預設 0（嚴格逐位），CI 會傳 1e-12 以吸收跨平台浮點末位差異。
+FP_ZERO_TOL = 0.0
+for _i, _a in enumerate(__import__("sys").argv):
+    if _a == "--fp-zero-tol" and _i + 1 < len(__import__("sys").argv):
+        try:
+            FP_ZERO_TOL = float(__import__("sys").argv[_i + 1])
+        except ValueError:
+            pass
+
 # 牆鐘時間本來每次跑都不同，不是物理量，必須排除在嚴格比對之外
 # 只挖掉「時間值本身」，不要整行跳過：整行跳過會連帶漏檢同一行上的物理數字
 # （姊妹審查 total_diff 時發現的盲區，例如 "5-dir roundness CV: E8 = 0.3386% ...
@@ -63,6 +73,15 @@ def show_diff(old, new, olabel, nlabel):
         except ValueError:
             va, vb = a[i][0], b[i][0]
         if va != vb:
+            # --fp-zero-tol T：若兩邊都小於 T，視為同一個「數值零」。
+            # 機器精度殘差（1e-15 級）在 macOS 與 Linux、不同 LLVM/FMA 下本來就會差最後
+            # 一兩位；那不是物理漂移，硬要逐位相等會讓 CI 在跨平台掛掉。
+            if FP_ZERO_TOL > 0.0:
+                try:
+                    if abs(float(va)) < FP_ZERO_TOL and abs(float(vb)) < FP_ZERO_TOL:
+                        continue
+                except (TypeError, ValueError):
+                    pass
             print("  ✗ 第 %d 個數值不同: 舊 %r  新 %r" % (i + 1, a[i][0], b[i][0]))
             lo = max(0, i - 3)
             print("    舊上下文:")
