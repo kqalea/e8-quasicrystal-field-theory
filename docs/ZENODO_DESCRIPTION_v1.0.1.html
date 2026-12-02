@@ -1,0 +1,17 @@
+<p><strong>Archival release</strong> of the self-contained, zero-external-dependency Rust suite of <strong>nine</strong> discrete-exterior-calculus (DEC) and Regge lattice field theory engines on three-dimensional E8 &rarr; H3 icosahedral quasicrystals, complete unmodified English execution logs, pure-LaTeX figure scripts, the accompanying manuscript PDF (<code>paper/paper_2.pdf</code>), and auxiliary Lean 4 formalizations (110 theorems across five modules; Lean v4.36.0 / Mathlib v4.36.0; zero <code>sorry</code>, zero <code>native_decide</code>).</p>
+
+<p><strong>SCOPE AND NON-CLAIMS.</strong> All gauge groups (U(1), SU(2), SU(3), SU(2)<sub>L</sub> &times; U(1)<sub>Y</sub>) and Higgs potentials are explicitly assigned to links and vertices &mdash; hosted, not dynamically derived from E8 (D<sub>6</sub><sup>&perp;</sup> &cap; &Lambda;<sub>E8</sub> = D<sub>2</sub>). No <em>a</em> &rarr; 0 continuum extrapolation and no Osterwalder&ndash;Schrader reflection positivity is claimed, and the auxiliary Lean 4 modules formalize known algebraic identities and single-step lemmas without a formal refinement link to the Rust binaries.</p>
+
+<p><strong>KEY BENCHMARKS.</strong></p>
+<ul>
+<li>strictly positive DEC Hodge stars and dual-complex Euler &chi; = 1 on both the polytopal and all four global-permutation simplicial complexes;</li>
+<li>a 1,024-direction spherical-harmonic spectrum in which the scalar <em>A</em><sub>4</sub>(E8) vanishes at the 10<sup>&minus;11</sup>&ndash;10<sup>&minus;9</sup> quadrature floor while cubic Z<sup>3</sup> is dominated by <em>l</em> = 4 at O(<em>k</em><sup>2.004</sup>);</li>
+<li>a unified four-spin infrared light cone within 0.81%&ndash;1.36%;</li>
+<li>pure-gauge 3+1D Monte Carlo at matched &sigma;<em>a</em><sup>2</sup> giving <em>c&#771;</em><sub>4</sub>(E8) = +0.0017 &plusmn; 0.0021 SEM (0.78&sigma;) versus <em>c&#771;</em><sub>4</sub>(Z<sup>3</sup>) = &minus;0.1431 &plusmn; 0.0044 SEM (32.4&sigma;).</li>
+</ul>
+
+<p><strong>Contents:</strong> <code>src/</code> nine engines (single-file, <code>rustc -O</code>, no crates, 0 error / 0 warning); <code>logs/</code> twenty complete execution logs plus <code>verification.txt</code> tracing 21,044 numerical values; <code>tools/</code> the numerical comparator and the CJK scanner; <code>paper/</code> the manuscript PDF and figures; <code>formal/</code> the Lean 4 modules; <code>docs/</code> the reproducibility lessons and publishing checklist.</p>
+
+<p><strong>Licensing:</strong> code is MIT; manuscript, figures and logs are CC BY 4.0.</p>
+
+<p><em>Continuous integration:</em> <a href="https://github.com/kqalea/e8-quasicrystal-field-theory">github.com/kqalea/e8-quasicrystal-field-theory</a> (eight engines compared against the shipped logs, one Monte Carlo run-only; Lean job advisory).</p>
