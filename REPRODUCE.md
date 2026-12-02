@@ -111,6 +111,14 @@ distinct mechanisms show up in CI:
 | 4 | a value printed to few decimals, flipped at a rounding boundary | `9A-m1` prints `error 0.06%` from `-1.6085`; Linux gets `-1.6087` and prints `error 0.05%` | rounding intervals must overlap **and** the values must agree to 20% |
 | 5 | **not reproducible in principle** -- a column over a degenerate subspace | `9A-m1`'s `(3a)` table lists three states with identical `|E|`; any 3D orthogonal rotation of that subspace is an equally valid basis, so each vector's participation ratio is arbitrary | `--fp-skip-col '^PR$'` drops that one column; `|E|`, `<k^2>`, `ratio` and `<r>/R` on the same row stay strict |
 
+On top of the five rules there is a floor: a pair also counts as equal when **both** values
+are below `5e-13`. That number is measured, not guessed. The archive's magnitudes are cleanly
+bimodal -- the largest machine zero is `2.240e-13` (the `gamma<->Z` crosstalk in `10B-m2`)
+and the smallest genuine amplitude is `A_2(E8) = 8.380e-13` (`r6_massive_higgs_ylm`, at
+`k_0 = 0.25`) -- so the floor sits 2.2x above the noise and 1.7x below the physics. It is
+there because a keyword whitelist alone kept missing rows: the column name lives in the
+header, and some tables have no header at all.
+
 Mechanism 5 is the one worth looking at closely: it is not a precision issue at all. The
 three states are exactly degenerate, so their individual eigenvectors are undefined; only
 subspace-level quantities are. The paper does not use the participation ratio anywhere, and

@@ -99,8 +99,9 @@ zeros that move in their last digit, (2) ratios whose denominator is itself a ma
 `ln(1.975e-13) = -29.253` looks like a physical number. CI therefore combines a
 `1e-12` rule on rows whose column header names something that should be zero, a narrow
 rule for the `0.00000%` ratios, a `0.5%` **relative** tolerance, and a rounding-interval
-test for values printed to only a few decimals (`error 0.06%` vs `error 0.05%`). A fifth
-case is not a precision issue at all: one column of one `9A-m1` table spans a degenerate
+test for values printed to only a few decimals (`error 0.06%` vs `error 0.05%`). A floor at `5e-13` covers the residual cases: the archive's largest machine zero is
+`2.240e-13` and its smallest genuine amplitude is `A_2(E8) = 8.380e-13`, so the floor sits
+between the two modes. A fifth case is not a precision issue at all: one column of one `9A-m1` table spans a degenerate
 subspace, so each eigenvector -- and hence its participation ratio -- is basis dependent by
 construction; that single column is excluded and labelled as such, while every other entry
 on the same row is still compared strictly. Relative, not
