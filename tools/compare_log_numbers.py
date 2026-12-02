@@ -144,7 +144,7 @@ TIMING_SEG = re.compile(
     r"(?<![A-Za-z])(?:(?:total\s+)?time|elapsed|Runtime)\s*\]?\s*[:=]?\s*[0-9.]+\s*m?s"
     r"|solve/ensemble\s*[0-9.]+\s*s\s*/\s*[0-9.]+\s*s"
     r"|解/系綜\s*[0-9.]+\s*s\s*/\s*[0-9.]+\s*s"
-    r"|耗時\s*[:：]?\s*[0-9.]+\s*m?s"
+    r"|耗時\s*\]?\s*[:：]?\s*[0-9.]+\s*m?s"
 )
 
 
