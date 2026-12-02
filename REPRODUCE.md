@@ -97,6 +97,36 @@ or full-width punctuation (comments are exempt).
 
 Both are used by CI.
 
+### Comparing floating point across machines
+
+Comparing logs on the same machine is exact. Comparing them on a *different* machine is
+not: a double-precision cancellation can land on a different last digit when the compiler,
+the FMA contraction, or the libm differ. On this archive that shows up only in
+self-diagnostic residuals, for example 10A-m1's Gauss residual printing `2.44e-15` on
+macOS and `2.90e-15` on the Linux CI runner.
+
+The comparator therefore has `--fp-floor T`: a pair counts as equal when **both** values
+are below `T`. Note the rule is on the two values, not on their difference. A difference
+test is unsound here, because a 0.9% change to `A_2(E8) = 7.431e-12` is only `6.9e-14`
+absolute and would slip through a `1e-13` absolute tolerance.
+
+`T = 5e-13` is read off the data rather than guessed. The archive's magnitudes are
+cleanly bimodal:
+
+| | value | where |
+| --- | --- | --- |
+| largest machine zero | `2.240e-13` | `gamma<->Z` orthogonal crosstalk, `10B-m2` |
+| smallest genuine amplitude | `8.380e-13` | `A_2(E8)` at `k_0 = 0.25`, `r6_massive_higgs_ylm` |
+
+`5e-13` sits between the two modes with 2.2x margin above the zeros and 1.7x below the
+physics. `--fp-zero-lines` additionally allows `1e-12` on rows whose *column header*
+names a quantity that is supposed to be zero (Gauss residual, dual closure, `d_1 d_0`,
+photon mass, crosstalk, ...); it is belt-and-braces on top of the floor.
+
+Both directions were checked by mutation on the shipped logs: `2.44e-15 -> 2.90e-15` and
+`6.64e-14 -> 6.51e-14` pass, while `7.431e-12 -> 7.500e-12` and `8.380e-13 -> 8.60e-13`
+still fail. Strict comparison remains the default (`--fp-floor 0`).
+
 ## 5. The Lean 4 formalisation
 
     cd formal

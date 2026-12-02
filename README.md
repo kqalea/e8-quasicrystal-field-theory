@@ -92,6 +92,14 @@ See `REPRODUCE.md`. Short version: `rustc -O` each engine, run it, and pass the
 output and the shipped log to `tools/compare_log_numbers.py`. CI compiles all nine
 engines, runs all nine, and diffs every one against its shipped log on each push.
 
+Comparing on the *same* machine is exact. Comparing on a different compiler or CPU is not:
+a double-precision cancellation can land on a different last digit. CI therefore uses
+`--fp-floor 5e-13`, which counts a pair as equal only when **both** values are below that
+floor. The threshold is read off the data (largest machine zero `2.240e-13`, smallest
+genuine amplitude `A_2(E8) = 8.380e-13`), so it absorbs last-digit noise and nothing else:
+changing `A_2` from `7.431e-12` to `7.500e-12` still fails the comparison. See
+`REPRODUCE.md` for the full argument.
+
 ## Citation and license
 
 Code is MIT; the manuscript and figures are CC BY 4.0. See `CITATION.cff` and the two
