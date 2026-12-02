@@ -85,13 +85,15 @@ def find_in_pool(v, ndec):
     return None
 
 ARXIV = re.compile(r"arXiv:\s*\d{4}\.\d{4,5}|\\texttt\{arXiv:\d{4}\.\d{4,5}\}")
+# DOI 不是物理量：10.NNNN/... 的 "10.NNNN" 會被 NUM 當成數值抓走
+DOI_RE = re.compile(r"10\.\d{4,9}/[^\s)\}]*")
 
 seen = {}
 for ln, line in enumerate(tex_lines, 1):
     # 參考文獻裡的 arXiv 編號與卷頁碼不是物理量，整行跳過
     if re.search(r"arXiv:", line) or re.match(r"\s*\\bibitem", line):
         continue
-    clean = ARXIV.sub(" ", line)
+    clean = DOI_RE.sub(" ", ARXIV.sub(" ", line))
     for m in NUM.finditer(clean):
         s = m.group(0)
         if s not in seen:
