@@ -9,7 +9,7 @@ unmodified run logs, the number-preservation tooling, and a Lean 4 formalisation
 supporting lattice and group theory.
 
 This repository is the reproducibility artifact for *Lattice Field Theory on
-Three-Dimensional E8 -> H3 Icosahedral Quasicrystals* (manuscript in `paper/`).
+Three-Dimensional E8 -> H3 Icosahedral Quasicrystals* (manuscript in `paper/paper_2.pdf`).
 
 ## Why an icosahedral quasicrystal
 
