@@ -2,7 +2,7 @@
 
 Everything here is plain `rustc`, plain `python3`, and plain `lake`. There are **no external
 crates**, no build system beyond the compiler, and no downloaded data. The nine engines
-read nothing from disk: the E8 -> H3 point set is generated on the fly from the E6/D6
+read nothing from disk: the E8 -> H3 point set is generated on the fly from the D6 subset E8
 BFS, and the Monte Carlo uses a fixed integer seed.
 
 ## 1. Quick start (about 20 seconds)
@@ -168,6 +168,17 @@ So the CI is a cross-platform smoke test at the 0.5% level plus exact checks on 
 below the noise floor. The bit-exact claim belongs to `logs/verification.txt` on the
 reference machine, not to arbitrary hardware.
 
+
+## 5. Auxiliary Lean 4 verification
+
+The `formal/` directory contains the auxiliary Lean 4 formalisation of the textbook
+lattice, group and single-step algebraic identities used in Appendix A (110 theorems):
+
+    cd formal && lake build
+
+Lean 4 v4.36.0 with Mathlib is required. The build must report zero `sorry` and zero
+`native_decide`; this is an auxiliary formalisation of the identities, not a formal
+verification of the compiled Rust binaries.
 
 ## 6. What is NOT reproduced here
 

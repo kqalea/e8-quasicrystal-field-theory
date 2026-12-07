@@ -113,7 +113,7 @@ from `7.431e-12` to `7.500e-12` still fails. See `REPRODUCE.md` for the full tab
 Code is MIT; the manuscript and figures are CC BY 4.0. See `CITATION.cff` and the two
 `LICENSE` files.
 
-**Archived version of record:** [10.5281/zenodo.24734895](https://doi.org/10.5281/zenodo.24734895) (Zenodo, `v1.0.0`).
+**Archived version of record:** Concept DOI [10.5281/zenodo.24734895](https://doi.org/10.5281/zenodo.24734895) (latest archival version v1.0.1: [10.5281/zenodo.24735351](https://doi.org/10.5281/zenodo.24735351)).
 
 ## What this repository is not
 

@@ -35,5 +35,4 @@ probes and verification scripts in `tools/`, and the Lean 4 formalisation in `fo
 
 The **manuscript** (`paper/paper_2.tex`, `paper/paper_2.pdf`) and the **figures**
 (`paper/figs/`) are licensed under Creative Commons Attribution 4.0 International; see
-`LICENSE-CC-BY-4.0.txt`. Paper 2 has been submitted for publication, and the published version
-may carry different terms.
+`LICENSE-CC-BY-4.0.txt`. Any future peer-reviewed journal version may carry different terms.

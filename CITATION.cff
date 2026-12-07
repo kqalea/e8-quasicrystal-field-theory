@@ -15,7 +15,7 @@ authors:
     affiliation: "Jecision Co., Ltd."
     orcid: "https://orcid.org/0009-0007-5349-6846"
 doi: 10.5281/zenodo.24734895
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/kqalea/e8-quasicrystal-field-theory"
@@ -42,4 +42,4 @@ preferred-citation:
       affiliation: "Jecision Co., Ltd."
       orcid: "https://orcid.org/0009-0007-5349-6846"
   year: 2026
-  notes: "Manuscript under review; see paper/paper_2.pdf"
+  notes: "Preprint archived in paper/paper_2.pdf"
